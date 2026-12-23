@@ -19,7 +19,7 @@ async def main():
       ok(f'{w}: scene+explanation visible after tap',r[0]>=-1 and r[3]<=r[4]+1,r)
       if w==360: await pg.screenshot(path='shot_explore.png')
       await pg.click('nav button >> nth=1'); await pg.click('nav button >> nth=2'); await pg.click('.tabs button >> nth=1'); await pg.click('.tabs button >> nth=0'); await pg.click('nav button >> nth=0')
-      ok(f'{w}: progress kept across modes/tabs',await pg.evaluate("document.getElementById('score').textContent")=='🔎 ١ من ٧٢')
+      ok(f'{w}: progress kept across modes/tabs',await pg.evaluate("document.getElementById('score').textContent")=='١ من ٧٢')
       # find mode: label permutation varies
       await pg.click('nav button >> nth=1'); labs=set()
       for _ in range(12):
@@ -60,12 +60,12 @@ async def main():
       ok(f'{w}: saved name offered after reload',names==['نجم'],names)
       if w==360: await pg.screenshot(path='shot_cover.png')
       await pg.click('#savedList button'); sc=await pg.evaluate("[document.getElementById('score').textContent,document.getElementById('who').textContent]")
-      ok(f'{w}: progress + best restored',sc[0]=='🔎 ١ من ٧٢' and '٩٠' in sc[1],sc)
+      ok(f'{w}: progress + best restored',sc[0]=='١ من ٧٢' and '٩٠' in sc[1],sc)
       # second student without saving, then switch back
       await pg.click('#switch'); await pg.fill('#alias','سارة'); await pg.click('#join')
-      ok(f'{w}: second student starts at zero, not stored',await pg.evaluate("document.getElementById('score').textContent=='🔎 ٠ من ٧٢' && !('سارة' in JSON.parse(localStorage.iraqProfiles))"))
+      ok(f'{w}: second student starts at zero, not stored',await pg.evaluate("document.getElementById('score').textContent=='٠ من ٧٢' && !('سارة' in JSON.parse(localStorage.iraqProfiles))"))
       await pg.click('#switch'); await pg.click('#savedList button')
-      ok(f'{w}: first student progress intact',await pg.evaluate("document.getElementById('score').textContent")=='🔎 ١ من ٧٢')
+      ok(f'{w}: first student progress intact',await pg.evaluate("document.getElementById('score').textContent")=='١ من ٧٢')
       await pg.click('#forget'); await pg.click('#forget')
       ok(f'{w}: forget wipes storage',await pg.evaluate("localStorage.iraqProfiles")=='{}')
       bad=await pg.evaluate("(()=>{document.getElementById('switch').click();alias.value='a1';join.click();return notice.textContent})()")

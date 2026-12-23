@@ -125,6 +125,10 @@ for (const [mark, value] of [['/*__PROVINCES__*/[]', provinces], ['/*__QUESTIONS
   if (!html.includes(mark)) fail([`العلامة ${mark} غير موجودة في template.html`]);
   html = html.replace(mark, () => js(value));
 }
+// الخط العربي مضمَّن داخل الصفحة حتى لا تطلب الصفحة شيئاً من خادم آخر
+const font = readFileSync(join(here, 'fonts', 'baloo-bhaijaan-2-arabic-wght-normal.woff2')).toString('base64');
+if (!html.includes('/*__FONT__*/')) fail(['علامة الخط غير موجودة في template.html']);
+html = html.replace('/*__FONT__*/', font);
 for (const must of ['/api/visits', 'name="students"', 'إعداد الطالب أحمد جعفر خليل - مدرسة نور الرحمة - كربلاء المقدسة']) {
   if (!html.includes(must)) fail([`عنصر ثابت مفقود من القالب: ${must}`]);
 }

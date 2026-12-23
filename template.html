@@ -6,259 +6,208 @@
 <meta name="description" content="رحلة العراق: استكشاف تفاعلي لمحافظات العراق ومجتمعه لطلبة السادس الابتدائي.">
 <title>رحلة العراق | الاجتماعيات التفاعلية</title>
 <style>
+/* ===== نظام التصميم (الإصدار 1.3) ===== */
+@font-face { font-family: "Baloo Bhaijaan 2"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(data:font/woff2;base64,/*__FONT__*/) format("woff2"); }
+:root {
+  --bg: #fbf6ea; --surface: #ffffff; --surface-2: #f2f8f5;
+  --ink: #12343b; --muted: #4b6165; --line: #d3e0da;
+  --brand: #0b6e69; --brand-ink: #084f4c; --brand-soft: #dff1ec;
+  --accent: #e9a23b; --accent-ink: #6b4300; --accent-soft: #fff1cf;
+  --good: #1b7449; --good-soft: #d9f2e2; --bad: #a8391b; --bad-soft: #ffe6db;
+  --water: #2a9fc6; --sel: #ffdc80;
+  --r-sm: 12px; --r-md: 16px; --r-lg: 22px;
+  --sh-1: 0 1px 2px rgba(18, 52, 59, .08); --sh-2: 0 6px 20px rgba(18, 52, 59, .09);
+  --fast: 140ms; --base: 220ms; --ease: cubic-bezier(.2, .8, .2, 1);
+  --font: "Baloo Bhaijaan 2", Tahoma, "Segoe UI", Arial, sans-serif;
+}
 * { box-sizing: border-box; }
-
-body { background: rgb(247, 245, 235); color: rgb(21, 63, 70); font: 18px / 1.65 Tahoma, Arial, sans-serif; margin: 0px; }
-
-main { max-width: 990px; margin: auto; padding: 12px 16px; }
-
-header, nav, .bar { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
-
-h1, h2, p { margin: 0px; }
-
-h1 { font-size: clamp(23px, 4vw, 34px); }
-
-h2 { font-size: 23px; }
-
-button { font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; border: 1px solid rgb(201, 216, 211); background: white; color: inherit; padding: 6px 14px; border-radius: 14px; cursor: pointer; touch-action: manipulation; min-height: 44px; }
-
-button:hover { border-color: rgb(8, 123, 120); }
-
-button:focus-visible { outline: 4px solid rgb(210, 85, 22); }
-
-.on { color: rgb(255, 255, 255); background: rgb(9, 107, 103); border-color: rgb(9, 107, 103); }
-
-nav { margin: 12px 0px; }
-
-nav button { flex: 1 1 0%; white-space: nowrap; padding: 6px 9px; }
-
-#places { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-
-#places button { flex: 1 1 auto; font-size: 16px; padding: 4px 10px; }
-
-#score { color: rgb(140, 81, 5); background: rgb(255, 231, 163); border-radius: 20px; padding: 4px 12px; font-weight: bold; font-size: 16px; }
-
-.sheet { background: white; border-radius: 22px; overflow: hidden; box-shadow: rgba(23, 66, 57, 0.063) 0px 4px 18px; border: 1px solid rgb(213, 225, 219); }
-
-.bar { padding: 10px 16px; }
-
-#scene { position: relative; isolation: isolate; direction: ltr; }
-
-svg { display: block; width: 100%; }
-
-.pin { position: absolute; transform: translate(-50%, -50%); border: 3px solid white; border-radius: 100%; background: rgb(21, 63, 70); color: white; width: clamp(38px, 5vw, 48px); height: clamp(38px, 5vw, 48px); min-height: 0px; padding: 0px; box-shadow: rgba(23, 63, 70, 0.267) 0px 3px 6px; font-size: 21px; }
-
-.pin.sel { background: rgb(255, 206, 85); color: rgb(23, 63, 70); outline: 4px solid rgba(255, 255, 255, 0.467); }
-
-.pin.done { background: rgb(9, 123, 89); }
-
-.pin.miss { background: rgb(182, 64, 34); }
-
-#info { padding: 14px 18px; min-height: 125px; }
-
-#info b { font-size: 21px; color: rgb(8, 102, 100); }
-
-#choices { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
-
-#choices button { flex: 1 1 auto; }
-
-.small { font-size: 14px; color: rgb(78, 105, 102); }
-
-footer { padding: 10px 2px; text-align: center; }
-
-.water { animation: 6s linear 0s infinite normal none running flow; }
-
-@keyframes flow { 
-  100% { stroke-dashoffset: -160; }
-}
-
-.float { animation: 9s ease-in-out 0s infinite alternate none running drift; }
-
-@keyframes drift { 
-  100% { transform: translateX(33px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: auto ease 0s 1 normal none running none !important; }
-}
-
-@media (max-width: 550px) {
-  main { padding: 9px; }
-  nav button { font-size: 15px; padding: 4px 6px; }
-  #places button { font-size: 15px; min-height: 39px; }
-  .bar { padding: 9px 12px; }
-  #info { padding: 12px; font-size: 17px; }
-  h2 { font-size: 20px; }
-  #score { font-size: 14px; }
-  .pin { width: 37px; height: 37px; }
-}
-
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 18px/1.65 var(--font); background: radial-gradient(circle at 85% -5%, #d9efe7, transparent 520px), radial-gradient(circle at 0% 30%, #fff3d2, transparent 420px), var(--bg); }
+main { max-width: 920px; margin: auto; padding: 12px 16px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; line-height: 1.3; }
+h2 { font-size: 22px; font-weight: 700; line-height: 1.45; }
 [hidden] { display: none !important; }
+svg { display: block; width: 100%; }
+.ic { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.24em; margin-inline-end: 6px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.small { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
-body { background: radial-gradient(circle at 80% 0px, rgb(221, 240, 233), transparent 560px), rgb(250, 247, 237); }
+/* الأزرار */
+button { font: inherit; font-weight: 700; color: inherit; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 6px 14px; min-height: 44px; cursor: pointer; touch-action: manipulation; box-shadow: var(--sh-1); transition: transform var(--fast) var(--ease), background-color var(--fast), border-color var(--fast), box-shadow var(--fast); -webkit-tap-highlight-color: transparent; }
+button:hover { border-color: var(--brand); }
+button:active:not(:disabled) { transform: scale(.97); box-shadow: none; }
+button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid #d25516; outline-offset: 2px; }
+button:disabled { cursor: default; }
+.on { color: #fff; background: var(--brand); border-color: var(--brand); box-shadow: 0 3px 0 var(--brand-ink); }
+.on:active:not(:disabled) { box-shadow: 0 1px 0 var(--brand-ink); }
+.good { background: var(--good-soft) !important; border-color: var(--good) !important; color: var(--ink) !important; }
+.bad { background: var(--bad-soft) !important; border-color: var(--bad) !important; color: var(--ink) !important; }
 
-main { max-width: 920px; }
-
-#cover { margin: 4vh auto 12px; max-width: 540px; text-align: center; }
-
-#cover svg { border-bottom: 4px solid rgb(239, 187, 84); }
-
-form { padding: 18px 6% 23px; }
-
-input { font: inherit; border: 2px solid rgb(154, 196, 188); padding: 11px; width: 100%; border-radius: 12px; margin: 6px 0px; color: inherit; background: rgb(248, 252, 250); }
-
-form button { width: 100%; margin-top: 12px; }
-
-label { display: block; text-align: right; font-weight: bold; margin-top: 12px; }
-
-#notice { color: rgb(151, 54, 23); }
-
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0px; }
-
-.tabs button { padding: 7px 2px; font-size: 16px; }
-
-.tabs .on { background: rgb(22, 63, 70); }
-
-#places { display: grid; grid-template-columns: repeat(6, 1fr); }
-
-#places button { padding: 3px 1px; font-size: 15px; }
-
-#places .on { background: rgb(255, 220, 128); color: rgb(53, 52, 39); border-color: rgb(245, 172, 57); }
-
-#task { padding: 20px; }
-
-#task button { display: block; width: 100%; margin: 8px 0px; }
-
-#task h2 { margin: 12px 0px; }
-
-#task .good { background: rgb(209, 242, 217); border-color: rgb(53, 148, 97); }
-
-#task .bad { background: rgb(255, 229, 216); border-color: rgb(198, 119, 73); }
-
-#task button:disabled { opacity: 1; color: inherit; }
-
-#task p { margin: 10px 0px; }
-
-progress { accent-color: rgb(8, 129, 117); width: 100%; }
-
-#who { overflow-wrap: anywhere; color: rgb(8, 116, 110); }
-
+/* البطاقات والرأس */
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-2); overflow: hidden; }
+header, nav, .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+header h1 { display: flex; align-items: center; gap: 8px; }
+header h1 svg { width: 38px; height: 38px; flex: none; }
+.bar { padding: 8px 4px; }
+.sheet > .bar { padding: 10px 16px; }
+#who { overflow-wrap: anywhere; color: var(--brand); font-weight: 700; }
+#best { font-size: 14px; color: var(--muted); font-weight: 400; }
 #switch { font-size: 14px; }
+#score { display: inline-flex; align-items: center; color: var(--accent-ink); background: var(--accent-soft); border: 1.5px solid #f3d089; border-radius: 999px; padding: 3px 14px; font-weight: 700; font-size: 16px; }
+footer { padding: 14px 2px; text-align: center; }
 
-#badge { font-weight: bold; color: rgb(149, 97, 11); font-size: 15px; }
-
-.stamp { font-size: 38px; }
-
-#info { min-height: 145px; }
-
-#places button { line-height: 1.3; }
-
-#places button:nth-child(12), #places button:nth-child(14) { font-size: 14px; }
-
-@media (max-width: 650px) {
-  #places { grid-template-columns: repeat(3, 1fr); }
-  #cover { margin-top: 1vh; }
-  #places button { min-height: 35px; }
-  #places { gap: 4px; }
-  nav button { white-space: normal; font-size: 14px; }
-  #task { padding: 15px; }
-  .tabs button { font-size: 14px; }
-  #hint { font-size: 13px; }
-}
-/* ===== إضافات الإصدار 1.1 ===== */
+/* شاشة الدخول */
+#cover { margin: 4vh auto 12px; max-width: 540px; text-align: center; }
+#cover svg { border-bottom: 5px solid var(--accent); }
+form { padding: 18px 6% 24px; }
+#badge { display: inline-block; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 2px 14px; font-size: 14px; margin-bottom: 4px; }
+label { display: block; text-align: right; font-weight: 700; margin-top: 12px; }
+input { font: inherit; color: inherit; width: 100%; margin: 6px 0; padding: 11px 12px; background: var(--surface-2); border: 2px solid #9ac4bc; border-radius: var(--r-sm); }
+form button { width: 100%; margin-top: 12px; }
+#notice { color: var(--bad); }
 #saved { margin: 10px 0 0; text-align: right; }
 #savedList { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
 #savedList button { flex: 1 1 auto; width: auto; margin: 0; }
-.check { display: flex; gap: 9px; align-items: center; font-weight: normal; font-size: 16px; }
-.check input { width: 24px; height: 24px; margin: 0; padding: 0; flex: none; }
-.row { border-top: 1px solid rgb(213, 225, 219); padding: 9px 0; text-align: right; }
+.check { display: flex; gap: 9px; align-items: center; font-weight: 400; font-size: 16px; }
+.check input { width: 24px; height: 24px; margin: 0; padding: 0; flex: none; accent-color: var(--brand); }
+
+/* التبويبات: شريط علوي على الشاشات الواسعة وسفلي ثابت على الهاتف */
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+.tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 6px 2px; font-size: 15px; line-height: 1.35; }
+.tabs .ic { margin: 0; width: 24px; height: 24px; }
+.tabs .on { background: var(--ink); border-color: var(--ink); box-shadow: 0 3px 0 #06181c; }
+
+/* وحدة المحافظات */
+nav { margin: 10px 0; }
+nav button { flex: 1 1 0; padding: 6px 8px; font-size: 16px; }
+#places { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 12px; }
+#places button { padding: 3px 2px; font-size: 15px; line-height: 1.3; font-weight: 600; }
+#places .on { background: var(--sel); color: #35342a; border-color: #f0a733; box-shadow: 0 3px 0 #d98f1d; }
+#scene { position: relative; isolation: isolate; direction: ltr; }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 46px; height: 46px; min-height: 0; padding: 0; border-radius: 50%; border: 3px solid #fff; background: var(--ink); color: #fff; font-size: 21px; line-height: 1; box-shadow: 0 3px 8px rgba(18, 52, 59, .35); }
+.pin:active:not(:disabled) { transform: translate(-50%, -50%) scale(.92); }
+.pin.sel { background: var(--sel); color: var(--ink); box-shadow: 0 0 0 5px rgba(255, 255, 255, .6), 0 3px 8px rgba(18, 52, 59, .35); }
+.pin.done { background: var(--good); }
+#info { padding: 14px 18px; min-height: 140px; }
+#info b { font-size: 21px; color: var(--brand-ink); }
+#info button { margin-top: 10px; }
+#choices { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+#choices button { flex: 1 1 auto; }
+#forget { font-size: 14px; margin: 10px auto 0; display: block; font-weight: 400; box-shadow: none; }
+.water { animation: flow 6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -160; } }
+.float { animation: drift 9s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(33px); } }
+
+/* منطقة المهام */
+#task { padding: 18px; animation: rise var(--base) var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+#task button { display: block; width: 100%; margin: 8px 0; }
+#task h2 { margin: 12px 0; }
+#task p { margin: 10px 0; }
+#task button:disabled { opacity: 1; color: inherit; }
+#task > b:first-child { display: block; color: var(--brand-ink); font-size: 19px; }
+progress { width: 100%; height: 10px; accent-color: var(--brand); }
+.stamp { font-size: 38px; line-height: 1.2; color: var(--accent); }
+.stamp .ic { width: 52px; height: 52px; margin: 0; }
+.row { border-top: 1px solid var(--line); padding: 9px 0; text-align: right; }
 .pair { display: flex; gap: 7px; }
 #task .pair button { margin: 5px 0; }
-#forget { font-size: 14px; margin: 10px auto 0; display: block; font-weight: normal; }
-#info button { margin-top: 10px; }
-#best { font-size: 14px; color: rgb(78, 105, 102); font-weight: normal; }
-@media (max-width: 650px) {
-  #places { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 5px; scrollbar-width: thin; }
-  #places button { flex: 0 0 auto; min-height: 44px; padding: 4px 14px; font-size: 15px; }
-  .pin { width: 44px; height: 44px; }
-  header h1 { font-size: 22px; }
-  .tabs, nav { margin: 8px 0; }
-  #info { min-height: 118px; }
-}
 
-/* ===== الأسئلة الوزارية ===== */
-.min-btn { background: rgb(255, 247, 221) !important; border: 2px solid rgb(226, 168, 44) !important; color: rgb(107, 67, 0) !important; }
+/* الأسئلة الوزارية */
+.min-btn { background: var(--accent-soft) !important; border: 2px solid var(--accent) !important; color: var(--accent-ink) !important; }
 #allmin { display: block; margin: 10px auto 0; font-size: 15px; }
-.chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: bold; margin: 0 0 6px 6px; }
-.chip.y { background: rgb(21, 63, 70); color: white; white-space: normal; line-height: 1.5; }
-.chip.t { background: rgb(255, 231, 171); color: rgb(107, 67, 0); }
-.mq { border-top: 1px solid rgb(213, 225, 219); padding: 12px 0; text-align: right; }
-.mq > p { margin: 4px 0 8px; font-size: 17px; font-weight: bold; }
-.mq .ans { background: rgb(228, 245, 234); border-radius: 10px; padding: 8px 10px; font-size: 16px; margin-top: 8px; }
-.mq .ans.no { background: rgb(255, 232, 224); }
-#task .mq button { margin: 0 0 6px 6px; width: auto; display: inline-block; padding: 8px 16px; font-size: 16px; min-height: 44px; }
+.chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; margin: 0 0 6px 6px; line-height: 1.6; }
+.chip.y { background: var(--ink); color: #fff; white-space: normal; }
+.chip.t { background: var(--accent-soft); color: var(--accent-ink); }
+.mq { border-top: 1px solid var(--line); padding: 12px 0; text-align: right; }
+.mq > p { margin: 4px 0 8px !important; font-size: 17px; font-weight: 700; }
+.mq .ans { background: var(--good-soft); border-radius: var(--r-sm); padding: 8px 12px; font-size: 16px; margin-top: 8px; animation: rise var(--base) var(--ease); }
+.mq .ans.no { background: var(--bad-soft); }
+#task .mq button { margin: 0 0 6px 6px; width: auto; display: inline-block; padding: 8px 16px; font-size: 16px; }
 .mq input { width: 100%; margin: 0 0 8px; }
-.filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
-#task .filters button { flex: 0 0 auto; width: auto; margin: 0; padding: 6px 12px; font-size: 14px; min-height: 40px; }
-#mintopic { width: 100%; padding: 10px; font: inherit; border-radius: 12px; border: 1px solid rgb(206, 217, 205); background: white; margin: 6px 0 10px; }
+.filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+#task .filters button { flex: 0 0 auto; width: auto; margin: 0; padding: 6px 12px; font-size: 14px; }
+#mintopic { width: 100%; min-height: 48px; padding: 10px; font: inherit; color: inherit; border-radius: var(--r-sm); border: 1.5px solid var(--line); background: var(--surface); margin: 6px 0 10px; }
+#task details { border-bottom: 2px solid var(--accent); }
+#task summary { font-weight: 700; font-size: 19px; padding: 11px 0; cursor: pointer; min-height: 44px; }
+#task summary span { font-size: 14px; color: var(--muted); font-weight: 400; margin-right: 8px; }
 
-/* ===== الأنشطة والرسوم التفاعلية (الإصدار 1.2) ===== */
-.tabs { grid-template-columns: repeat(4, 1fr); }
-.hub { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
-#task .hub button { margin: 0; text-align: right; padding: 10px 12px; height: 100%; line-height: 1.4; }
-.hub i { font-style: normal; font-size: 28px; display: block; }
-.hub small { display: block; font-weight: normal; color: rgb(78, 105, 102); font-size: 13px; margin-top: 2px; }
+/* الأنشطة */
+.hub { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; }
+#task .hub button { margin: 0; text-align: right; padding: 12px; height: 100%; line-height: 1.4; border-radius: var(--r-lg); }
+.hub i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; margin-bottom: 6px; font-style: normal; color: #fff; background: var(--brand); }
+.hub i .ic { width: 26px; height: 26px; margin: 0; }
+.hub button:nth-child(4n+2) i { background: #b8691b; } .hub button:nth-child(4n+3) i { background: #7a4a8c; } .hub button:nth-child(4n+4) i { background: #1f6e9c; }
+.hub small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .ltr { direction: ltr; }
-.seg { display: flex; gap: 6px; margin: 10px 0; }
-#task .seg button { flex: 1 1 0; margin: 0; font-size: 14px; padding: 6px 4px; }
-.box { background: rgb(243, 248, 245); border-radius: 12px; padding: 10px 12px; margin: 8px 0; min-height: 70px; }
-.box b { color: rgb(8, 102, 100); }
-#task .opts { display: flex; gap: 6px; flex-wrap: wrap; }
-#task .opts button { flex: 1 1 auto; width: auto; margin: 0; }
+.seg { display: flex; gap: 4px; margin: 10px 0; padding: 4px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); }
+#task .seg button { flex: 1 1 0; margin: 0; font-size: 14px; padding: 6px 4px; border-color: transparent; background: transparent; box-shadow: none; }
+#task .seg .on { background: var(--brand); color: #fff; box-shadow: var(--sh-1); }
+.box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; margin: 8px 0; min-height: 70px; }
+.box b { color: var(--brand-ink); }
+#task .opts { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+#task .opts button { flex: 1 1 auto; width: auto; margin: 0; font-size: 15px; }
 .tile, .dam, .zone, .hit { cursor: pointer; }
-.tile rect { fill: white; stroke: rgb(154, 196, 188); stroke-width: 2; }
-.tile.ok rect { fill: rgb(209, 242, 217); stroke: rgb(53, 148, 97); }
-.tile.no rect { fill: rgb(255, 229, 216); stroke: rgb(198, 119, 73); }
-.tile.sel rect { fill: rgb(255, 220, 128); stroke: rgb(245, 172, 57); }
-.tile.end rect { fill: rgb(207, 230, 255); stroke: rgb(59, 127, 196); }
-.tile text, .dam text { font: bold 19px Tahoma, Arial, sans-serif; fill: rgb(21, 63, 70); text-anchor: middle; pointer-events: none; }
-.ctry { font: 16px Tahoma, Arial, sans-serif; fill: rgb(120, 136, 132); text-anchor: middle; }
-.rv { fill: none; stroke: rgb(120, 190, 220); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.rv.main { stroke: rgb(41, 159, 198); stroke-width: 9; }
-.rv.hi { stroke: rgb(245, 172, 57); }
+.tile rect { fill: #fff; stroke: #9ac4bc; stroke-width: 2; transition: fill var(--base); }
+.tile.z0 rect { fill: #f6e3b8; stroke: #cfa85a; } .tile.z1 rect { fill: #d5ecc8; stroke: #86b572; } .tile.z2 rect { fill: #e6e2a8; stroke: #b3ab58; } .tile.z3 rect { fill: #cddcd6; stroke: #7f9a8f; }
+.tile.ok rect { fill: var(--good-soft); stroke: var(--good); stroke-width: 3; }
+.tile.no rect { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 3; }
+.tile.sel rect { fill: var(--sel); stroke: #e0921c; stroke-width: 3; }
+.tile.end rect { fill: #cfe6ff; stroke: #2f73b8; stroke-width: 3; }
+.tile text, .dam text { font: 700 19px var(--font); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.ctry { font: 600 19px var(--font); fill: #566b68; text-anchor: middle; }
+.legend { display: flex; gap: 6px 12px; flex-wrap: wrap; justify-content: center; font-size: 13px; color: var(--muted); margin: 4px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-inline-end: 5px; vertical-align: -2px; background: var(--c); border: 1px solid rgba(0, 0, 0, .18); }
+.rv { fill: none; stroke: #7dc3e0; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.rv.main { stroke: var(--water); stroke-width: 9; }
+.rv.hi { stroke: var(--accent); }
 .hit { fill: none; stroke: transparent; stroke-width: 30; }
-.rl { font: bold 17px Tahoma, Arial, sans-serif; fill: rgb(20, 96, 128); text-anchor: middle; }
-.dam circle { fill: white; stroke: rgb(21, 63, 70); stroke-width: 3; }
+.rl { font: 700 17px var(--font); fill: #145f80; text-anchor: middle; }
+.dam circle { fill: #fff; stroke: var(--ink); stroke-width: 3; }
 .dam .hitc { fill: transparent; stroke: none; }
-#task .opts { margin: 8px 0; }
-#task .opts button { font-size: 15px; }
 .dam text { font-size: 15px; }
-.dam.sel circle:not(.hitc) { fill: rgb(255, 220, 128); stroke: rgb(210, 85, 22); }
+.dam.sel circle:not(.hitc) { fill: var(--sel); stroke: #d25516; }
 .zone { fill: transparent; }
-.zone.sel { fill: rgba(255, 220, 128, 0.55); stroke: rgb(210, 85, 22); stroke-width: 3; }
-.zone.ok { fill: rgba(60, 170, 100, 0.4); stroke: rgb(53, 148, 97); stroke-width: 3; }
+.zone.sel { fill: rgba(255, 220, 128, .55); stroke: #d25516; stroke-width: 3; }
+.zone.ok { fill: rgba(40, 160, 95, .38); stroke: var(--good); stroke-width: 3; }
 .zrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; direction: ltr; margin-top: 4px; }
 #task .zrow button { margin: 0; font-size: 13px; padding: 4px 2px; line-height: 1.3; direction: rtl; }
-#task .zrow .sel { background: rgb(255, 220, 128); border-color: rgb(245, 172, 57); }
-#task .card { min-height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; background: rgb(255, 250, 235); border: 2px solid rgb(226, 168, 44); border-radius: 18px; padding: 16px; font-weight: normal; }
-#task .card.flip { background: rgb(232, 245, 240); border-color: rgb(9, 107, 103); }
-.card .term { font-size: 26px; font-weight: bold; }
-.card small { color: rgb(78, 105, 102); }
+#task .zrow .sel { background: var(--sel); border-color: #e0921c; }
+#task .card { min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; background: var(--accent-soft); border: 2px solid var(--accent); border-radius: var(--r-lg); padding: 16px; font-weight: 400; box-shadow: 0 5px 0 #e3c483; animation: flip var(--base) var(--ease); }
+#task .card.flip { background: var(--brand-soft); border-color: var(--brand); box-shadow: 0 5px 0 #a9d3c9; }
+@keyframes flip { from { transform: rotateX(70deg); opacity: .3; } }
+.card .term { font-size: 28px; font-weight: 800; }
+.card small { color: var(--muted); }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
 #task .cols button { margin: 0 0 6px; font-size: 15px; padding: 6px 8px; line-height: 1.4; min-height: 58px; }
-#task .cols .sel { background: rgb(255, 220, 128); border-color: rgb(245, 172, 57); }
-.rail { border-right: 4px solid rgb(239, 187, 84); margin: 10px 8px; padding-right: 20px; }
-.rail div { position: relative; padding: 5px 0; }
-.rail div::before { content: ""; position: absolute; right: -29px; top: 13px; width: 14px; height: 14px; border-radius: 50%; background: rgb(9, 107, 103); border: 2px solid white; }
-.rail b { color: rgb(140, 81, 5); }
+#task .cols .sel { background: var(--sel); border-color: #e0921c; }
+.rail { border-right: 4px solid var(--accent); margin: 10px 8px; padding-right: 20px; }
+.rail div { position: relative; padding: 5px 0; animation: rise var(--base) var(--ease); }
+.rail div::before { content: ""; position: absolute; right: -29px; top: 13px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); border: 2px solid #fff; }
+.rail b { color: var(--accent-ink); }
 .rail small { display: block; }
-#task details { border-bottom: 2px solid rgb(239, 187, 84); }
-#task summary { font-weight: bold; font-size: 19px; padding: 11px 0; cursor: pointer; min-height: 44px; }
-#task summary span { font-size: 14px; color: rgb(78, 105, 102); font-weight: normal; margin-right: 8px; }
+
 @media (max-width: 650px) {
-  .tabs button { font-size: 13px; padding: 7px 1px; }
+  main { padding: 9px 9px 92px; }
+  #cover { margin-top: 1vh; }
+  header h1 { font-size: 22px; }
+  h2 { font-size: 20px; }
+  .tabs { position: fixed; z-index: 20; inset: auto 0 0 0; margin: 0; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px rgba(18, 52, 59, .1); }
+  .tabs button { font-size: 13px; min-height: 54px; border-color: transparent; box-shadow: none; background: transparent; color: var(--muted); }
+  .tabs .on { background: var(--brand-soft); color: var(--brand-ink); border-color: transparent; box-shadow: none; }
+  nav { margin: 8px 0; }
+  nav button { white-space: normal; font-size: 14px; padding: 4px 6px; }
+  #places { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 6px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+  #places button { flex: 0 0 auto; padding: 4px 14px; scroll-snap-align: center; }
+  .sheet > .bar { padding: 9px 12px; }
+  #info { padding: 12px; font-size: 17px; min-height: 118px; }
+  #score { font-size: 14px; }
+  #task { padding: 14px; }
+  #hint { font-size: 13px; }
   .hub small { font-size: 12px; }
 }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body><main>
@@ -275,9 +224,9 @@ progress { accent-color: rgb(8, 129, 117); width: 100%; }
 <label class="check"><input type="checkbox" id="keep"> احفظ تقدّمي على هذا الجهاز</label>
 <p class="small" id="privacy">بموافقة وليّ أمرك، اختر اسماً قصيراً. يُحفظ الاسم ووقت الدخول في حساب إدارة الموقع على Netlify ولا يظهران للزوار الآخرين. لا تكتب اسمك الكامل أو رقم هاتفك. إذا اخترت حفظ التقدّم فسيبقى اسمك وتقدّمك على هذا الجهاز فقط ويراهما من يستعمله، ويُمسحان بعد ٩٠ يوماً بلا استعمال أو عند الضغط على «امسح تقدّمي». ويحفظ المتصفح رمزاً عشوائياً لعدّ الزوّار.</p>
 <button class="on" id="join">ابدأ الرحلة ←</button><p role="alert" id="notice"></p></form></section>
-<div id="app" hidden><header><h1>رحلة العراق</h1><button id="switch" type="button" onclick="switchUser()">تبديل الطالب</button></header>
+<div id="app" hidden><header><h1><svg viewBox="0 0 40 40" aria-hidden="true" style="border-radius:50%"><rect width="40" height="40" fill="#0b6e69"/><circle cx="28" cy="12" r="5" fill="#ffd95a"/><path d="M0 27q10-7 20 0t20 0v13H0z" fill="#e9a23b"/><path d="M0 32q10-6 20 0t20 0v8H0z" fill="#2a9fc6"/><path d="M14 28V15m0 0q-6-2-8 3m8-3q-4-6-9-3m9 3q6-2 8 3m-8-3q4-6 9-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>رحلة العراق</h1><button id="switch" type="button" onclick="switchUser()">تبديل الطالب</button></header>
 <div class="bar"><b id="who"></b><span id="score"></span></div>
-<div class="tabs"><button onclick="tab(0)">المحافظات</button><button onclick="tab(1)">مجتمعنا</button><button onclick="tab(2)">اختبار شامل</button><button onclick="tab(3)">أنشطة</button></div>
+<div class="tabs" role="navigation" aria-label="الأقسام"><button onclick="tab(0)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11zM12 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>المحافظات</button><button onclick="tab(1)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0-1-5.8M17 14a6 6 0 0 1 4 6"/></svg>مجتمعنا</button><button onclick="tab(2)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>اختبار شامل</button><button onclick="tab(3)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5a2 2 0 1 1 4 0h5v5a2 2 0 1 0 0 4v5h-5a2 2 0 1 0-4 0H5v-5a2 2 0 1 1 0-4z"/></svg>أنشطة</button></div>
 <section class="sheet" id="task" aria-live="polite" hidden></section>
 <section id="geo">
 <nav><button onclick="mode(0)">استكشف الرسم</button><button onclick="mode(1)">أين أجد؟</button><button onclick="mode(2)">من أنا؟</button></nav>
@@ -295,6 +244,13 @@ const HOST='iraq-explore.netlify.app',DAY=864e5,PINS=[[19,35],[56,76],[82,66],[2
 const $=id=>document.getElementById(id),num=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let z=Math.floor(Math.random()*(j+1));[a[z],a[j]]=[a[j],a[z]]}return a};
+// ---------- أيقونات الواجهة (SVG) ----------
+const IC={star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',pencil:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',route:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6',drop:'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z',cards:'M8 4h10a1 1 0 0 1 1 1v12M5 7h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z',doc:'M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v4h4M9 12h6M9 16h6',mountain:'M3 19l6-11 4 6 2-3 6 8zM9 8l-1.5 3 1.5-1 1.5 1.2',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',book:'M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h6',trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8',medal:'M12 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM8 3l4 8 4-8M6 3h12',hourglass:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',pin:'M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11zM12 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',people:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0-1-5.8M17 14a6 6 0 0 1 4 6',quiz:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',puzzle:'M5 5h5a2 2 0 1 1 4 0h5v5a2 2 0 1 0 0 4v5h-5a2 2 0 1 0-4 0H5v-5a2 2 0 1 1 0-4z',back:'M9 14l-4-4 4-4M5 10h9a5 5 0 0 1 0 10h-3'};
+const ic=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[n]+'"/></svg>';
+const EM={'⭐':'star','🔎':'search','📝':'pencil','🎯':'target','🚗':'route','💧':'drop','🃏':'cards','📄':'doc','⛰':'mountain','🔗':'link','📘':'book','🏆':'trophy','📚':'book','🏅':'medal','🗺':'map','✏':'pencil','🏁':'target','⏳':'hourglass','🧭':'pin','💬':'people'};
+const big=e=>{const k=EM[String(e).replace(/\uFE0F/g,'')];return k?ic(k):e};
+// شريط النتيجة: أول مقطع رمز يُحوَّل إلى أيقونة
+const SCORE={set textContent(v){const s=String(v),i=s.indexOf(' '),k=EM[s.slice(0,i).replace(/\uFE0F/g,'')];if(k)$('score').innerHTML=ic(k)+esc(s.slice(i+1));else $('score').textContent=s}};
 // التخزين المحلي: كل الوصول داخل try لأن المتصفح قد يمنعه
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // معلم خاص بكل محافظة يطابق النقطة الثالثة في بياناتها. المحافظات غير المذكورة هنا تستعمل الرسم العام.
@@ -330,7 +286,7 @@ if(name==='البصرة')building='<path d="M-137 -40H130L98 4H-105Z" fill="#193
 let hill=i===0?'M0 193L73 92L115 124L217 17L341 161L410 96L530 189V244H0Z':i===3?'M0 201L46 131H213L253 166H301L350 216V240H0Z':i>4?'M0 187Q240 172 530 194V236H0Z':'M0 176Q80 77 195 160Q300 59 470 201V250H0Z';if(['المثنى','النجف الأشرف','كربلاء المقدسة','البصرة'].includes(name))hill='M0 190L30 125L160 100L204 124L243 155L455 200V225H0Z';
 let crop=[0,4,6].includes(i)?rep(5,j=>'<g transform="translate('+(68+j*60)+' '+(j%2?375:344)+')"><rect x="-6" y="-60" width="12" height="70" fill="#885129"/>'+(i===6?rep(7,k=>'<path transform="rotate('+k*51+' 0 -75)" d="M0-75Q-20-109 4-132Q17-100 0-75" fill="#235f44"/>'):'<circle cy="-56" r="42" fill="#246d48"/><circle cy="-76" r="34" fill="#469450"/>')+rep(5,k=>'<circle cx="'+(-21+k*10)+'" cy="'+(-50-k%3*12)+'" r="7" fill="'+(i===4?'#ff9928':i===6?'#b96a27':'#813b64')+'"/>')+'</g>'):rep(30,j=>'<g transform="translate('+(20+j%15*21)+' '+(343+44*Math.floor(j/15)+j%3*4)+')"><path d="M0 0V-50M0-12L-14-26M0-21L12-36" fill="none" stroke="#41743f" stroke-width="5"/>'+(i===3?'<circle cy="-55" r="14" fill="#ffbf09"/><circle cy="-55" r="7" fill="#704120"/>':i===2?'<circle cy="-51" r="12" fill="white"/>':'<ellipse rx="6" ry="20" cy="-54" fill="#f9c349"/>')+'</g>');
 let river='M480 174C305 230 690 242 501 305Q441 332 469 427';
-return '<svg aria-hidden="true" viewBox="0 0 900 415"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#81d5ed"/><stop offset="1" stop-color="#fff1c3"/></linearGradient></defs><rect width="900" height="415" fill="#a6e2f2"/><circle cx="483" cy="65" r="42" fill="#ffda66"/><g class="float" fill="#ffffffcf">'+[330,579].map((x,j)=>'<g transform="translate('+x+' '+(46+j*29)+')"><ellipse rx="67" ry="15"/><circle cy="-12" r="22"/><circle cx="26" cy="-8" r="17"/></g>').join('')+'</g><path fill="'+b+'" d="'+hill+'"/>'+(i===0?'<path fill="white" d="M165 72L217 17L275 84L224 64L210 80L190 60Z"/>':'')+'<path d="M0 196Q190 171 404 188T900 166V415H0" fill="'+a+'"/><path d="M0 268Q285 179 395 250L341 415H0Z" fill="#779f49"/><path d="M582 320Q734 244 900 273V415H570Z" fill="'+b+'"/><path d="'+river+'" stroke="#fbe1a1" stroke-width="109" fill="none"/><path d="'+river+'" stroke="#299fc6" stroke-width="90" fill="none"/><path class="water" d="'+river+'" stroke="#9cecf8" stroke-dasharray="20 60" stroke-width="6" fill="none"/>'+ (i===3?'<ellipse cx="672" cy="191" rx="224" ry="35" fill="#299fc6"/>':'')+'<g transform="translate(740 244)"><ellipse cy="3" rx="132" ry="19" fill="#3333"/>'+building+'</g>'+crop+'<g transform="translate(466 385) scale(.68)"><path d="M-40 0H40L24 18H-21Z" fill="#9b6236"/><path d="M0 0V-55L29-5H0" fill="#fff2d0"/></g><path d="M642 339Q765 318 900 337V415H638Z" fill="'+a+'"/></svg>'}
+return '<svg aria-hidden="true" viewBox="0 0 900 415"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#74cbee"/><stop offset=".62" stop-color="#e6f6ea"/></linearGradient></defs><rect width="900" height="415" fill="url(#sky)"/><circle cx="483" cy="65" r="78" fill="#fff6b8" opacity=".45"/><circle cx="483" cy="65" r="42" fill="#ffd95a"/><g class="float" fill="#ffffffcf">'+[330,579].map((x,j)=>'<g transform="translate('+x+' '+(46+j*29)+')"><ellipse rx="67" ry="15"/><circle cy="-12" r="22"/><circle cx="26" cy="-8" r="17"/></g>').join('')+'</g><path fill="'+b+'" d="'+hill+'"/>'+(i===0?'<path fill="white" d="M165 72L217 17L275 84L224 64L210 80L190 60Z"/>':'')+'<path d="M0 196Q190 171 404 188T900 166V222H0Z" fill="#fff" opacity=".22"/>'+'<path d="M0 196Q190 171 404 188T900 166V415H0" fill="'+a+'"/><path d="M0 268Q285 179 395 250L341 415H0Z" fill="#779f49"/><path d="M582 320Q734 244 900 273V415H570Z" fill="'+b+'"/><path d="'+river+'" stroke="#fbe1a1" stroke-width="109" fill="none"/><path d="'+river+'" stroke="#299fc6" stroke-width="90" fill="none"/><path class="water" d="'+river+'" stroke="#9cecf8" stroke-dasharray="20 60" stroke-width="6" fill="none"/>'+ (i===3?'<ellipse cx="672" cy="191" rx="224" ry="35" fill="#299fc6"/>':'')+'<g transform="translate(740 244)"><ellipse cy="3" rx="132" ry="19" fill="#3333"/>'+building+'</g>'+crop+'<g transform="translate(466 385) scale(.68)"><path d="M-40 0H40L24 18H-21Z" fill="#9b6236"/><path d="M0 0V-55L29-5H0" fill="#fff2d0"/></g><path d="M642 339Q765 318 900 337V415H638Z" fill="'+a+'"/></svg>'}
 // ---------- الطالب والتقدّم ----------
 let user={name:'',keep:false,seen:new Set(),asked:new Set(),best:null};
 function profiles(){const p=LS.get('iraqProfiles')||{};let ch=false;for(const n in p)if(!p[n]||Date.now()-(p[n].t||0)>90*DAY){delete p[n];ch=true}if(ch)LS.set('iraqProfiles',p);return p}
@@ -365,7 +321,7 @@ let m=0,i=0,k=-1,q=0,pts=0,answered=false,fail=false,deck=[],missed=[],options=[
 function mode(n){m=n;q=pts=0;missed=[];k=-1;armed=0;if(m)deck=shuffle(P.map((_,j)=>[j,Math.floor(Math.random()*(m===1?4:2))]));start()}
 function start(){answered=fail=false;k=-1;if(m){i=deck[q][0];perm=shuffle([0,1,2,3]);options=shuffle([i,...shuffle(P.map((_,j)=>j).filter(j=>j!==i)).slice(0,2)])}draw()}
 function visit(j){if(m){m=0;q=pts=0;missed=[]}i=j;k=-1;draw(true)}
-function score(){$('score').textContent=m?'⭐ '+num(pts)+' من '+num(deck.length):'🔎 '+num(user.seen.size)+' من '+num(P.length*4)}
+function score(){SCORE.textContent=m?'⭐ '+num(pts)+' من '+num(deck.length):'🔎 '+num(user.seen.size)+' من '+num(P.length*4)}
 function draw(center){
  score();const d=P[i],pl=$('places'),left=pl.scrollLeft
  document.querySelectorAll('nav button').forEach((e,j)=>e.className=j===m?'on':'')
@@ -375,7 +331,7 @@ function draw(center){
  $('hint').textContent=m?'السؤال '+num(q+1)+' من '+num(deck.length):'ص '+num(d.pages)+' • المس الأرقام'
  $('scene').innerHTML=art(d.art,d.name).replace('<svg ','<svg role="img" aria-label="رسم توضيحي'+(m===2?'':' لمحافظة '+esc(d.name))+'" ')+(m===2?'':PINS.map(([x,y],j)=>{const n=num((m===1?perm[j]:j)+1);return '<button aria-label="النقطة '+n+(m?'':': '+esc(d.points[j].title))+'" class="pin '+(k===j?'sel':!m&&user.seen.has(i*4+j)?'done':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="pin('+j+')">'+n+'</button>'}).join(''))
  $('info').innerHTML=!m
-  ?'<b>'+esc(k<0?'ماذا تعرف عن '+d.name+'؟':d.points[k].title)+'</b><p>'+esc(k<0?d.intro:d.points[k].text)+'</p>'+(d.lesson&&k<0?'<button class="on" onclick="lesson('+i+')">ابدأ '+esc(d.lesson.title)+' · ص '+num(d.lesson.pages)+'</button>':'')+(k<0&&minCount(d.name)?'<button class="min-btn" onclick="ministerial(P['+i+'].name,\'\',0)">📝 أسئلة وزارية عن '+esc(d.name)+' · '+num(minCount(d.name))+'</button>':'')
+  ?'<b>'+esc(k<0?'ماذا تعرف عن '+d.name+'؟':d.points[k].title)+'</b><p>'+esc(k<0?d.intro:d.points[k].text)+'</p>'+(d.lesson&&k<0?'<button class="on" onclick="lesson('+i+')">ابدأ '+esc(d.lesson.title)+' · ص '+num(d.lesson.pages)+'</button>':'')+(k<0&&minCount(d.name)?'<button class="min-btn" onclick="ministerial(P['+i+'].name,\'\',0)">'+ic('pencil')+'أسئلة وزارية عن '+esc(d.name)+' · '+num(minCount(d.name))+'</button>':'')
   :'<b>'+esc(m===1?'المس الرقم الذي يدل على: '+d.points[deck[q][1]].title:deck[q][1]?d.riddle:d.find)+'</b><div id="choices">'+(m===2?options.map(j=>'<button onclick="answer('+j+',this)">'+esc(P[j].name)+'</button>').join(''):'')+'</div><p id="msg"></p>'
  $('next').hidden=!!m;$('next').textContent=m?'السؤال التالي ←':'المحافظة التالية ←';$('again').textContent=m?'أعد التحدّي':'ابدأ من جديد'
 }
@@ -413,21 +369,21 @@ function tab(n){
 }
 function begin(list,isReview){round=list;pos=0;errors=[];review=isReview;ask()}
 function ask(){
- locked=false;$('score').textContent='⭐ '+num(pos-errors.length)+' / '+num(round.length)
+ locked=false;SCORE.textContent='⭐ '+num(pos-errors.length)+' / '+num(round.length)
  const item=round[pos],area=$('task')
  if(!item){
   const pct=Math.round(100*(pos-errors.length)/pos)
   if(tabId===2&&!review&&(user.best==null||pct>user.best)){user.best=pct;who()}
   save()
-  area.innerHTML='<div class="stamp">'+(errors.length?'📚':'🏆')+'</div><h2>'+(review?'نتيجة المراجعة ':'نتيجتك ')+num(pct)+' من ١٠٠</h2><p>'+(errors.length?'راجع الصفحات '+[...new Set(errors.map(x=>num(x.page)))].join('، '):'أحسنت! أجبت عن جميع الأسئلة بشكل صحيح.')+'</p>'+(errors.length?'<button onclick="begin(errors,true)">راجع الأسئلة التي أخطأت فيها</button>':'')+'<button class="on" onclick="tab(tabId)">جولة جديدة</button>'+(tabId===1?socBtn():'')
+  area.innerHTML='<div class="stamp">'+big(errors.length?'📚':'🏆')+'</div><h2>'+(review?'نتيجة المراجعة ':'نتيجتك ')+num(pct)+' من ١٠٠</h2><p>'+(errors.length?'راجع الصفحات '+[...new Set(errors.map(x=>num(x.page)))].join('، '):'أحسنت! أجبت عن جميع الأسئلة بشكل صحيح.')+'</p>'+(errors.length?'<button onclick="begin(errors,true)">راجع الأسئلة التي أخطأت فيها</button>':'')+'<button class="on" onclick="tab(tabId)">جولة جديدة</button>'+(tabId===1?socBtn():'')
   return}
- area.innerHTML=(tabId===1&&!pos&&!review?socBtn():'')+'<b>'+(tabId===1?'مجتمعنا العراقي':'اختبار الوحدتين')+' · '+num(pos+1)+' من '+num(round.length)+'</b><progress value="'+pos+'" max="'+round.length+'"></progress><div class="stamp">'+item.icon+'</div><h2>'+esc(item.stem)+'</h2>'+shuffle([item.answer,...item.distractors]).map(t=>'<button data-opt="'+(t===item.answer?1:0)+'" onclick="checkOpt(this)">'+esc(t)+'</button>').join('')+'<div id="why"></div>'
+ area.innerHTML=(tabId===1&&!pos&&!review?socBtn():'')+'<b>'+(tabId===1?'مجتمعنا العراقي':'اختبار الوحدتين')+' · '+num(pos+1)+' من '+num(round.length)+'</b><progress value="'+pos+'" max="'+round.length+'"></progress><div class="stamp">'+big(item.icon)+'</div><h2>'+esc(item.stem)+'</h2>'+shuffle([item.answer,...item.distractors]).map(t=>'<button data-opt="'+(t===item.answer?1:0)+'" onclick="checkOpt(this)">'+esc(t)+'</button>').join('')+'<div id="why"></div>'
 }
 function checkOpt(b){
  if(locked)return;locked=true;const a=round[pos],ok=b.dataset.opt==='1'
  if(!ok){errors.push(a);b.className='bad'}
  document.querySelectorAll('[data-opt]').forEach(el=>{el.disabled=true;if(el.dataset.opt==='1')el.className='good'})
- user.asked.add(a.id);pos++;$('score').textContent='⭐ '+num(pos-errors.length)+' / '+num(round.length)
+ user.asked.add(a.id);pos++;SCORE.textContent='⭐ '+num(pos-errors.length)+' / '+num(round.length)
  $('why').innerHTML='<b>'+(ok?'أحسنت!':'الإجابة الصحيحة هي '+esc(a.answer))+'</b><p>'+esc(a.why)+'</p><small>كتاب الاجتماعيات · ص '+num(a.page)+'</small><button class="on" onclick="ask()">'+(pos===round.length?'شاهد النتيجة':'التالي ←')+'</button>'
  $('why').scrollIntoView({block:'nearest',behavior:'smooth'})
 }
@@ -436,8 +392,8 @@ let L=null,ls=0;
 function lesson(j){L=P[j].lesson;ls=0;$('geo').hidden=true;$('task').hidden=false;step();window.scrollTo(0,0)}
 function nextBtn(page){return '<small>كتاب الاجتماعيات · ص '+num(page)+'</small><button class="on" onclick="ls++;step()">'+(ls===L.steps.length-1?'أنهِ الدرس':'التالي ←')+'</button>'}
 function step(){
- const s=L.steps[ls],a=$('task');$('score').textContent='📘 '+num(Math.min(ls+1,L.steps.length))+' / '+num(L.steps.length)
- if(!s){a.innerHTML='<div class="stamp">🏅</div><h2>أتممت '+esc(L.title)+'</h2><p>راجع الصفحات '+num(L.pages)+' في كتابك ثم جرّب الاختبار الشامل.</p><button class="on" onclick="tab(0)">ارجع إلى المحافظات</button>';return}
+ const s=L.steps[ls],a=$('task');SCORE.textContent='📘 '+num(Math.min(ls+1,L.steps.length))+' / '+num(L.steps.length)
+ if(!s){a.innerHTML='<div class="stamp">'+big('🏅')+'</div><h2>أتممت '+esc(L.title)+'</h2><p>راجع الصفحات '+num(L.pages)+' في كتابك ثم جرّب الاختبار الشامل.</p><button class="on" onclick="tab(0)">ارجع إلى المحافظات</button>';return}
  const head='<b>'+esc(L.title)+' · '+esc(s.label)+' · '+num(ls+1)+' من '+num(L.steps.length)+'</b><progress value="'+ls+'" max="'+L.steps.length+'"></progress><h2>'+esc(s.stem)+'</h2>'
  a.innerHTML=head+(s.type==='choice'
   ?shuffle(s.options.map((_,x)=>x)).map(x=>'<button onclick="lpick('+x+',this)">'+esc(s.options[x].text)+'</button>').join('')
@@ -457,7 +413,7 @@ function lsort(x,y,b){
 }
 // ---------- الأسئلة الوزارية ----------
 const SOCT='مجتمعنا العراقي',MTOPICS=[...new Set(MIN.map(x=>x.topic))],minCount=t=>MINU.filter(x=>x.topic===t).length;
-const socBtn=()=>minCount(SOCT)?'<button class="min-btn" onclick="ministerial(SOCT,\'\',1)">📝 أسئلة وزارية عن مجتمعنا · '+num(minCount(SOCT))+'</button>':'';
+const socBtn=()=>minCount(SOCT)?'<button class="min-btn" onclick="ministerial(SOCT,\'\',1)">'+ic('pencil')+'أسئلة وزارية عن مجتمعنا · '+num(minCount(SOCT))+'</button>':'';
 // تطبيع للمقارنة: يتجاهل التشكيل وأشكال الألف والهمزات و«ال» التعريف والمسافات
 const plain=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').map(w=>w.replace(/^ال/,'')).join('');
 const minOptions=x=>{const g=x.text.match(/\(([^()]*،[^()]*)\)[^()]*$/);return g?g[1].split('،').map(o=>o.trim()):[]};
@@ -468,7 +424,7 @@ function ministerial(topic,type,back){
  minHook=null;minTopic=topic;minType=type||'';if(back!=null)minBack=back
  const all=MINU.filter(x=>x.topic===topic),order=['تعريف','فراغ','صح/خطأ','اختيار','علل / اذكر السبب','انسب','مقالي (تكلم/اذكر/عدد)','رسم خريطة'],types=[...new Set(all.map(x=>x.type))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))
  minList=all.filter(x=>!minType||x.type===minType).sort((a,b)=>b.seen.length-a.seen.length||b.year-a.year)
- $('geo').hidden=true;$('task').hidden=false;$('score').textContent='📝 '+num(all.length)+' وزاري'
+ $('geo').hidden=true;$('task').hidden=false;SCORE.textContent='📝 '+num(all.length)+' وزاري'
  $('task').innerHTML='<b>أسئلة وزارية</b><select id="mintopic" aria-label="الموضوع" onchange="ministerial(this.value)">'+MTOPICS.map(t=>'<option'+(t===topic?' selected':'')+' value="'+esc(t)+'">'+esc(t)+' · '+num(minCount(t))+'</option>').join('')+'</select>'
   +'<p class="small">من امتحانات ٢٠١٧–٢٠٢٦، والأكثر تكراراً أولاً. أُبقي فقط ما يطابق نص الكتاب الحالي. الأجوبة من حلول منشورة أو من نص الكتاب، وليست الأجوبة النموذجية الرسمية.</p>'
   +'<div class="filters"><button class="'+(minType?'':'on')+'" onclick="ministerial(minTopic)">الكل '+num(all.length)+'</button>'+types.map((t,j)=>'<button class="'+(t===minType?'on':'')+'" data-t="'+esc(t)+'" onclick="ministerial(minTopic,this.dataset.t)">'+esc(t.split(' ')[0])+' '+num(all.filter(x=>x.type===t).length)+'</button>').join('')+'</div>'
@@ -496,26 +452,26 @@ function minCheck(j,given,b){
 }
 // ---------- الأنشطة والرسوم التفاعلية ----------
 const A=/*__ACTIVITIES__*/{};
-const back='<button onclick="tab(3)">↩ كل الأنشطة</button>',src=p=>'<small>كتاب الاجتماعيات · ص '+num(p)+'</small>',rnd=n=>Math.floor(Math.random()*n);
+const back='<button onclick="tab(3)">'+ic('back')+'كل الأنشطة</button>',src=p=>'<small>كتاب الاجتماعيات · ص '+num(p)+'</small>',rnd=n=>Math.floor(Math.random()*n);
 const seg=(labels,cur,fn)=>'<div class="seg">'+labels.map((l,j)=>'<button class="'+(j===cur?'on':'')+'" onclick="'+fn+'('+j+')">'+l+'</button>').join('')+'</div>';
 const key=fn=>' role="button" tabindex="0" onclick="'+fn+'" onkeydown="if(event.key===\'Enter\')'+fn+'"';
 // التعريفات الوزارية بلا تكرار، وأوراق الامتحانات مجمّعة حسب السنة والدور
 const DEFS=(()=>{const m=new Map();for(const x of MIN)if(x.type==='تعريف'){const k=plain(x.text);if(!m.has(k))m.set(k,{...x,seen:[]});m.get(k).seen.push(x.year+' '+x.round)}return [...m.values()]})();
 const EXAMS=(()=>{const m=new Map();for(const x of MIN){const k=x.year+' · '+x.round;if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return [...m].map(([k,items])=>({k,items})).sort((a,b)=>b.items[0].year-a.items[0].year)})();
 const ACTS=[
- ['🗺️','خريطة المحافظات','ضع المحافظة في مكانها وارسم رحلة بين محافظتين',()=>mapAct(0)],
- ['🃏','بطاقات التعريفات','مصطلحات وردت في الأسئلة الوزارية',()=>cards()],
- ['📄','ورقة امتحان','حلّ ورقة وزارية كاملة واحسب درجتك',()=>exam()],
- ['💧','الأنهار والسدود','كل سد ونهره ومحافظته',()=>rivers(0)],
- ['⛰️','أقسام السطح','من الهضبة الغربية إلى الجبال',()=>terrain(0)],
- ['⏳','الخط الزمني','رتّب الأحداث من الأقدم إلى الأحدث',()=>timeline()],
- ['🔗','لعبة التوصيل','صِل المَعلم أو السد أو الحقل بمحافظته',()=>match(0)]
+ ['map','خريطة المحافظات','ضع المحافظة في مكانها وارسم رحلة بين محافظتين',()=>mapAct(0)],
+ ['cards','بطاقات التعريفات','مصطلحات وردت في الأسئلة الوزارية',()=>cards()],
+ ['doc','ورقة امتحان','حلّ ورقة وزارية كاملة واحسب درجتك',()=>exam()],
+ ['drop','الأنهار والسدود','كل سد ونهره ومحافظته',()=>rivers(0)],
+ ['mountain','أقسام السطح','من الهضبة الغربية إلى الجبال',()=>terrain(0)],
+ ['hourglass','الخط الزمني','رتّب الأحداث من الأقدم إلى الأحدث',()=>timeline()],
+ ['link','لعبة التوصيل','صِل المَعلم أو السد أو الحقل بمحافظته',()=>match(0)]
 ];
 function hub(){
- $('score').textContent='🎯 '+num(ACTS.length)+' أنشطة'
- $('task').innerHTML='<b>أنشطة ورسوم تفاعلية</b><p class="small">الرسوم تخطيطية للتعلّم وليست خرائط دقيقة. كل معلومة معها رقم صفحتها في الكتاب.</p><div class="hub">'+ACTS.map((a,j)=>'<button onclick="ACTS['+j+'][3]()"><i>'+a[0]+'</i>'+a[1]+'<small>'+a[2]+'</small></button>').join('')+'</div>'
+ SCORE.textContent='🎯 '+num(ACTS.length)+' أنشطة'
+ $('task').innerHTML='<b>أنشطة ورسوم تفاعلية</b><p class="small">الرسوم تخطيطية للتعلّم وليست خرائط دقيقة. كل معلومة معها رقم صفحتها في الكتاب.</p><div class="hub">'+ACTS.map((a,j)=>'<button onclick="ACTS['+j+'][3]()"><i>'+ic(a[0])+'</i>'+a[1]+'<small>'+a[2]+'</small></button>').join('')+'</div>'
 }
-const done=(emoji,title,text,fn)=>'<div class="stamp">'+emoji+'</div><h2>'+title+'</h2><p>'+text+'</p><button class="on" onclick="'+fn+'">جولة جديدة</button>'+back;
+const done=(emoji,title,text,fn)=>'<div class="stamp">'+big(emoji)+'</div><h2>'+title+'</h2><p>'+text+'</p><button class="on" onclick="'+fn+'">جولة جديدة</button>'+back;
 
 // ----- 1) خريطة المحافظات التخطيطية -----
 const TN=Object.keys(A.tiles||{}),nick=n=>(A.short||{})[n]||n,near=(a,b)=>A.neighbors[TN[a]].includes(TN[b])||A.neighbors[TN[b]].includes(TN[a]);
@@ -523,7 +479,7 @@ function hops(a,b){const d={[a]:0},q=[a];while(q.length){const x=q.shift();if(x=
 let mp={};
 function mapSvg(){
  return '<div class="ltr"><svg viewBox="0 0 480 520" role="group" aria-label="خريطة تخطيطية لمحافظات العراق">'+A.countries.map(c=>'<text class="ctry" x="'+c[1]+'" y="'+c[2]+'">'+c[0]+'</text>').join('')
- +TN.map((n,j)=>{const [c,r]=A.tiles[n],x=19+c*112,y=30+r*78,show=mp.show.has(j);return '<g class="tile '+(mp.cls[j]||'')+'"'+key('mapTap('+j+')')+' aria-label="'+(show?esc(n):'مربع بلا اسم')+'"><rect x="'+x+'" y="'+y+'" width="106" height="72" rx="12"/><text x="'+(x+53)+'" y="'+(y+42)+'">'+(show?esc(nick(n)):'؟')+'</text></g>'}).join('')+'</svg></div>'
+ +TN.map((n,j)=>{const [c,r]=A.tiles[n],x=19+c*112,y=30+r*78,show=mp.show.has(j);return '<g class="tile '+(mp.cls[j]||(show?'z'+A.terrain[n].zones[0]:''))+'"'+key('mapTap('+j+')')+' aria-label="'+(show?esc(n):'مربع بلا اسم')+'"><rect x="'+x+'" y="'+y+'" width="106" height="72" rx="12"/><text x="'+(x+53)+'" y="'+(y+42)+'">'+(show?esc(nick(n)):'؟')+'</text></g>'}).join('')+'</svg></div><div class="legend">'+[['#f6e3b8',0],['#d5ecc8',1],['#e6e2a8',2],['#cddcd6',3]].map(c=>'<span style="--c:'+c[0]+'">'+A.zones[c[1]].name+'</span>').join('')+'</div>'
 }
 function mapAct(mode){
  mp={mode,show:new Set(),cls:{},q:0,pts:0,fail:0,sel:-1,over:false,msg:''}
@@ -533,10 +489,10 @@ function mapAct(mode){
 }
 function mapDraw(){
  const m=mp.mode;let ask,extra=''
- if(m===0){ask=mp.over?'انتهت الجولة':'المس مكان محافظة: '+TN[mp.deck[mp.q]];$('score').textContent='⭐ '+num(mp.pts)+' من '+num(mp.deck.length)}
- if(m===1){ask=mp.over?'حدّدت خمس محافظات':mp.sel<0?'المس أي مربع ثم اختر اسم محافظته':'ما اسم المحافظة في المربع الأصفر؟';$('score').textContent='⭐ '+num(mp.show.size)+' من ٥'
+ if(m===0){ask=mp.over?'انتهت الجولة':'المس مكان محافظة: '+TN[mp.deck[mp.q]];SCORE.textContent='⭐ '+num(mp.pts)+' من '+num(mp.deck.length)}
+ if(m===1){ask=mp.over?'حدّدت خمس محافظات':mp.sel<0?'المس أي مربع ثم اختر اسم محافظته':'ما اسم المحافظة في المربع الأصفر؟';SCORE.textContent='⭐ '+num(mp.show.size)+' من ٥'
   if(mp.sel>=0)extra='<div class="opts">'+mp.opts.map(o=>'<button onclick="mapName('+o+',this)">'+esc(TN[o])+'</button>').join('')+'</div>'}
- if(m===2){ask='سافر من '+TN[mp.a]+' إلى '+TN[mp.b];$('score').textContent='🚗 '+num(mp.path.length-1)+' انتقال'
+ if(m===2){ask='سافر من '+TN[mp.a]+' إلى '+TN[mp.b];SCORE.textContent='🚗 '+num(mp.path.length-1)+' انتقال'
   mp.cls={};mp.path.forEach(j=>mp.cls[j]='ok');mp.cls[mp.a]='sel';if(!mp.over)mp.cls[mp.b]='end'}
  if(m===0&&mp.over)extra=done('🗺️','عرفت مواقع '+num(mp.pts)+' من '+num(mp.deck.length)+' من المحاولة الأولى','تدرّب أيضاً على رسم خريطة العراق في دفترك؛ سؤال «ارسم خريطة العراق وحدّد عليها خمس محافظات» يتكرر في الأسئلة الوزارية.','mapAct(0)')
  if(m===1&&mp.over)extra=done('✏️','حدّدت خمس محافظات','في الامتحان ترسم الخريطة بيدك. ارسمها الآن في دفترك وضع عليها المحافظات الخمس نفسها.','mapAct(1)')
@@ -587,9 +543,9 @@ function rivers(mode){
 }
 function riverDraw(){
  const head='<b>الأنهار والسدود</b>'+seg(['استكشف','اختبر نفسك'],rv.mode,'rivers')
- if(!rv.mode){$('score').textContent='💧 '+num(A.dams.length)+' سداً'
+ if(!rv.mode){SCORE.textContent='💧 '+num(A.dams.length)+' سداً'
   $('task').innerHTML=head+riverSvg()+'<div class="box" id="rvmsg" aria-live="polite">'+(rv.msg||'المس رقم السد أو مجرى النهر. الرسم تخطيطي والشمال في الأعلى.')+'</div><div class="opts">'+A.dams.map((d,j)=>'<button class="'+(rv.dam===j?'on':'')+'" onclick="damTap('+j+')">'+num(j+1)+' '+esc(d.name)+'</button>').join('')+'</div>'+back;return}
- $('score').textContent='⭐ '+num(rv.pts)+' من '+num(rv.deck.length)
+ SCORE.textContent='⭐ '+num(rv.pts)+' من '+num(rv.deck.length)
  if(rv.q===rv.deck.length){$('task').innerHTML=head+done(rv.pts===rv.deck.length?'🏆':'💧','أجبت عن '+num(rv.pts)+' من '+num(rv.deck.length),'راجع خريطة السدود والمشاريع المائية في الكتاب (ص ٧).','rivers(1)');return}
  const [j,kind]=rv.deck[rv.q],d=A.dams[j],ans=kind?d.province:RV(d.river).name
  const pool=[...new Set(A.dams.map(x=>kind?x.province:RV(x.river).name))].filter(x=>x!==ans)
@@ -609,20 +565,20 @@ function riverAns(b){
 let fc={};
 function cards(){fc={q:shuffle(DEFS.map((_,j)=>j)).sort((a,b)=>DEFS[b].seen.length-DEFS[a].seen.length),known:0,flip:false};cardDraw()}
 function cardDraw(){
- $('score').textContent='🃏 '+num(fc.known)+' من '+num(DEFS.length)
+ SCORE.textContent='🃏 '+num(fc.known)+' من '+num(DEFS.length)
  if(!fc.q.length){$('task').innerHTML=done('🏅','عرفت التعريفات كلها','عددها '+num(DEFS.length)+' تعريفاً وردت في أسئلة ٢٠١٧–٢٠٢٦. اكتبها في دفترك لتثبيتها.','cards()');return}
  const x=DEFS[fc.q[0]]
  $('task').innerHTML='<b>بطاقات التعريفات · بقي '+num(fc.q.length)+'</b><p class="small">عرّف المصطلح بصوتك أو في دفترك، ثم اقلب البطاقة وقارن.</p>'
   +'<button class="card'+(fc.flip?' flip':'')+'" onclick="fc.flip=!fc.flip;cardDraw()">'+(fc.flip?'<b>'+esc(x.text)+'</b><span>'+esc(x.answer)+'</span><small>'+esc(x.topic)+' · ص '+num(x.page)+'</small>':'<span class="term">'+esc(x.text)+'</span><small>المس البطاقة لترى التعريف</small>')+'</button>'
   +(fc.flip?'<div class="pair"><button onclick="cardNext(0)">↺ أعدها لي</button><button class="on" onclick="cardNext(1)">✓ عرفتها</button></div>':'')
-  +'<p class="small">وردت '+num(x.seen.length)+' مرة: '+x.seen.map(s=>esc(num(s))).join('، ')+'. الجواب من حل منشور أو من نص الكتاب.</p>'+back
+  +'<p class="small">مرات ورودها '+num(x.seen.length)+': '+x.seen.map(s=>esc(num(s))).join('، ')+'. الجواب من حل منشور أو من نص الكتاب.</p>'+back
 }
 function cardNext(ok){const j=fc.q.shift();if(ok)fc.known++;else fc.q.push(j);fc.flip=false;cardDraw()}
 
 // ----- 4) محاكاة الورقة الوزارية -----
 let ex=null;
 function exam(n){
- if(n==null){ex=null;minHook=null;$('score').textContent='📄 '+num(EXAMS.length)+' أوراق'
+ if(n==null){ex=null;minHook=null;SCORE.textContent='📄 '+num(EXAMS.length)+' أوراق'
   $('task').innerHTML='<b>ورقة امتحان وزاري</b><p class="small">اختر ورقة. تعليمات الورقة الحقيقية: أجب عن خمسة أسئلة فقط، ولكل سؤال ٢٠ درجة.</p>'+EXAMS.map((e,j)=>'<button onclick="exam('+j+')">'+esc(num(e.k))+' · '+num(e.items.length)+' فقرة</button>').join('')+back;return}
  const e=EXAMS[n];minList=e.items;minHook=exHook
  ex={n,res:{},qs:[...new Set(e.items.map(x=>x.question))].sort()}
@@ -637,7 +593,7 @@ function exHook(j,ok,row){
 }
 function exSelf(j,v,b){ex.res[j]=v;b.parentNode.querySelectorAll('button').forEach(e=>e.disabled=true);b.className=v?'good':'bad';exLive()}
 function exMarks(){return ex.qs.map(qn=>{const idx=minList.map((x,j)=>x.question===qn?j:-1).filter(j=>j>=0),got=idx.filter(j=>ex.res[j]===1).length,tried=idx.filter(j=>j in ex.res).length;return {qn,n:idx.length,got,tried,mark:Math.round(20*got/idx.length)}})}
-function exLive(){const mk=exMarks(),total=mk.map(x=>x.mark).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0);mk.forEach((x,qi)=>{$('exq'+qi).textContent=x.tried?'✓ '+num(x.got)+' من '+num(x.n):''});$('score').textContent='📄 '+num(total)+' من ١٠٠';return [mk,total]}
+function exLive(){const mk=exMarks(),total=mk.map(x=>x.mark).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0);mk.forEach((x,qi)=>{$('exq'+qi).textContent=x.tried?'✓ '+num(x.got)+' من '+num(x.n):''});SCORE.textContent='📄 '+num(total)+' من ١٠٠';return [mk,total]}
 function exScore(){
  const [mk,total]=exLive(),box=$('exres');box.hidden=false
  box.innerHTML='<b>درجتك التقديرية '+num(total)+' من ١٠٠</b><br>'+mk.map(x=>esc(num(x.qn))+': '+num(x.mark)+' من ٢٠').join(' · ')+'<br><small>حُسبت أفضل خمسة أسئلة. درجة السؤال موزّعة بالتساوي على فروعه الموجودة هنا، وهذا تقريب: توزيع الدرجات الرسمي وخيارات «أجب عن فرعين» غير مطبّقة، وبعض الفقرات غير المقروءة في صورة الورقة محذوف.</small>'
@@ -648,7 +604,7 @@ function exScore(){
 let tl={};
 function timeline(){const items=shuffle(A.timeline).slice(0,6);tl={pool:items,sorted:[...items].sort((a,b)=>a.order-b.order),n:0,pts:0,fail:false,msg:''};tlDraw()}
 function tlDraw(){
- $('score').textContent='⭐ '+num(tl.pts)+' من '+num(tl.sorted.length)
+ SCORE.textContent='⭐ '+num(tl.pts)+' من '+num(tl.sorted.length)
  const rail='<div class="rail">'+tl.sorted.slice(0,tl.n).map(e=>'<div><b>'+esc(num(e.year))+'</b> · '+esc(e.event)+' '+src(e.page)+'</div>').join('')+'</div>'
  if(tl.n===tl.sorted.length){$('task').innerHTML='<b>الخط الزمني</b>'+rail+done(tl.pts===tl.n?'🏆':'⏳','رتّبت '+num(tl.pts)+' من '+num(tl.n)+' من المحاولة الأولى','السنوات الهجرية (هـ) أقدم من السنوات الميلادية الواردة هنا.','timeline()');return}
  $('task').innerHTML='<b>الخط الزمني</b><h2>'+(tl.n?'ما الحدث التالي في الزمن؟':'أي هذه الأحداث هو الأقدم؟')+'</h2>'+(tl.n?rail:'')+'<div class="box" id="tlmsg" aria-live="polite">'+(tl.msg||'اختر الأحداث واحداً بعد الآخر من الأقدم إلى الأحدث. تظهر السنة بعد الاختيار الصحيح.')+'</div>'+tl.pool.filter(e=>!tl.sorted.slice(0,tl.n).includes(e)).map(e=>'<button onclick="tlPick('+e.order+',this)">'+esc(e.event)+'</button>').join('')+back
@@ -674,8 +630,8 @@ function terrainSvg(){
 function terrain(mode){tr={mode,cls:{},q:0,pts:0,locked:false,msg:''};if(mode)tr.deck=shuffle(Object.keys(A.terrain)).slice(0,6);terrainDraw()}
 function terrainDraw(){
  const head='<b>أقسام سطح العراق</b>'+seg(['استكشف','اختبر نفسك'],tr.mode,'terrain')
- if(!tr.mode){$('score').textContent='⛰️ ٤ أقسام';$('task').innerHTML=head+terrainSvg()+'<div class="box" id="trmsg" aria-live="polite">'+(tr.msg||'المس أحد الأقسام الأربعة لترى وصفه والمحافظات التي يذكرها الكتاب فيه. الرسم مقطع تخطيطي من الغرب إلى الشرق.')+'</div>'+back;return}
- $('score').textContent='⭐ '+num(tr.pts)+' من '+num(tr.deck.length)
+ if(!tr.mode){SCORE.textContent='⛰️ ٤ أقسام';$('task').innerHTML=head+terrainSvg()+'<div class="box" id="trmsg" aria-live="polite">'+(tr.msg||'المس أحد الأقسام الأربعة لترى وصفه والمحافظات التي يذكرها الكتاب فيه. الرسم مقطع تخطيطي من الغرب إلى الشرق.')+'</div>'+back;return}
+ SCORE.textContent='⭐ '+num(tr.pts)+' من '+num(tr.deck.length)
  if(tr.q===tr.deck.length){$('task').innerHTML=head+done(tr.pts===tr.q?'🏆':'⛰️','أصبت في '+num(tr.pts)+' من '+num(tr.q),'راجع خريطة أقسام سطح العراق في الكتاب (ص ٥).','terrain(1)');return}
  const name=tr.deck[tr.q]
  $('task').innerHTML=head+'<p class="small">السؤال '+num(tr.q+1)+' من '+num(tr.deck.length)+'</p><h2>في أي أقسام السطح تقع أراضي '+esc(name)+'؟</h2><p class="small">قد يكون الجواب قسماً واحداً أو أكثر. اختر ثم اضغط «تحقّق».</p>'+terrainSvg()+'<div id="why">'+(tr.locked?tr.msg:'<button class="on" onclick="zoneCheck()">تحقّق</button>')+'</div>'+back
@@ -701,7 +657,7 @@ function match(s){
  mt={s,pairs,left:shuffle(pairs.map((_,j)=>j)),right:shuffle(pairs.map((_,j)=>j)),sel:-1,ok:new Set(),miss:0,bad:-1,msg:''};matchDraw()
 }
 function matchDraw(){
- $('score').textContent='🔗 '+num(mt.ok.size)+' من '+num(mt.pairs.length)
+ SCORE.textContent='🔗 '+num(mt.ok.size)+' من '+num(mt.pairs.length)
  const head='<b>لعبة التوصيل</b>'+seg(MSETS.map(x=>x[0]),mt.s,'match')
  if(mt.ok.size===mt.pairs.length){$('task').innerHTML=head+'<div class="rail">'+mt.pairs.map(p=>'<div><b>'+esc(p[0])+'</b> ← '+esc(p[1])+' '+src(p[2])+'</div>').join('')+'</div>'+done(mt.miss?'🔗':'🏆',mt.miss?'أكملت التوصيل بعد '+num(mt.miss)+' محاولة خاطئة':'وصّلت الكل من أول محاولة','','match('+mt.s+')');return}
  $('task').innerHTML=head+'<p class="small">المس العنصر في العمود الأيمن ثم محافظته في العمود الأيسر.</p><div class="cols"><div>'+mt.left.map(j=>'<button '+(mt.ok.has(j)?'disabled class="good"':'class="'+(mt.sel===j?'sel':'')+'"')+' onclick="matchPick('+j+')">'+esc(mt.pairs[j][0])+'</button>').join('')+'</div><div>'+mt.right.map(j=>'<button '+(mt.ok.has(j)?'disabled class="good"':'class="'+(mt.bad===j?'bad':'')+'"')+' onclick="matchTo('+j+')">'+esc(mt.pairs[j][1])+'</button>').join('')+'</div></div><div class="box" id="mtmsg" aria-live="polite">'+(mt.msg||'اختر عنصراً لتبدأ.')+'</div>'+back
@@ -712,7 +668,7 @@ function matchTo(j){
  if(j!==mt.sel){mt.miss++;mt.bad=j;mt.msg='ليست '+esc(mt.pairs[j][1])+'. جرّب محافظة أخرى.';return matchDraw()}
  const p=mt.pairs[j];mt.ok.add(j);mt.sel=mt.bad=-1;mt.msg='<b>صحيح:</b> '+esc(p[0])+' في '+esc(p[1])+'. '+src(p[2]);matchDraw()
 }
-$('allmin').textContent='📝 كل الأسئلة الوزارية · '+num(MINU.length);$('allmin').hidden=!MIN.length
+$('allmin').innerHTML=ic('pencil')+'كل الأسئلة الوزارية · '+num(MINU.length);$('allmin').hidden=!MIN.length
 // ---------- العدّاد (كما في الإصدار الأول) ----------
 async function visits(){
 if(location.hostname!==HOST)return;

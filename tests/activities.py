@@ -104,7 +104,7 @@ async def main():
       if w==360: await shot(pg,'08-rivers')
       await pg.evaluate("riverTap('diyala')"); ok(f'{w}: river tap lists its dams',await pg.evaluate("(t=>t.includes('سد دربندخان')&&t.includes('سد حمرين')&&t.includes('سد ديالى'))(document.getElementById('rvmsg').textContent)"))
       await pg.evaluate("rivers(1)")
-      ok(f'{w}: quiz diagram is not drawn (no giveaway)',await pg.evaluate("!document.querySelector('#task svg')"))
+      ok(f'{w}: quiz diagram is not drawn (no giveaway)',await pg.evaluate("!document.querySelector('#task svg[role=group]')"))
       for n in range(8):
         opts=await pg.evaluate("[...document.querySelectorAll('[data-opt]')].map(b=>b.dataset.opt)")
         if n==0: ok(f'{w}: river quiz has one right answer of 3',sorted(opts)==['0','0','1'],opts)

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="رحلة العراق: استكشاف تفاعلي لمحافظات العراق ومجتمعه لطلبة السادس الابتدائي.">
+<title>رحلة العراق | الاجتماعيات التفاعلية</title>
+<style>
+* { box-sizing: border-box; }
+
+body { background: rgb(247, 245, 235); color: rgb(21, 63, 70); font: 18px / 1.65 Tahoma, Arial, sans-serif; margin: 0px; }
+
+main { max-width: 990px; margin: auto; padding: 12px 16px; }
+
+header, nav, .bar { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+
+h1, h2, p { margin: 0px; }
+
+h1 { font-size: clamp(23px, 4vw, 34px); }
+
+h2 { font-size: 23px; }
+
+button { font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; border: 1px solid rgb(201, 216, 211); background: white; color: inherit; padding: 6px 14px; border-radius: 14px; cursor: pointer; touch-action: manipulation; min-height: 44px; }
+
+button:hover { border-color: rgb(8, 123, 120); }
+
+button:focus-visible { outline: 4px solid rgb(210, 85, 22); }
+
+.on { color: rgb(255, 255, 255); background: rgb(9, 107, 103); border-color: rgb(9, 107, 103); }
+
+nav { margin: 12px 0px; }
+
+nav button { flex: 1 1 0%; white-space: nowrap; padding: 6px 9px; }
+
+#places { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+#places button { flex: 1 1 auto; font-size: 16px; padding: 4px 10px; }
+
+#score { color: rgb(140, 81, 5); background: rgb(255, 231, 163); border-radius: 20px; padding: 4px 12px; font-weight: bold; font-size: 16px; }
+
+.sheet { background: white; border-radius: 22px; overflow: hidden; box-shadow: rgba(23, 66, 57, 0.063) 0px 4px 18px; border: 1px solid rgb(213, 225, 219); }
+
+.bar { padding: 10px 16px; }
+
+#scene { position: relative; isolation: isolate; direction: ltr; }
+
+svg { display: block; width: 100%; }
+
+.pin { position: absolute; transform: translate(-50%, -50%); border: 3px solid white; border-radius: 100%; background: rgb(21, 63, 70); color: white; width: clamp(38px, 5vw, 48px); height: clamp(38px, 5vw, 48px); min-height: 0px; padding: 0px; box-shadow: rgba(23, 63, 70, 0.267) 0px 3px 6px; font-size: 21px; }
+
+.pin.sel { background: rgb(255, 206, 85); color: rgb(23, 63, 70); outline: 4px solid rgba(255, 255, 255, 0.467); }
+
+.pin.done { background: rgb(9, 123, 89); }
+
+.pin.miss { background: rgb(182, 64, 34); }
+
+#info { padding: 14px 18px; min-height: 125px; }
+
+#info b { font-size: 21px; color: rgb(8, 102, 100); }
+
+#choices { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+
+#choices button { flex: 1 1 auto; }
+
+.small { font-size: 14px; color: rgb(78, 105, 102); }
+
+footer { padding: 10px 2px; text-align: center; }
+
+.water { animation: 6s linear 0s infinite normal none running flow; }
+
+@keyframes flow { 
+  100% { stroke-dashoffset: -160; }
+}
+
+.float { animation: 9s ease-in-out 0s infinite alternate none running drift; }
+
+@keyframes drift { 
+  100% { transform: translateX(33px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: auto ease 0s 1 normal none running none !important; }
+}
+
+@media (max-width: 550px) {
+  main { padding: 9px; }
+  nav button { font-size: 15px; padding: 4px 6px; }
+  #places button { font-size: 15px; min-height: 39px; }
+  .bar { padding: 9px 12px; }
+  #info { padding: 12px; font-size: 17px; }
+  h2 { font-size: 20px; }
+  #score { font-size: 14px; }
+  .pin { width: 37px; height: 37px; }
+}
+
+[hidden] { display: none !important; }
+
+body { background: radial-gradient(circle at 80% 0px, rgb(221, 240, 233), transparent 560px), rgb(250, 247, 237); }
+
+main { max-width: 920px; }
+
+#cover { margin: 4vh auto 12px; max-width: 540px; text-align: center; }
+
+#cover svg { border-bottom: 4px solid rgb(239, 187, 84); }
+
+form { padding: 18px 6% 23px; }
+
+input { font: inherit; border: 2px solid rgb(154, 196, 188); padding: 11px; width: 100%; border-radius: 12px; margin: 6px 0px; color: inherit; background: rgb(248, 252, 250); }
+
+form button { width: 100%; margin-top: 12px; }
+
+label { display: block; text-align: right; font-weight: bold; margin-top: 12px; }
+
+#notice { color: rgb(151, 54, 23); }
+
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0px; }
+
+.tabs button { padding: 7px 2px; font-size: 16px; }
+
+.tabs .on { background: rgb(22, 63, 70); }
+
+#places { display: grid; grid-template-columns: repeat(6, 1fr); }
+
+#places button { padding: 3px 1px; font-size: 15px; }
+
+#places .on { background: rgb(255, 220, 128); color: rgb(53, 52, 39); border-color: rgb(245, 172, 57); }
+
+#task { padding: 20px; }
+
+#task button { display: block; width: 100%; margin: 8px 0px; }
+
+#task h2 { margin: 12px 0px; }
+
+#task .good { background: rgb(209, 242, 217); border-color: rgb(53, 148, 97); }
+
+#task .bad { background: rgb(255, 229, 216); border-color: rgb(198, 119, 73); }
+
+#task button:disabled { opacity: 1; color: inherit; }
+
+#task p { margin: 10px 0px; }
+
+progress { accent-color: rgb(8, 129, 117); width: 100%; }
+
+#who { overflow-wrap: anywhere; color: rgb(8, 116, 110); }
+
+#switch { font-size: 14px; }
+
+#badge { font-weight: bold; color: rgb(149, 97, 11); font-size: 15px; }
+
+.stamp { font-size: 38px; }
+
+#info { min-height: 145px; }
+
+#places button { line-height: 1.3; }
+
+#places button:nth-child(12), #places button:nth-child(14) { font-size: 14px; }
+
+@media (max-width: 650px) {
+  #places { grid-template-columns: repeat(3, 1fr); }
+  #cover { margin-top: 1vh; }
+  #places button { min-height: 35px; }
+  #places { gap: 4px; }
+  nav button { white-space: normal; font-size: 14px; }
+  #task { padding: 15px; }
+  .tabs button { font-size: 14px; }
+  #hint { font-size: 13px; }
+}
+/* ===== إضافات الإصدار 1.1 ===== */
+#saved { margin: 10px 0 0; text-align: right; }
+#savedList { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+#savedList button { flex: 1 1 auto; width: auto; margin: 0; }
+.check { display: flex; gap: 9px; align-items: center; font-weight: normal; font-size: 16px; }
+.check input { width: 24px; height: 24px; margin: 0; padding: 0; flex: none; }
+.row { border-top: 1px solid rgb(213, 225, 219); padding: 9px 0; text-align: right; }
+.pair { display: flex; gap: 7px; }
+#task .pair button { margin: 5px 0; }
+#forget { font-size: 14px; margin: 10px auto 0; display: block; font-weight: normal; }
+#info button { margin-top: 10px; }
+#best { font-size: 14px; color: rgb(78, 105, 102); font-weight: normal; }
+@media (max-width: 650px) {
+  #places { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 5px; scrollbar-width: thin; }
+  #places button { flex: 0 0 auto; min-height: 44px; padding: 4px 14px; font-size: 15px; }
+  .pin { width: 44px; height: 44px; }
+  header h1 { font-size: 22px; }
+  .tabs, nav { margin: 8px 0; }
+  #info { min-height: 118px; }
+}
+
+/* ===== الأسئلة الوزارية ===== */
+.min-btn { background: rgb(255, 247, 221) !important; border: 2px solid rgb(226, 168, 44) !important; color: rgb(107, 67, 0) !important; }
+#allmin { display: block; margin: 10px auto 0; font-size: 15px; }
+.chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: bold; margin: 0 0 6px 6px; }
+.chip.y { background: rgb(21, 63, 70); color: white; }
+.chip.t { background: rgb(255, 231, 171); color: rgb(107, 67, 0); }
+.mq { border-top: 1px solid rgb(213, 225, 219); padding: 12px 0; text-align: right; }
+.mq > p { margin: 4px 0 8px; font-size: 17px; font-weight: bold; }
+.mq .ans { background: rgb(228, 245, 234); border-radius: 10px; padding: 8px 10px; font-size: 16px; margin-top: 8px; }
+.mq .ans.no { background: rgb(255, 232, 224); }
+#task .mq button { margin: 0 0 6px 6px; width: auto; display: inline-block; padding: 8px 16px; font-size: 16px; min-height: 44px; }
+.mq input { width: 100%; margin: 0 0 8px; }
+.filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+#task .filters button { flex: 0 0 auto; width: auto; margin: 0; padding: 6px 12px; font-size: 14px; min-height: 40px; }
+#mintopic { width: 100%; padding: 10px; font: inherit; border-radius: 12px; border: 1px solid rgb(206, 217, 205); background: white; margin: 6px 0 10px; }
+</style>
+</head>
+<body><main>
+<section class="sheet" id="cover"><div id="panorama"></div>
+<form name="students" method="POST" data-netlify="true" netlify-honeypot="bot-field" autocomplete="off">
+<input type="hidden" name="form-name" value="students">
+<input hidden name="bot-field" tabindex="-1">
+<div id="badge">الاجتماعيات التفاعلية • السادس الابتدائي</div>
+<h1>رحلة العراق</h1>
+<p>استكشف ١٨ محافظة، ثم اختبر معلوماتك.</p>
+<div id="saved" hidden><b>أكمل رحلتك:</b><div id="savedList"></div></div>
+<label for="alias">بأي اسم تحب أن نناديك؟</label>
+<input id="alias" name="student" maxlength="24" required placeholder="اسمك الأول أو لقب تختاره" dir="auto" aria-describedby="privacy">
+<label class="check"><input type="checkbox" id="keep"> احفظ تقدّمي على هذا الجهاز</label>
+<p class="small" id="privacy">بموافقة وليّ أمرك، اختر اسماً قصيراً. يُحفظ الاسم ووقت الدخول في حساب إدارة الموقع على Netlify ولا يظهران للزوار الآخرين. لا تكتب اسمك الكامل أو رقم هاتفك. إذا اخترت حفظ التقدّم فسيبقى اسمك وتقدّمك على هذا الجهاز فقط ويراهما من يستعمله، ويُمسحان بعد ٩٠ يوماً بلا استعمال أو عند الضغط على «امسح تقدّمي». ويحفظ المتصفح رمزاً عشوائياً لعدّ الزوّار.</p>
+<button class="on" id="join">ابدأ الرحلة ←</button><p role="alert" id="notice"></p></form></section>
+<div id="app" hidden><header><h1>رحلة العراق</h1><button id="switch" type="button" onclick="switchUser()">تبديل الطالب</button></header>
+<div class="bar"><b id="who"></b><span id="score"></span></div>
+<div class="tabs"><button onclick="tab(0)">المحافظات</button><button onclick="tab(1)">مجتمعنا</button><button onclick="tab(2)">اختبار شامل</button></div>
+<section class="sheet" id="task" aria-live="polite" hidden></section>
+<section id="geo">
+<nav><button onclick="mode(0)">استكشف الرسم</button><button onclick="mode(1)">أين أجد؟</button><button onclick="mode(2)">من أنا؟</button></nav>
+<div id="places"></div>
+<div class="sheet"><div class="bar"><h2 id="title"></h2><span id="hint" class="small"></span></div><div id="scene"></div><div id="info" aria-live="polite"></div></div>
+<div class="bar"><button id="again" onclick="again()">ابدأ من جديد</button><button class="on" id="next" onclick="advance()">المحافظة التالية ←</button></div>
+</section>
+<button id="allmin" class="min-btn" type="button" onclick="ministerial(MTOPICS[0],'',tabId)"></button>
+<button id="forget" type="button" onclick="forget()" hidden>امسح تقدّمي من هذا الجهاز</button>
+</div>
+<footer class="small">الرسوم للتعلّم، والمواقع فيها تقريبية وليست خريطة جغرافية.<div id="tot" style="font-size:16px;margin:12px auto 4px;color:#096b67;font-weight:bold"></div><div style="border-top:1px solid #ced9cd;margin-top:14px;padding:13px 0;font-size:17px;font-weight:bold;color:#153f46">إعداد الطالب أحمد جعفر خليل - مدرسة نور الرحمة - كربلاء المقدسة</div></footer></main>
+<script>
+const P=/*__PROVINCES__*/[],BANK=/*__QUESTIONS__*/[],SITS=/*__SITUATIONS__*/[],MIN=/*__MINISTERIAL__*/[];
+const HOST='iraq-explore.netlify.app',DAY=864e5,PINS=[[19,35],[56,76],[82,43],[20,79]];
+const $=id=>document.getElementById(id),num=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let z=Math.floor(Math.random()*(j+1));[a[z],a[j]]=[a[j],a[z]]}return a};
+// التخزين المحلي: كل الوصول داخل try لأن المتصفح قد يمنعه
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function art(i,name=""){
+const a=['#91be73','#cfab65','#d4ad74','#e4b679','#8cbc74','#a4c77a','#c7b473','#a8c97e'][i],b=['#598c69','#b28453','#ab8057','#bf845a','#79a462','#91b568','#ac995b','#85ac6b'][i];
+let building=[
+'<path fill="#ba7651" d="M-98 0V-100H94V0Z"/><path fill="#eda674" d="M-110 0V-130h25v14h24v-14h25v130M35 0V-130h25v14h24v-14h25V0"/><path d="M-22 0v-40q22-44 44 0V0" fill="#713f36"/><path d="M-74-65v-25M72-65v-25" stroke="#713f36" stroke-width="14"/>',
+'<g stroke="#334750" fill="none" stroke-width="9"><path d="M-80 0L-39-148L8 0M-65-51L-16-93H-53L-5-51ZM-55-113H-25M-34-125L93-154M79-142V0"/><path d="M-66-139L95-170" stroke="#b64724" stroke-width="17"/><path d="M92-178q23 18 9 53" stroke="#db632d" stroke-width="23"/></g><rect x="-118" y="-52" width="51" height="52" rx="6" fill="#607780"/>',
+'<path d="M-80 0L-19-186H19L80 0" fill="#c6824b"/>'+rep(5,j=>'<ellipse cx="0" cy="'+(-14-j*33)+'" rx="'+(84-j*14)+'" ry="16" fill="#f0b76f" stroke="#af6e45" stroke-width="5"/>')+'<rect x="-16" y="-192" width="32" height="36" rx="6" fill="#dd995b"/>',
+'<path d="M-115-84H110L132 0H-136Z" fill="#848d8d"/>'+rep(5,j=>'<path d="M'+(-100+j*44)+'-62h26l17 75h-60Z" fill="#51636e"/><path d="M'+(-100+j*44)+'-40h26l23 68h-74Z" fill="#83dbed"/>')+'<path d="M-120-87H115" stroke="#e9ddc5" stroke-width="16"/>',
+rep(5,j=>'<rect x="'+(-113+20*j)+'" y="'+(-24*(j+1))+'" width="'+(226-40*j)+'" height="25" fill="'+(j%2?'#c37c40':'#eda864')+'"/>')+'<path d="M-28 0L-6-101H6L28 0" fill="#87502f"/>',
+'<ellipse rx="124" ry="43" cy="-32" fill="#edc288"/><path d="M-124-32Q0 39 124-32V0Q0 68-124 0Z" fill="#be7840"/><path d="M-19 25V3Q0-28 19 3V25" fill="#704426"/><path fill="#18988b" d="M-44-74Q-51-105 0-139Q51-105 44-74Z"/><path fill="#f0b769" d="M-46-74H46V-17H-46Z M-86-25V-122L-74-145L-62-122V-25M62-25V-122L74-145L86-122V-25"/><path d="M0-139V-160" stroke="#c08c2a" stroke-width="6"/>',
+'<path fill="#205e9c" d="M-110 0V-160H-55V-130H55V-160H110V0Z"/><path d="M-34 0V-64Q0-121 34-64V0" fill="#153e64" stroke="#f6c34f" stroke-width="9"/>'+rep(5,j=>'<path d="M-97 '+(-18-29*j)+'h30M67 '+(-18-29*j)+'h30" stroke="#f6c34f" stroke-width="10"/>'),
+'<path fill="#a94e35" d="M55 0V-159H85L92 0"/><path d="M-116 0V-100L-42-64V-100L32-64V-100L110-64V0Z" fill="#e68c55"/>'+rep(5,j=>'<rect x="'+(-98+j*42)+'" y="-48" width="25" height="32" fill="#275867"/>')+'<path stroke="#ffe7c3" stroke-width="11" d="M55-135H86"/>'
+];let type=({"السليمانية":3,"نينوى":3,"كربلاء المقدسة":0,"الديوانية":4,"النجف الأشرف":0,"ذي قار":4,"المثنى":4})[name]??i;
+building=building[type]
+if(name==='البصرة')building='<path d="M-137 -40H130L98 4H-105Z" fill="#193f56"/><path fill="#d86c39" d="M-103-75h57v32h-57zM-40-75h57v32h-57z"/><path fill="#fff" d="M29-110h59v68H29Z"/><path stroke="#23698f" stroke-width="15" d="M36-89H80"/><path stroke="#bb4833" stroke-width="12" d="M60-110v-35"/><ellipse cy="10" rx="148" ry="11" fill="#2d9dc5"/>'
+
+let hill=i===0?'M0 193L73 92L115 124L217 17L341 161L410 96L530 189V244H0Z':i===3?'M0 201L46 131H213L253 166H301L350 216V240H0Z':i>4?'M0 187Q240 172 530 194V236H0Z':'M0 176Q80 77 195 160Q300 59 470 201V250H0Z';if(['المثنى','النجف الأشرف','كربلاء المقدسة','البصرة'].includes(name))hill='M0 190L30 125L160 100L204 124L243 155L455 200V225H0Z';
+let crop=[0,4,6].includes(i)?rep(5,j=>'<g transform="translate('+(68+j*60)+' '+(j%2?375:344)+')"><rect x="-6" y="-60" width="12" height="70" fill="#885129"/>'+(i===6?rep(7,k=>'<path transform="rotate('+k*51+' 0 -75)" d="M0-75Q-20-109 4-132Q17-100 0-75" fill="#235f44"/>'):'<circle cy="-56" r="42" fill="#246d48"/><circle cy="-76" r="34" fill="#469450"/>')+rep(5,k=>'<circle cx="'+(-21+k*10)+'" cy="'+(-50-k%3*12)+'" r="7" fill="'+(i===4?'#ff9928':i===6?'#b96a27':'#813b64')+'"/>')+'</g>'):rep(30,j=>'<g transform="translate('+(20+j%15*21)+' '+(343+44*Math.floor(j/15)+j%3*4)+')"><path d="M0 0V-50M0-12L-14-26M0-21L12-36" fill="none" stroke="#41743f" stroke-width="5"/>'+(i===3?'<circle cy="-55" r="14" fill="#ffbf09"/><circle cy="-55" r="7" fill="#704120"/>':i===2?'<circle cy="-51" r="12" fill="white"/>':'<ellipse rx="6" ry="20" cy="-54" fill="#f9c349"/>')+'</g>');
+let river='M480 174C305 230 690 242 501 305Q441 332 469 427';
+return '<svg aria-hidden="true" viewBox="0 0 900 415"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#81d5ed"/><stop offset="1" stop-color="#fff1c3"/></linearGradient></defs><rect width="900" height="415" fill="#a6e2f2"/><circle cx="483" cy="65" r="42" fill="#ffda66"/><g class="float" fill="#ffffffcf">'+[330,579].map((x,j)=>'<g transform="translate('+x+' '+(46+j*29)+')"><ellipse rx="67" ry="15"/><circle cy="-12" r="22"/><circle cx="26" cy="-8" r="17"/></g>').join('')+'</g><path fill="'+b+'" d="'+hill+'"/>'+(i===0?'<path fill="white" d="M165 72L217 17L275 84L224 64L210 80L190 60Z"/>':'')+'<path d="M0 196Q190 171 404 188T900 166V415H0" fill="'+a+'"/><path d="M0 268Q285 179 395 250L341 415H0Z" fill="#779f49"/><path d="M582 320Q734 244 900 273V415H570Z" fill="'+b+'"/><path d="'+river+'" stroke="#fbe1a1" stroke-width="109" fill="none"/><path d="'+river+'" stroke="#299fc6" stroke-width="90" fill="none"/><path class="water" d="'+river+'" stroke="#9cecf8" stroke-dasharray="20 60" stroke-width="6" fill="none"/>'+ (i===3?'<ellipse cx="672" cy="191" rx="224" ry="35" fill="#299fc6"/>':'')+'<g transform="translate(740 244)"><ellipse cy="3" rx="132" ry="19" fill="#3333"/>'+building+'</g>'+crop+'<g transform="translate(466 385) scale(.68)"><path d="M-40 0H40L24 18H-21Z" fill="#9b6236"/><path d="M0 0V-55L29-5H0" fill="#fff2d0"/></g><path d="M642 339Q765 318 900 337V415H638Z" fill="'+a+'"/></svg>'}
+// ---------- الطالب والتقدّم ----------
+let user={name:'',keep:false,seen:new Set(),asked:new Set(),best:null};
+function profiles(){const p=LS.get('iraqProfiles')||{};let ch=false;for(const n in p)if(!p[n]||Date.now()-(p[n].t||0)>90*DAY){delete p[n];ch=true}if(ch)LS.set('iraqProfiles',p);return p}
+function save(){if(!user.keep||!user.name)return;const p=profiles();p[user.name]={seen:[...user.seen],asked:[...user.asked],best:user.best,t:Date.now()};LS.set('iraqProfiles',p)}
+function listSaved(){const names=Object.keys(profiles());$('saved').hidden=!names.length;$('savedList').innerHTML=names.map(n=>'<button type="button" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}
+function who(){$('who').innerHTML='أهلاً، '+esc(user.name)+'!'+(user.best!=null?' <span id="best">· أفضل نتيجة '+num(user.best)+'</span>':'');$('forget').hidden=!user.keep}
+function enter(name,keep){
+ const old=keep?profiles()[name]:null
+ user={name,keep,seen:new Set(old?old.seen:[]),asked:new Set(old?old.asked:[]),best:old&&old.best!=null?old.best:null}
+ save();who();$('cover').hidden=true;$('app').hidden=false;i=0;tab(0);mode(0);window.scrollTo(0,0);register(name)
+}
+function switchUser(){save();$('app').hidden=true;$('cover').hidden=false;document.forms.students.reset();$('notice').textContent='';listSaved();window.scrollTo(0,0)}
+let wipe=0
+function forget(){
+ if(Date.now()-wipe>4000){wipe=Date.now();$('forget').textContent='اضغط ثانية لتأكيد المسح';setTimeout(()=>{if(wipe){wipe=0;$('forget').textContent='امسح تقدّمي من هذا الجهاز'}},4000);return}
+ wipe=0;const p=profiles();delete p[user.name];LS.set('iraqProfiles',p);user.keep=false;user.seen.clear();user.asked.clear();user.best=null
+ $('forget').textContent='امسح تقدّمي من هذا الجهاز';who();tab(0);mode(0)
+}
+// التسجيل في نموذج students: مرة واحدة لكل اسم، في الخلفية، وعلى الموقع المنشور فقط
+function register(name){
+ if(location.hostname!==HOST||document.forms.students['bot-field'].value)return
+ let done=[];try{done=JSON.parse(sessionStorage.getItem('iraqReg'))||[]}catch{}
+ const kept=LS.get('iraqRegistered')||[]
+ if(done.includes(name)||kept.includes(name))return
+ const send=()=>fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'students','bot-field':'',student:name}),signal:AbortSignal.timeout(15000)})
+  .then(r=>{if(!r.ok)throw Error();try{sessionStorage.setItem('iraqReg',JSON.stringify([...done,name]))}catch{};if(user.keep&&user.name===name)LS.set('iraqRegistered',[...kept,name])})
+  .catch(()=>window.addEventListener('online',send,{once:true}))
+ send()
+}
+// ---------- وحدة المحافظات ----------
+let m=0,i=0,k=-1,q=0,pts=0,answered=false,fail=false,deck=[],missed=[],options=[],perm=[0,1,2,3],armed=0;
+function mode(n){m=n;q=pts=0;missed=[];k=-1;armed=0;if(m)deck=shuffle(P.map((_,j)=>[j,Math.floor(Math.random()*(m===1?4:2))]));start()}
+function start(){answered=fail=false;k=-1;if(m){i=deck[q][0];perm=shuffle([0,1,2,3]);options=shuffle([i,...shuffle(P.map((_,j)=>j).filter(j=>j!==i)).slice(0,2)])}draw()}
+function visit(j){if(m){m=0;q=pts=0;missed=[]}i=j;k=-1;draw(true)}
+function score(){$('score').textContent=m?'⭐ '+num(pts)+' من '+num(deck.length):'🔎 '+num(user.seen.size)+' من '+num(P.length*4)}
+function draw(center){
+ score();const d=P[i],pl=$('places'),left=pl.scrollLeft
+ document.querySelectorAll('nav button').forEach((e,j)=>e.className=j===m?'on':'')
+ pl.innerHTML=m?'':P.map((v,j)=>'<button class="'+(j===i?'on':'')+'" onclick="visit('+j+')">'+esc(v.name)+([0,1,2,3].every(t=>user.seen.has(j*4+t))?' ✓':'')+'</button>').join('')
+ if(!m){pl.scrollLeft=left;if(center&&pl.scrollWidth>pl.clientWidth){const b=pl.children[i];pl.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-(pl.getBoundingClientRect().left+pl.clientWidth/2)}}
+ $('title').textContent=m===2?'من أنا؟':d.name
+ $('hint').textContent=m?'السؤال '+num(q+1)+' من '+num(deck.length):'ص '+num(d.pages)+' • المس الأرقام'
+ $('scene').innerHTML=art(d.art,d.name).replace('<svg ','<svg role="img" aria-label="رسم توضيحي'+(m===2?'':' لمحافظة '+esc(d.name))+'" ')+(m===2?'':PINS.map(([x,y],j)=>{const n=num((m===1?perm[j]:j)+1);return '<button aria-label="النقطة '+n+(m?'':': '+esc(d.points[j].title))+'" class="pin '+(k===j?'sel':!m&&user.seen.has(i*4+j)?'done':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="pin('+j+')">'+n+'</button>'}).join(''))
+ $('info').innerHTML=!m
+  ?'<b>'+esc(k<0?'ماذا تعرف عن '+d.name+'؟':d.points[k].title)+'</b><p>'+esc(k<0?d.intro:d.points[k].text)+'</p>'+(d.lesson&&k<0?'<button class="on" onclick="lesson('+i+')">ابدأ '+esc(d.lesson.title)+' · ص '+num(d.lesson.pages)+'</button>':'')+(k<0&&minCount(d.name)?'<button class="min-btn" onclick="ministerial(P['+i+'].name,\'\',0)">📝 أسئلة وزارية عن '+esc(d.name)+' · '+num(minCount(d.name))+'</button>':'')
+  :'<b>'+esc(m===1?'المس الرقم الذي يدل على: '+d.points[deck[q][1]].title:deck[q][1]?d.riddle:d.find)+'</b><div id="choices">'+(m===2?options.map(j=>'<button onclick="answer('+j+',this)">'+esc(P[j].name)+'</button>').join(''):'')+'</div><p id="msg"></p>'
+ $('next').hidden=!!m;$('next').textContent=m?'السؤال التالي ←':'المحافظة التالية ←';$('again').textContent=m?'أعد التحدّي':'ابدأ من جديد'
+}
+function pin(j){if(m)return answer(j,document.querySelectorAll('.pin')[j]);user.seen.add(i*4+j);k=j;save();draw();$('info').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function answer(j,el){
+ if(answered)return;const ok=m===1?deck[q][1]:i
+ if(j!==ok){fail=true;el.disabled=true;el.style.background='#ffe3d8';el.style.color='#922e19';$('msg').textContent='جرّب مرة ثانية. '+(m===1?['انظر إلى الأرض البعيدة.','ابحث عن مجرى الماء الأزرق.','ابحث عن البناء أو المنشأة.','انظر إلى النباتات.'][ok]:'تلميح: '+P[i].intro);return}
+ answered=true;if(!fail)pts++;else missed.push(deck[q]);score();el.style.background='#126649';el.style.color='white'
+ $('msg').textContent=(fail?'وصلت للإجابة الصحيحة! ':'أحسنت! ⭐ ')+(m===1?P[i].points[ok].text:P[i].name+' — '+P[i].intro)+' (ص '+num(P[i].pages)+')'
+ $('next').hidden=false;if(q===deck.length-1)$('next').textContent='شاهد النتيجة';$('next').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function advance(){
+ if(!m)return visit((i+1)%P.length);if(!answered)return;if(++q<deck.length)return start()
+ $('scene').innerHTML='';$('hint').textContent='';$('title').textContent='انتهت الجولة!'
+ $('info').innerHTML='<b>أجبت من المحاولة الأولى عن '+num(pts)+' من '+num(deck.length)+'</b><p>'+(missed.length?'راجع معي '+missed.map(x=>esc(P[x[0]].name)).join('، '):'أحسنت! أجبت عن كل الأسئلة من أول محاولة.')+'</p><div id="choices">'+(missed.length?'<button onclick="retry()">راجع ما فاتك</button>':'')+'<button onclick="mode(0)">ارجع للاستكشاف</button></div>';$('next').hidden=true
+}
+function retry(){deck=shuffle(missed);missed=[];pts=q=0;start()}
+function again(){
+ if(m)return mode(m)
+ if(Date.now()-armed<4000){armed=0;user.seen.clear();save();k=-1;return draw()}
+ armed=Date.now();$('again').textContent='اضغط ثانية لمسح نقاط الاستكشاف';setTimeout(()=>{if(armed&&!m){armed=0;$('again').textContent='ابدأ من جديد'}},4000)
+}
+// ---------- الاختبارات ----------
+const GEO=BANK.filter(b=>b.unit==='provinces').map(b=>({...b,icon:'🧭'})),SOC=[...SITS,...BANK.filter(b=>b.unit==='society').map(b=>({...b,icon:'💬'}))];
+let tabId=0,round,pos,errors,locked,review;
+// يسحب الأسئلة غير المُشاهَدة أولاً، وسؤالاً واحداً لكل محافظة عند الطلب
+function pick(pool,n,perProvince){const out=[],used=new Set();for(const x of [...shuffle(pool.filter(x=>!user.asked.has(x.id))),...shuffle(pool.filter(x=>user.asked.has(x.id)))]){if(out.length===n)break;if(perProvince){if(used.has(x.province))continue;used.add(x.province)}out.push(x)}return out}
+function tab(n){
+ tabId=n;document.querySelectorAll('.tabs button').forEach((b,j)=>b.className=j===n?'on':'')
+ $('geo').hidden=!!n;$('task').hidden=!n
+ if(!n){score();return}
+ begin(n===1?SITS:shuffle([...pick(GEO,7,true),...pick(SOC,3,false)]),false)
+}
+function begin(list,isReview){round=list;pos=0;errors=[];review=isReview;ask()}
+function ask(){
+ locked=false;$('score').textContent='⭐ '+num(pos-errors.length)+' / '+num(round.length)
+ const item=round[pos],area=$('task')
+ if(!item){
+  const pct=Math.round(100*(pos-errors.length)/pos)
+  if(tabId===2&&!review&&(user.best==null||pct>user.best)){user.best=pct;who()}
+  save()
+  area.innerHTML='<div class="stamp">'+(errors.length?'📚':'🏆')+'</div><h2>'+(review?'نتيجة المراجعة ':'نتيجتك ')+num(pct)+' من ١٠٠</h2><p>'+(errors.length?'راجع الصفحات '+[...new Set(errors.map(x=>num(x.page)))].join('، '):'أحسنت! أجبت عن جميع الأسئلة بشكل صحيح.')+'</p>'+(errors.length?'<button onclick="begin(errors,true)">راجع الأسئلة التي أخطأت فيها</button>':'')+'<button class="on" onclick="tab(tabId)">جولة جديدة</button>'+(tabId===1?socBtn():'')
+  return}
+ area.innerHTML=(tabId===1&&!pos&&!review?socBtn():'')+'<b>'+(tabId===1?'مجتمعنا العراقي':'اختبار الوحدتين')+' · '+num(pos+1)+' من '+num(round.length)+'</b><progress value="'+pos+'" max="'+round.length+'"></progress><div class="stamp">'+item.icon+'</div><h2>'+esc(item.stem)+'</h2>'+shuffle([item.answer,...item.distractors]).map(t=>'<button data-opt="'+(t===item.answer?1:0)+'" onclick="checkOpt(this)">'+esc(t)+'</button>').join('')+'<div id="why"></div>'
+}
+function checkOpt(b){
+ if(locked)return;locked=true;const a=round[pos],ok=b.dataset.opt==='1'
+ if(!ok){errors.push(a);b.className='bad'}
+ document.querySelectorAll('[data-opt]').forEach(el=>{el.disabled=true;if(el.dataset.opt==='1')el.className='good'})
+ user.asked.add(a.id);pos++;$('score').textContent='⭐ '+num(pos-errors.length)+' / '+num(round.length)
+ $('why').innerHTML='<b>'+(ok?'أحسنت!':'الإجابة الصحيحة هي '+esc(a.answer))+'</b><p>'+esc(a.why)+'</p><small>كتاب الاجتماعيات · ص '+num(a.page)+'</small><button class="on" onclick="ask()">'+(pos===round.length?'شاهد النتيجة':'التالي ←')+'</button>'
+ $('why').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+// ---------- الدرس النموذجي (خطوات متتابعة من بيانات المحافظة) ----------
+let L=null,ls=0;
+function lesson(j){L=P[j].lesson;ls=0;$('geo').hidden=true;$('task').hidden=false;step();window.scrollTo(0,0)}
+function nextBtn(page){return '<small>كتاب الاجتماعيات · ص '+num(page)+'</small><button class="on" onclick="ls++;step()">'+(ls===L.steps.length-1?'أنهِ الدرس':'التالي ←')+'</button>'}
+function step(){
+ const s=L.steps[ls],a=$('task');$('score').textContent='📘 '+num(Math.min(ls+1,L.steps.length))+' / '+num(L.steps.length)
+ if(!s){a.innerHTML='<div class="stamp">🏅</div><h2>أتممت '+esc(L.title)+'</h2><p>راجع الصفحات '+num(L.pages)+' في كتابك ثم جرّب الاختبار الشامل.</p><button class="on" onclick="tab(0)">ارجع إلى المحافظات</button>';return}
+ const head='<b>'+esc(L.title)+' · '+esc(s.label)+' · '+num(ls+1)+' من '+num(L.steps.length)+'</b><progress value="'+ls+'" max="'+L.steps.length+'"></progress><h2>'+esc(s.stem)+'</h2>'
+ a.innerHTML=head+(s.type==='choice'
+  ?shuffle(s.options.map((_,x)=>x)).map(x=>'<button onclick="lpick('+x+',this)">'+esc(s.options[x].text)+'</button>').join('')
+  :s.items.map((it,x)=>'<div class="row"><b>'+esc(it.text)+'</b><div class="pair">'+s.groups.map((g,y)=>'<button onclick="lsort('+x+','+y+',this)">'+esc(g)+'</button>').join('')+'</div><p class="small"></p></div>').join(''))+'<div id="why"></div>'
+}
+function lpick(x,b){
+ const s=L.steps[ls],o=s.options[x]
+ if(o.ok){document.querySelectorAll('#task > button').forEach(e=>e.disabled=true);b.className='good';$('why').innerHTML='<p><b>'+esc(o.fb)+'</b></p>'+nextBtn(s.page)}
+ else{b.disabled=true;b.className='bad';$('why').innerHTML='<p>'+esc(o.fb)+'</p>'}
+ $('why').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function lsort(x,y,b){
+ const s=L.steps[ls],it=s.items[x],row=b.closest('.row')
+ if(y!==it.group){b.disabled=true;b.className='bad';row.querySelector('p').textContent=s.hint||'جرّب التصنيف الآخر.';return}
+ row.dataset.done=1;b.className='good';row.querySelectorAll('button').forEach(e=>e.disabled=true);row.querySelector('p').textContent=it.fb
+ if(document.querySelectorAll('#task .row[data-done]').length===s.items.length){$('why').innerHTML=nextBtn(s.page);$('why').scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+// ---------- الأسئلة الوزارية ----------
+const SOCT='مجتمعنا العراقي',MTOPICS=[...new Set(MIN.map(x=>x.topic))],minCount=t=>MIN.filter(x=>x.topic===t).length;
+const socBtn=()=>minCount(SOCT)?'<button class="min-btn" onclick="ministerial(SOCT,\'\',1)">📝 أسئلة وزارية عن مجتمعنا · '+num(minCount(SOCT))+'</button>':'';
+// تطبيع للمقارنة: يتجاهل التشكيل وأشكال الألف والهمزات و«ال» التعريف والمسافات
+const plain=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').map(w=>w.replace(/^ال/,'')).join('');
+const minOptions=x=>{const g=x.text.match(/\(([^()]*،[^()]*)\)[^()]*$/);return g?g[1].split('،').map(o=>o.trim()):[]};
+let minTopic='',minType='',minBack=0,minList=[];
+function ministerial(topic,type,back){
+ minTopic=topic;minType=type||'';if(back!=null)minBack=back
+ const all=MIN.filter(x=>x.topic===topic),order=['تعريف','فراغ','صح/خطأ','اختيار','علل / اذكر السبب','انسب','مقالي (تكلم/اذكر/عدد)','رسم خريطة'],types=[...new Set(all.map(x=>x.type))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))
+ minList=all.filter(x=>!minType||x.type===minType).sort((a,b)=>b.year-a.year)
+ $('geo').hidden=true;$('task').hidden=false;$('score').textContent='📝 '+num(all.length)+' وزاري'
+ $('task').innerHTML='<b>أسئلة وزارية</b><select id="mintopic" aria-label="الموضوع" onchange="ministerial(this.value)">'+MTOPICS.map(t=>'<option'+(t===topic?' selected':'')+' value="'+esc(t)+'">'+esc(t)+' · '+num(minCount(t))+'</option>').join('')+'</select>'
+  +'<p class="small">من امتحانات السنوات السابقة، الأحدث أولاً. الأجوبة من حلول منشورة أو من نص الكتاب، وليست الأجوبة النموذجية الرسمية.</p>'
+  +'<div class="filters"><button class="'+(minType?'':'on')+'" onclick="ministerial(minTopic)">الكل '+num(all.length)+'</button>'+types.map((t,j)=>'<button class="'+(t===minType?'on':'')+'" data-t="'+esc(t)+'" onclick="ministerial(minTopic,this.dataset.t)">'+esc(t.split(' ')[0])+' '+num(all.filter(x=>x.type===t).length)+'</button>').join('')+'</div>'
+  +minList.map((x,j)=>'<div class="mq" data-j="'+j+'"><span class="chip y">'+num(x.year)+' · '+esc(x.round)+'</span><span class="chip t">'+esc(x.type)+'</span><p>'+esc(x.text)+'</p>'+minControls(x,j)+'<div class="ans" hidden></div></div>').join('')
+  +'<button class="on" onclick="tab(minBack)">'+(minBack===1?'ارجع إلى مجتمعنا':'ارجع إلى المحافظات')+'</button>'
+ const f=document.querySelector('.filters'),on=f.querySelector('.on');f.scrollLeft+=on.getBoundingClientRect().left+on.offsetWidth/2-(f.getBoundingClientRect().left+f.clientWidth/2)
+}
+function minControls(x,j){
+ if(x.type==='اختيار')return minOptions(x).map(o=>'<button onclick="minCheck('+j+',this.textContent,this)">'+esc(o)+'</button>').join('')
+ if(x.type==='صح/خطأ')return '<button onclick="minCheck('+j+',\'صح\',this)">صح</button><button onclick="minCheck('+j+',\'خطأ\',this)">خطأ</button>'
+ if(x.type==='فراغ')return '<input dir="auto" aria-label="اكتب الجواب" placeholder="اكتب الجواب هنا" onkeydown="if(event.key===\'Enter\')this.nextElementSibling.click()"><button onclick="minCheck('+j+',this.previousElementSibling.value,this)">تحقّق</button>'
+ return '<button onclick="minCheck('+j+',null,this)">أظهر الجواب</button>'
+}
+function minCheck(j,given,b){
+ const x=minList[j],row=b.closest('.mq'),box=row.querySelector('.ans');if(row.dataset.done)return
+ if(x.type==='فراغ'&&!String(given).trim())return
+ let ok=null
+ if(given!==null)ok=x.type==='صح/خطأ'?x.answer.startsWith(given):plain(given)===plain(x.answer)
+ row.dataset.done=1;row.querySelectorAll('button,input').forEach(e=>e.disabled=true)
+ if(ok!==null)b.className=ok?'good':'bad'
+ box.className='ans'+(ok===false?' no':'');box.hidden=false
+ box.innerHTML=(ok===null?'':'<b>'+(ok?'أحسنت! ':'الجواب الصحيح: ')+'</b>')+esc(x.answer)+'<br><small>كتاب الاجتماعيات · ص '+num(x.page)+'</small>'
+ box.scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+$('allmin').textContent='📝 كل الأسئلة الوزارية · '+num(MIN.length);$('allmin').hidden=!MIN.length
+// ---------- العدّاد (كما في الإصدار الأول) ----------
+async function visits(){
+if(location.hostname!==HOST)return;
+let id;
+try{id=localStorage.getItem('iraqVisitor');if(!/^[a-f0-9]{32}$/.test(id)){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('iraqVisitor',id)}}catch{id=null}
+try{const res=await fetch('/api/visits',id?{method:'POST',headers:{'Content-Type':'application/json'},body:id}:{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();$('tot').textContent='الزوّار حسب المتصفح '+num(data.visitors)+'   |   مرات فتح الصفحة '+num(data.views)}catch{$('tot').textContent='العدّاد غير متاح مؤقتاً'}
+}
+if(document.visibilityState==='visible')visits();else document.addEventListener('visibilitychange',visits,{once:true})
+// ---------- شاشة الدخول ----------
+$('panorama').innerHTML=art(2).replace('<svg ','<svg role="img" aria-label="رسم توضيحي لأرض العراق" ')
+listSaved()
+$('savedList').onclick=e=>{const n=e.target.dataset&&e.target.dataset.n;if(n)enter(n,true)}
+document.forms.students.onsubmit=e=>{
+ e.preventDefault()
+ const name=$('alias').value.trim().normalize('NFC')
+ if(!/^\p{L}[\p{L}\p{M}]{1,16}(?: [\p{L}\p{M}]{1,10})?$/u.test(name))return $('notice').textContent='اكتب اسماً أو لقباً قصيراً بالحروف فقط، مثل أحمد أو نجم.'
+ enter(name,$('keep').checked)
+}
+</script></body></html>

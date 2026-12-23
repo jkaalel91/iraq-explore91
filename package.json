@@ -1,0 +1,1 @@
+{"name":"iraq-explore","private":true,"type":"module","scripts":{"build":"node build.mjs public/index.html"},"dependencies":{"@netlify/blobs":"11.1.15"}}

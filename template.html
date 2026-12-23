@@ -190,7 +190,7 @@ progress { accent-color: rgb(8, 129, 117); width: 100%; }
 .min-btn { background: rgb(255, 247, 221) !important; border: 2px solid rgb(226, 168, 44) !important; color: rgb(107, 67, 0) !important; }
 #allmin { display: block; margin: 10px auto 0; font-size: 15px; }
 .chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: bold; margin: 0 0 6px 6px; }
-.chip.y { background: rgb(21, 63, 70); color: white; }
+.chip.y { background: rgb(21, 63, 70); color: white; white-space: normal; line-height: 1.5; }
 .chip.t { background: rgb(255, 231, 171); color: rgb(107, 67, 0); }
 .mq { border-top: 1px solid rgb(213, 225, 219); padding: 12px 0; text-align: right; }
 .mq > p { margin: 4px 0 8px; font-size: 17px; font-weight: bold; }
@@ -456,21 +456,23 @@ function lsort(x,y,b){
  if(document.querySelectorAll('#task .row[data-done]').length===s.items.length){$('why').innerHTML=nextBtn(s.page);$('why').scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
 // ---------- الأسئلة الوزارية ----------
-const SOCT='مجتمعنا العراقي',MTOPICS=[...new Set(MIN.map(x=>x.topic))],minCount=t=>MIN.filter(x=>x.topic===t).length;
+const SOCT='مجتمعنا العراقي',MTOPICS=[...new Set(MIN.map(x=>x.topic))],minCount=t=>MINU.filter(x=>x.topic===t).length;
 const socBtn=()=>minCount(SOCT)?'<button class="min-btn" onclick="ministerial(SOCT,\'\',1)">📝 أسئلة وزارية عن مجتمعنا · '+num(minCount(SOCT))+'</button>':'';
 // تطبيع للمقارنة: يتجاهل التشكيل وأشكال الألف والهمزات و«ال» التعريف والمسافات
 const plain=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').map(w=>w.replace(/^ال/,'')).join('');
 const minOptions=x=>{const g=x.text.match(/\(([^()]*،[^()]*)\)[^()]*$/);return g?g[1].split('،').map(o=>o.trim()):[]};
+// الفقرة المتكررة في أكثر من امتحان تظهر مرة واحدة مع عدد مرات ورودها
+const MINU=(()=>{const m=new Map();for(const x of MIN){const k=x.topic+'|'+x.type+'|'+plain(x.text);if(!m.has(k))m.set(k,{...x,seen:[]});m.get(k).seen.push(x.year)}return [...m.values()]})();
 let minTopic='',minType='',minBack=0,minList=[],minHook=null;
 function ministerial(topic,type,back){
  minHook=null;minTopic=topic;minType=type||'';if(back!=null)minBack=back
- const all=MIN.filter(x=>x.topic===topic),order=['تعريف','فراغ','صح/خطأ','اختيار','علل / اذكر السبب','انسب','مقالي (تكلم/اذكر/عدد)','رسم خريطة'],types=[...new Set(all.map(x=>x.type))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))
- minList=all.filter(x=>!minType||x.type===minType).sort((a,b)=>b.year-a.year)
+ const all=MINU.filter(x=>x.topic===topic),order=['تعريف','فراغ','صح/خطأ','اختيار','علل / اذكر السبب','انسب','مقالي (تكلم/اذكر/عدد)','رسم خريطة'],types=[...new Set(all.map(x=>x.type))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))
+ minList=all.filter(x=>!minType||x.type===minType).sort((a,b)=>b.seen.length-a.seen.length||b.year-a.year)
  $('geo').hidden=true;$('task').hidden=false;$('score').textContent='📝 '+num(all.length)+' وزاري'
  $('task').innerHTML='<b>أسئلة وزارية</b><select id="mintopic" aria-label="الموضوع" onchange="ministerial(this.value)">'+MTOPICS.map(t=>'<option'+(t===topic?' selected':'')+' value="'+esc(t)+'">'+esc(t)+' · '+num(minCount(t))+'</option>').join('')+'</select>'
-  +'<p class="small">من امتحانات السنوات السابقة، الأحدث أولاً. الأجوبة من حلول منشورة أو من نص الكتاب، وليست الأجوبة النموذجية الرسمية.</p>'
+  +'<p class="small">من امتحانات ٢٠١٧–٢٠٢٦، والأكثر تكراراً أولاً. أُبقي فقط ما يطابق نص الكتاب الحالي. الأجوبة من حلول منشورة أو من نص الكتاب، وليست الأجوبة النموذجية الرسمية.</p>'
   +'<div class="filters"><button class="'+(minType?'':'on')+'" onclick="ministerial(minTopic)">الكل '+num(all.length)+'</button>'+types.map((t,j)=>'<button class="'+(t===minType?'on':'')+'" data-t="'+esc(t)+'" onclick="ministerial(minTopic,this.dataset.t)">'+esc(t.split(' ')[0])+' '+num(all.filter(x=>x.type===t).length)+'</button>').join('')+'</div>'
-  +minList.map((x,j)=>'<div class="mq" data-j="'+j+'"><span class="chip y">'+num(x.year)+' · '+esc(x.round)+'</span><span class="chip t">'+esc(x.type)+'</span><p>'+esc(x.text)+'</p>'+minControls(x,j)+'<div class="ans" hidden></div></div>').join('')
+  +minList.map((x,j)=>'<div class="mq" data-j="'+j+'"><span class="chip y">'+(x.seen.length>1?'تكرر '+num(x.seen.length)+' مرات: '+[...new Set(x.seen)].map(num).join('، '):num(x.year)+' · '+esc(x.round))+'</span><span class="chip t">'+esc(x.type)+'</span><p>'+esc(x.text)+'</p>'+minControls(x,j)+'<div class="ans" hidden></div></div>').join('')
   +'<button class="on" onclick="tab(minBack)">'+(minBack===1?'ارجع إلى مجتمعنا':minBack===3?'ارجع إلى الأنشطة':'ارجع إلى المحافظات')+'</button>'
  const f=document.querySelector('.filters'),on=f.querySelector('.on');f.scrollLeft+=on.getBoundingClientRect().left+on.offsetWidth/2-(f.getBoundingClientRect().left+f.clientWidth/2)
 }
@@ -605,15 +607,15 @@ function riverAns(b){
 
 // ----- 3) بطاقات التعريفات -----
 let fc={};
-function cards(){fc={q:shuffle(DEFS.map((_,j)=>j)),known:0,flip:false};cardDraw()}
+function cards(){fc={q:shuffle(DEFS.map((_,j)=>j)).sort((a,b)=>DEFS[b].seen.length-DEFS[a].seen.length),known:0,flip:false};cardDraw()}
 function cardDraw(){
  $('score').textContent='🃏 '+num(fc.known)+' من '+num(DEFS.length)
- if(!fc.q.length){$('task').innerHTML=done('🏅','عرفت التعريفات كلها','عددها '+num(DEFS.length)+' تعريفاً وردت في أسئلة ٢٠٢٥ و٢٠٢٦. اكتبها في دفترك لتثبيتها.','cards()');return}
+ if(!fc.q.length){$('task').innerHTML=done('🏅','عرفت التعريفات كلها','عددها '+num(DEFS.length)+' تعريفاً وردت في أسئلة ٢٠١٧–٢٠٢٦. اكتبها في دفترك لتثبيتها.','cards()');return}
  const x=DEFS[fc.q[0]]
  $('task').innerHTML='<b>بطاقات التعريفات · بقي '+num(fc.q.length)+'</b><p class="small">عرّف المصطلح بصوتك أو في دفترك، ثم اقلب البطاقة وقارن.</p>'
   +'<button class="card'+(fc.flip?' flip':'')+'" onclick="fc.flip=!fc.flip;cardDraw()">'+(fc.flip?'<b>'+esc(x.text)+'</b><span>'+esc(x.answer)+'</span><small>'+esc(x.topic)+' · ص '+num(x.page)+'</small>':'<span class="term">'+esc(x.text)+'</span><small>المس البطاقة لترى التعريف</small>')+'</button>'
   +(fc.flip?'<div class="pair"><button onclick="cardNext(0)">↺ أعدها لي</button><button class="on" onclick="cardNext(1)">✓ عرفتها</button></div>':'')
-  +'<p class="small">وردت في: '+x.seen.map(s=>esc(num(s))).join('، ')+'. الجواب من حل منشور أو من نص الكتاب.</p>'+back
+  +'<p class="small">وردت '+num(x.seen.length)+' مرة: '+x.seen.map(s=>esc(num(s))).join('، ')+'. الجواب من حل منشور أو من نص الكتاب.</p>'+back
 }
 function cardNext(ok){const j=fc.q.shift();if(ok)fc.known++;else fc.q.push(j);fc.flip=false;cardDraw()}
 
@@ -710,7 +712,7 @@ function matchTo(j){
  if(j!==mt.sel){mt.miss++;mt.bad=j;mt.msg='ليست '+esc(mt.pairs[j][1])+'. جرّب محافظة أخرى.';return matchDraw()}
  const p=mt.pairs[j];mt.ok.add(j);mt.sel=mt.bad=-1;mt.msg='<b>صحيح:</b> '+esc(p[0])+' في '+esc(p[1])+'. '+src(p[2]);matchDraw()
 }
-$('allmin').textContent='📝 كل الأسئلة الوزارية · '+num(MIN.length);$('allmin').hidden=!MIN.length
+$('allmin').textContent='📝 كل الأسئلة الوزارية · '+num(MINU.length);$('allmin').hidden=!MIN.length
 // ---------- العدّاد (كما في الإصدار الأول) ----------
 async function visits(){
 if(location.hostname!==HOST)return;

@@ -13,9 +13,10 @@ async def main():
       counts=await pg.evaluate("P.map(p=>[p.name,MIN.filter(x=>x.topic===p.name).length])")
       ok(f'{w}: every province has ministerial items',all(c>0 for _,c in counts),counts)
       await pg.evaluate("visit(7)")
-      ok(f'{w}: province button shows count',await pg.evaluate("document.querySelector('#info .min-btn').textContent")=='📝 أسئلة وزارية عن بغداد · ١١')
+      ok(f'{w}: province button shows count',await pg.evaluate("document.querySelector('#info .min-btn').textContent==='📝 أسئلة وزارية عن بغداد · '+num(MINU.filter(x=>x.topic==='بغداد').length)"))
       await pg.click('#info .min-btn')
-      ok(f'{w}: list shows 11 for Baghdad',await pg.evaluate("document.querySelectorAll('.mq').length")==11)
+      ok(f'{w}: list shows every unique Baghdad item once',await pg.evaluate("document.querySelectorAll('.mq').length===MINU.filter(x=>x.topic==='بغداد').length && new Set(minList.map(x=>x.type+plain(x.text))).size===minList.length && minList.length<MIN.filter(x=>x.topic==='بغداد').length"))
+      ok(f'{w}: repeated item shows its repeat count first',await pg.evaluate("minList[0].seen.length>1 && document.querySelector('.mq .chip.y').textContent.startsWith('تكرر '+num(minList[0].seen.length))"))
       ok(f'{w}: no horizontal overflow',await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
       # صح/خطأ: إجابة خاطئة ثم صحيحة
       await pg.click('.filters button[data-t="صح/خطأ"]')
@@ -44,8 +45,8 @@ async def main():
       if w==360: await pg.evaluate("scrollTo(0,0)"); await pg.screenshot(path='/home/claude/work/shot_min_list.png')
       await pg.click('#task > button.on'); ok(f'{w}: back to provinces',await pg.evaluate("!geo.hidden"))
       # مجتمعنا
-      await pg.click('.tabs button >> nth=1'); ok(f'{w}: society button on first question',await pg.evaluate("document.querySelector('#task .min-btn').textContent")=='📝 أسئلة وزارية عن مجتمعنا · ٢١')
-      await pg.click('#task .min-btn'); ok(f'{w}: society list 21',await pg.evaluate("document.querySelectorAll('.mq').length")==21)
+      await pg.click('.tabs button >> nth=1'); ok(f'{w}: society button on first question',await pg.evaluate("document.querySelector('#task .min-btn').textContent==='📝 أسئلة وزارية عن مجتمعنا · '+num(minCount(SOCT))"))
+      await pg.click('#task .min-btn'); ok(f'{w}: society list complete',await pg.evaluate("document.querySelectorAll('.mq').length===minCount(SOCT) && minCount(SOCT)>21"))
       await pg.click('#task > button.on'); ok(f'{w}: back to society quiz',await pg.evaluate("tabId===1 && !task.hidden"))
       # الزر العام
       await pg.click('#allmin'); tot=await pg.evaluate("[...document.querySelectorAll('#mintopic option')].length")

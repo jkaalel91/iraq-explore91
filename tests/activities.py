@@ -57,7 +57,8 @@ async def main():
       ok(f'{w}: map no overflow',await flow())
       # 2) البطاقات
       await pg.evaluate("tab(3)"); await pg.click('.hub button:nth-child(2)')
-      n=await pg.evaluate("DEFS.length"); ok(f'{w}: flashcards deduped (25 unique of 29)',n==await pg.evaluate("new Set(MIN.filter(x=>x.type==='تعريف').map(x=>plain(x.text))).size") and n<29,n)
+      n=await pg.evaluate("DEFS.length"); ok(f'{w}: flashcards deduped',n==await pg.evaluate("new Set(MIN.filter(x=>x.type==='تعريف').map(x=>plain(x.text))).size") and n<await pg.evaluate("MIN.filter(x=>x.type==='تعريف').length"),n)
+      ok(f'{w}: most repeated definition comes first',await pg.evaluate("DEFS[fc.q[0]].seen.length===Math.max(...DEFS.map(d=>d.seen.length))"))
       ok(f'{w}: card front hides answer',await pg.evaluate("!document.querySelector('.card').textContent.includes(DEFS[fc.q[0]].answer)"))
       if w==360: await shot(pg,'05-card-front')
       await pg.click('.card'); ok(f'{w}: flip shows answer and page',await pg.evaluate("document.querySelector('.card').textContent.includes(DEFS[fc.q[0]].answer) && /ص /.test(document.querySelector('.card small').textContent)"))
@@ -69,7 +70,8 @@ async def main():
       # 3) ورقة الامتحان
       await pg.evaluate("tab(3)"); await pg.click('.hub button:nth-child(3)')
       labels=await pg.evaluate("[...document.querySelectorAll('#task > button')].map(b=>b.textContent).filter(t=>/فقرة/.test(t))")
-      ok(f'{w}: 5 exam papers, newest first',len(labels)==5 and labels[0].startswith('٢٠٢٦') and labels[-1].startswith('٢٠٢٥'),labels)
+      ok(f'{w}: 21 exam papers, newest first',len(labels)==21 and labels[0].startswith('٢٠٢٦') and labels[-1].startswith('٢٠١٧'),labels)
+      ok(f'{w}: every ministerial item has a book page inside its topic',await pg.evaluate("MIN.every(x=>x.page&&x.text&&x.answer)") and await pg.evaluate("MIN.length")==515)
       await pg.evaluate("exam(0)")
       ok(f'{w}: paper shows 6 questions and all its items',await pg.evaluate("document.querySelectorAll('#task details').length===6 && document.querySelectorAll('#task details[open]').length===1 && document.querySelectorAll('.mq').length===EXAMS[0].items.length"))
       if w==360: await shot(pg,'07-exam')

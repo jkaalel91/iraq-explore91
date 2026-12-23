@@ -15,6 +15,7 @@ const provinces = load('provinces.json');
 const bankFile = load('questions.json');
 const situations = load('situations.json');
 const ministerial = load('ministerial.json');
+const activities = load('activities.json');
 let bank = bankFile.questions ?? bankFile;
 const errors = [];
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -76,6 +77,37 @@ ministerial.forEach((m, n) => {
     if (opts.length < 2 || !opts.includes(norm(m.answer))) errors.push(`${where}: الجواب ليس ضمن الخيارات بين القوسين`);
   }
 });
+// الأنشطة: خريطة المربعات، الجوار، السدود، الخط الزمني، أقسام السطح، حقول النفط
+const names = provinces.map(p => p.name);
+const inRange = (name, page) => { const r = ranges[name]; return r && page >= r[0] && page <= r[1]; };
+const sameSet = (a, what) => { if (a.length !== 18 || names.some(n => !a.includes(n))) errors.push(`activities.json: ${what} يجب أن يغطي المحافظات الـ18 بأسمائها`); };
+sameSet(Object.keys(activities.tiles ?? {}), 'tiles');
+sameSet(Object.keys(activities.neighbors ?? {}), 'neighbors');
+sameSet(Object.keys(activities.terrain ?? {}), 'terrain');
+const cells = new Set();
+for (const [n, [c, r]] of Object.entries(activities.tiles ?? {})) {
+  if (!(c >= 0 && c <= 3 && r >= 0 && r <= 5) || cells.has(c + ',' + r)) errors.push(`activities.json: موقع مربع ${n} غير صالح أو مكرر`);
+  cells.add(c + ',' + r);
+}
+for (const [n, list] of Object.entries(activities.neighbors ?? {})) for (const o of list) {
+  if (!activities.neighbors[o]) errors.push(`activities.json: جار غير معروف «${o}» لمحافظة ${n}`);
+  else if (!activities.neighbors[o].includes(n)) errors.push(`activities.json: الجوار غير متبادل بين ${n} و${o}`);
+}
+const riverIds = new Set((activities.rivers ?? []).map(r => r.id));
+for (const d of activities.dams ?? []) {
+  for (const f of ['name', 'river', 'province', 'xy', 'text', 'page']) if (!d[f]) errors.push(`activities.json: السد ${d.name ?? '?'} ينقصه ${f}`);
+  if (!riverIds.has(d.river)) errors.push(`activities.json: نهر غير معروف للسد ${d.name}`);
+  if (!inRange(d.province, d.page)) errors.push(`activities.json: صفحة السد ${d.name} خارج نطاق محافظة ${d.province}`);
+}
+for (const id of riverIds) if (!activities.riverFacts?.[id]) errors.push(`activities.json: لا وصف للنهر ${id}`);
+if (new Set((activities.timeline ?? []).map(e => e.order)).size !== (activities.timeline ?? []).length || (activities.timeline ?? []).length < 6) errors.push('activities.json: الخط الزمني يحتاج 6 أحداث على الأقل بترتيب غير مكرر');
+for (const e of activities.timeline ?? []) if (!e.event || !e.year || !(e.page >= 10 && e.page <= 95)) errors.push(`activities.json: حدث ناقص «${e.event}»`);
+if (activities.zones?.length !== 4) errors.push('activities.json: أقسام السطح يجب أن تكون أربعة');
+for (const [n, t] of Object.entries(activities.terrain ?? {})) {
+  if (!t.zones?.length || [...t.zones, ...(t.opt ?? [])].some(z => !(z >= 0 && z <= 3)) || !t.text) errors.push(`activities.json: تضاريس ${n} ناقصة`);
+  if (!inRange(n, t.page)) errors.push(`activities.json: صفحة تضاريس ${n} خارج نطاق درسها`);
+}
+for (const [field, prov, page] of activities.oilfields ?? []) if (!inRange(prov, page)) errors.push(`activities.json: صفحة «${field}» خارج نطاق ${prov}`);
 if (errors.length) fail(errors);
 
 const drafts = bank.filter(b => b.status !== 'reviewed').length;
@@ -86,9 +118,10 @@ if (new Set(geo.map(b => b.province)).size < 7) fail(['الاختبار الشا
 // الحقن: يمنع </script> داخل البيانات
 const js = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const slim = bank.map(({ status, reviewer, skill, ...keep }) => keep);
-const minSlim = ministerial.map(({ year, round, type, topic, text, answer, page }) => ({ year: Number(year), round, type, topic, text, answer, page }));
+const minSlim = ministerial.map(({ year, round, question, type, topic, text, answer, page }) => ({ year: Number(year), round, question, type, topic, text, answer, page }));
+const { note, neighborsSource, uncertain, ...acts } = activities;
 let html = readFileSync(join(here, 'template.html'), 'utf8');
-for (const [mark, value] of [['/*__PROVINCES__*/[]', provinces], ['/*__QUESTIONS__*/[]', slim], ['/*__SITUATIONS__*/[]', situations], ['/*__MINISTERIAL__*/[]', minSlim]]) {
+for (const [mark, value] of [['/*__PROVINCES__*/[]', provinces], ['/*__QUESTIONS__*/[]', slim], ['/*__SITUATIONS__*/[]', situations], ['/*__MINISTERIAL__*/[]', minSlim], ['/*__ACTIVITIES__*/{}', acts]]) {
   if (!html.includes(mark)) fail([`العلامة ${mark} غير موجودة في template.html`]);
   html = html.replace(mark, () => js(value));
 }
@@ -96,4 +129,4 @@ for (const must of ['/api/visits', 'name="students"', 'إعداد الطالب �
   if (!html.includes(must)) fail([`عنصر ثابت مفقود من القالب: ${must}`]);
 }
 writeFileSync(out, html);
-console.log(`تم البناء: ${out}\nالمحافظات ${provinces.length} | أسئلة البنك ${bank.length} (مسودة: ${drafts}) | المواقف ${situations.length} | الوزارية ${ministerial.length} | الحجم ${(Buffer.byteLength(html) / 1024).toFixed(1)}KB`);
+console.log(`تم البناء: ${out}\nالمحافظات ${provinces.length} | أسئلة البنك ${bank.length} (مسودة: ${drafts}) | المواقف ${situations.length} | الوزارية ${ministerial.length} | السدود ${activities.dams.length} | الحجم ${(Buffer.byteLength(html) / 1024).toFixed(1)}KB`);

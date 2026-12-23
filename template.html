@@ -201,6 +201,64 @@ progress { accent-color: rgb(8, 129, 117); width: 100%; }
 .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
 #task .filters button { flex: 0 0 auto; width: auto; margin: 0; padding: 6px 12px; font-size: 14px; min-height: 40px; }
 #mintopic { width: 100%; padding: 10px; font: inherit; border-radius: 12px; border: 1px solid rgb(206, 217, 205); background: white; margin: 6px 0 10px; }
+
+/* ===== الأنشطة والرسوم التفاعلية (الإصدار 1.2) ===== */
+.tabs { grid-template-columns: repeat(4, 1fr); }
+.hub { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+#task .hub button { margin: 0; text-align: right; padding: 10px 12px; height: 100%; line-height: 1.4; }
+.hub i { font-style: normal; font-size: 28px; display: block; }
+.hub small { display: block; font-weight: normal; color: rgb(78, 105, 102); font-size: 13px; margin-top: 2px; }
+.ltr { direction: ltr; }
+.seg { display: flex; gap: 6px; margin: 10px 0; }
+#task .seg button { flex: 1 1 0; margin: 0; font-size: 14px; padding: 6px 4px; }
+.box { background: rgb(243, 248, 245); border-radius: 12px; padding: 10px 12px; margin: 8px 0; min-height: 70px; }
+.box b { color: rgb(8, 102, 100); }
+#task .opts { display: flex; gap: 6px; flex-wrap: wrap; }
+#task .opts button { flex: 1 1 auto; width: auto; margin: 0; }
+.tile, .dam, .zone, .hit { cursor: pointer; }
+.tile rect { fill: white; stroke: rgb(154, 196, 188); stroke-width: 2; }
+.tile.ok rect { fill: rgb(209, 242, 217); stroke: rgb(53, 148, 97); }
+.tile.no rect { fill: rgb(255, 229, 216); stroke: rgb(198, 119, 73); }
+.tile.sel rect { fill: rgb(255, 220, 128); stroke: rgb(245, 172, 57); }
+.tile.end rect { fill: rgb(207, 230, 255); stroke: rgb(59, 127, 196); }
+.tile text, .dam text { font: bold 19px Tahoma, Arial, sans-serif; fill: rgb(21, 63, 70); text-anchor: middle; pointer-events: none; }
+.ctry { font: 16px Tahoma, Arial, sans-serif; fill: rgb(120, 136, 132); text-anchor: middle; }
+.rv { fill: none; stroke: rgb(120, 190, 220); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.rv.main { stroke: rgb(41, 159, 198); stroke-width: 9; }
+.rv.hi { stroke: rgb(245, 172, 57); }
+.hit { fill: none; stroke: transparent; stroke-width: 30; }
+.rl { font: bold 17px Tahoma, Arial, sans-serif; fill: rgb(20, 96, 128); text-anchor: middle; }
+.dam circle { fill: white; stroke: rgb(21, 63, 70); stroke-width: 3; }
+.dam .hitc { fill: transparent; stroke: none; }
+#task .opts { margin: 8px 0; }
+#task .opts button { font-size: 15px; }
+.dam text { font-size: 15px; }
+.dam.sel circle:not(.hitc) { fill: rgb(255, 220, 128); stroke: rgb(210, 85, 22); }
+.zone { fill: transparent; }
+.zone.sel { fill: rgba(255, 220, 128, 0.55); stroke: rgb(210, 85, 22); stroke-width: 3; }
+.zone.ok { fill: rgba(60, 170, 100, 0.4); stroke: rgb(53, 148, 97); stroke-width: 3; }
+.zrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; direction: ltr; margin-top: 4px; }
+#task .zrow button { margin: 0; font-size: 13px; padding: 4px 2px; line-height: 1.3; direction: rtl; }
+#task .zrow .sel { background: rgb(255, 220, 128); border-color: rgb(245, 172, 57); }
+#task .card { min-height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; background: rgb(255, 250, 235); border: 2px solid rgb(226, 168, 44); border-radius: 18px; padding: 16px; font-weight: normal; }
+#task .card.flip { background: rgb(232, 245, 240); border-color: rgb(9, 107, 103); }
+.card .term { font-size: 26px; font-weight: bold; }
+.card small { color: rgb(78, 105, 102); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+#task .cols button { margin: 0 0 6px; font-size: 15px; padding: 6px 8px; line-height: 1.4; min-height: 58px; }
+#task .cols .sel { background: rgb(255, 220, 128); border-color: rgb(245, 172, 57); }
+.rail { border-right: 4px solid rgb(239, 187, 84); margin: 10px 8px; padding-right: 20px; }
+.rail div { position: relative; padding: 5px 0; }
+.rail div::before { content: ""; position: absolute; right: -29px; top: 13px; width: 14px; height: 14px; border-radius: 50%; background: rgb(9, 107, 103); border: 2px solid white; }
+.rail b { color: rgb(140, 81, 5); }
+.rail small { display: block; }
+#task details { border-bottom: 2px solid rgb(239, 187, 84); }
+#task summary { font-weight: bold; font-size: 19px; padding: 11px 0; cursor: pointer; min-height: 44px; }
+#task summary span { font-size: 14px; color: rgb(78, 105, 102); font-weight: normal; margin-right: 8px; }
+@media (max-width: 650px) {
+  .tabs button { font-size: 13px; padding: 7px 1px; }
+  .hub small { font-size: 12px; }
+}
 </style>
 </head>
 <body><main>
@@ -210,7 +268,7 @@ progress { accent-color: rgb(8, 129, 117); width: 100%; }
 <input hidden name="bot-field" tabindex="-1">
 <div id="badge">الاجتماعيات التفاعلية • السادس الابتدائي</div>
 <h1>رحلة العراق</h1>
-<p>استكشف ١٨ محافظة، ثم اختبر معلوماتك.</p>
+<p>استكشف ١٨ محافظة، ثم العب واختبر معلوماتك.</p>
 <div id="saved" hidden><b>أكمل رحلتك:</b><div id="savedList"></div></div>
 <label for="alias">بأي اسم تحب أن نناديك؟</label>
 <input id="alias" name="student" maxlength="24" required placeholder="اسمك الأول أو لقب تختاره" dir="auto" aria-describedby="privacy">
@@ -219,7 +277,7 @@ progress { accent-color: rgb(8, 129, 117); width: 100%; }
 <button class="on" id="join">ابدأ الرحلة ←</button><p role="alert" id="notice"></p></form></section>
 <div id="app" hidden><header><h1>رحلة العراق</h1><button id="switch" type="button" onclick="switchUser()">تبديل الطالب</button></header>
 <div class="bar"><b id="who"></b><span id="score"></span></div>
-<div class="tabs"><button onclick="tab(0)">المحافظات</button><button onclick="tab(1)">مجتمعنا</button><button onclick="tab(2)">اختبار شامل</button></div>
+<div class="tabs"><button onclick="tab(0)">المحافظات</button><button onclick="tab(1)">مجتمعنا</button><button onclick="tab(2)">اختبار شامل</button><button onclick="tab(3)">أنشطة</button></div>
 <section class="sheet" id="task" aria-live="polite" hidden></section>
 <section id="geo">
 <nav><button onclick="mode(0)">استكشف الرسم</button><button onclick="mode(1)">أين أجد؟</button><button onclick="mode(2)">من أنا؟</button></nav>
@@ -233,12 +291,27 @@ progress { accent-color: rgb(8, 129, 117); width: 100%; }
 <footer class="small">الرسوم للتعلّم، والمواقع فيها تقريبية وليست خريطة جغرافية.<div id="tot" style="font-size:16px;margin:12px auto 4px;color:#096b67;font-weight:bold"></div><div style="border-top:1px solid #ced9cd;margin-top:14px;padding:13px 0;font-size:17px;font-weight:bold;color:#153f46">إعداد الطالب أحمد جعفر خليل - مدرسة نور الرحمة - كربلاء المقدسة</div></footer></main>
 <script>
 const P=/*__PROVINCES__*/[],BANK=/*__QUESTIONS__*/[],SITS=/*__SITUATIONS__*/[],MIN=/*__MINISTERIAL__*/[];
-const HOST='iraq-explore.netlify.app',DAY=864e5,PINS=[[19,35],[56,76],[82,43],[20,79]];
+const HOST='iraq-explore.netlify.app',DAY=864e5,PINS=[[19,35],[56,76],[82,66],[20,79]];
 const $=id=>document.getElementById(id),num=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=[...a];for(let j=a.length-1;j>0;j--){let z=Math.floor(Math.random()*(j+1));[a[z],a[j]]=[a[j],a[z]]}return a};
 // التخزين المحلي: كل الوصول داخل try لأن المتصفح قد يمنعه
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+// معلم خاص بكل محافظة يطابق النقطة الثالثة في بياناتها. المحافظات غير المذكورة هنا تستعمل الرسم العام.
+const LAND={
+'دهوك':'<path fill="#93826a" d="M-132 0L-98-92H98L132 0Z"/><path fill="none" stroke="#7a6a55" stroke-width="5" d="M-112-40H112M-104-66H104"/><path fill="#e9b97f" d="M-84-92V-124h14v9h14v-9h14v9h14v-9h14v9h14v-9h14v9h14v-9h14v9h14v-9h14V-92Z"/><path fill="#7a4a2c" d="M-12-92v-16q12-16 24 0v16Z"/><rect x="44" y="-168" width="12" height="46" fill="#dca468"/><path fill="#b97a45" d="M41-168h18l-9-16Z"/>',
+'أربيل':'<path fill="#b58a5c" d="M-134 0Q-112-84-74-88H74Q112-84 134 0Z"/>'+rep(9,j=>'<rect x="'+(-86+j*19)+'" y="'+(-112-(j%3)*9)+'" width="20" height="'+(26+(j%3)*9)+'" fill="'+(j%2?'#e8b983':'#d9a468')+'"/><rect x="'+(-80+j*19)+'" y="'+(-104-(j%3)*9)+'" width="6" height="9" fill="#7a4a2c"/>')+'<path fill="#c98a52" d="M-22-88V-136H22V-88Z"/><path fill="#6f4126" d="M-11-88v-22q11-17 22 0v22Z"/><path fill="none" stroke="#f0d2a4" stroke-width="5" d="M0-12Q-30-40 0-84"/>',
+'السليمانية':'<path fill="#74857c" d="M-136 0V-146L-74-172L-46 0ZM136 0V-138L78-166L46 0Z"/><path fill="#4db3d6" d="M-66-128Q0-146 68-126L60-104H-58Z"/><path fill="#dcd6c8" d="M-62-122Q0-98 62-122L48 0H-48Z"/><path fill="none" stroke="#b9b2a2" stroke-width="4" d="M-34-108L-28 0M-12-103L-10 0M12-103L10 0M34-108L28 0"/><path fill="#bfeaf5" d="M-7-60H7L12 0H-12Z"/>',
+'ديالى':'<path fill="#c79a63" d="M-134 0Q-66-74 0-64T134 0Z"/><path fill="none" stroke="#8a5a34" stroke-width="8" stroke-linejoin="round" d="M-78-40V-70H-24V-98H34V-70H82V-36M-24-70V-44M34-70V-44M4-98V-118H34"/><path fill="none" stroke="#e7c391" stroke-width="3" d="M-78-55H-24M-24-84H34M34-55H82"/><rect x="-66" y="-24" width="30" height="20" rx="3" fill="#e2b77f" stroke="#8a5a34" stroke-width="3"/><path stroke="#8a5a34" stroke-width="2" d="M-60-18h18M-60-12h18"/>',
+'الأنبار':'<path fill="#4db3d6" d="M-136-58H136V-44H-136Z"/><path fill="#9aa5a5" d="M-136 0L-122-62H122L136 0Z"/><path fill="#6f7c80" d="M-40 0V-78H40V0Z"/>'+rep(4,j=>'<path fill="#bfeaf5" d="M'+(-32+j*17)+'-8v-44h12v44Z"/>')+'<rect x="52" y="-34" width="52" height="34" fill="#d9d4c7"/><path fill="none" stroke="#3d4b52" stroke-width="5" d="M-94-62V-128M-110-112H-78M-106-96H-82M-94-128L-110-112M-94-128L-78-112"/><path fill="none" stroke="#3d4b52" stroke-width="2" d="M-110-112Q-10-92 70-34"/>',
+'واسط':'<path fill="#a94e35" d="M62 0V-150H88L94 0"/><path d="M-120 0V-96L-52-62V-96L16-62V-96L60-74V0Z" fill="#e68c55"/>'+rep(4,j=>'<rect x="'+(-104+j*40)+'" y="-44" width="24" height="30" fill="#275867"/>')+'<g transform="translate(96 -22)"><rect x="-4" y="-18" width="40" height="36" rx="5" fill="#c9416a"/><path stroke="#fff" stroke-opacity=".6" stroke-width="4" d="M4-18V18M14-18V18M24-18V18"/><rect x="-10" y="-22" width="8" height="44" rx="3" fill="#7a4a2c"/><rect x="34" y="-22" width="8" height="44" rx="3" fill="#7a4a2c"/></g>',
+'كربلاء المقدسة':'<path fill="#d6a468" d="M-124 0V-112H124V0Z"/>'+rep(4,j=>'<path fill="#9b6b3d" d="M'+(-96+j*52+(j>1?22:0))+' 0v-62q13-24 26 0v62Z"/>')+rep(5,j=>'<rect x="'+(-136+j*62)+'" y="-126" width="26" height="126" rx="13" fill="#e8bd85"/>')+'<path fill="#6f4126" d="M-13 0v-52q13-22 26 0v52Z"/><path fill="none" stroke="#b98450" stroke-width="5" d="M-124-112H124"/>',
+'الديوانية':'<path fill="#b98652" d="M-134 0L-78-66L-46-76L-28-122H30L46-80L84-64L134 0Z"/><path fill="none" stroke="#99683a" stroke-width="5" d="M-96-30H96M-64-58H68M-30-98H34"/><rect x="-20" y="-154" width="40" height="32" fill="#e4ac6c"/><path fill="#7a4a2c" d="M-5-122v-16h10v16ZM-24-154h48v-8h-48Z"/><path fill="#8c5a32" d="M-10 0L-4-66H4L10 0Z"/>',
+'النجف الأشرف':'<path fill="#b88d5a" d="M-100-34V-96l22-8 20 10 26-12 28 8 30-10 26 9 28-6V-34Z"/><path fill="#d2a873" d="M-130 0V-52l22-7 18 9 26-11 22 7 30-9 26 10 30-8 26 9 30-7 30 7V0Z"/>'+rep(5,j=>'<path fill="#e3bd88" d="M'+(-116+j*52)+' 0v-38a12 12 0 0 1 24 0v38Z"/>')+'<path fill="#6f4126" d="M-11-34v-30q11-16 22 0v30Z"/>',
+'ميسان':'<rect x="-128" y="-118" width="40" height="118" rx="8" fill="#cfd6d8"/><rect x="-84" y="-118" width="40" height="118" rx="8" fill="#dfe5e6"/><path stroke="#9aa5a8" stroke-width="3" d="M-128-80h84M-128-42h84"/><path fill="#d98a52" d="M-36 0V-84L20-110V0Z"/><path fill="#b4683c" d="M20 0V-110H70V0Z"/>'+rep(3,j=>'<rect x="'+(-26+j*16)+'" y="-52" width="10" height="26" fill="#275867"/>')+'<rect x="34" y="-176" width="18" height="70" fill="#8f4a30"/><g fill="#ffffffcc"><circle cx="46" cy="-190" r="12"/><circle cx="62" cy="-204" r="9"/></g>'+rep(4,j=>'<path fill="none" stroke="#4f8f45" stroke-width="5" d="M'+(84+j*13)+' 0V-74M'+(84+j*13)+'-30l-10-14M'+(84+j*13)+'-50l10-14"/>'),
+'ذي قار':'<path fill="#c58450" d="M-128 0L-114-70H114L128 0Z"/><path fill="#d7965c" d="M-82-70L-74-116H74L82-70Z"/><path fill="#e7ad6e" d="M-42-116L-38-150H38L42-116Z"/><path fill="#a36a3d" d="M-112 0L-22-70H-8L-90 0ZM112 0L22-70H8L90 0Z"/><path fill="#8c5632" d="M-17 0L-8-116H8L17 0Z"/><path fill="none" stroke="#a86c40" stroke-width="3" d="M-100-36H-52M52-36H100M-64-92H-18M18-92H64"/><path fill="#7a4a2c" d="M-7-116v-16q7-10 14 0v16Z"/>',
+'المثنى':'<path fill="#bd9361" d="M-134 0L-98-58H98L134 0Z"/><path fill="none" stroke="#9c7648" stroke-width="4" d="M-114-28H114"/><rect x="-62" y="-108" width="100" height="50" fill="#f4ecdb" stroke="#cdbf9f" stroke-width="3"/>'+rep(6,j=>'<rect x="'+(-54+j*16)+'" y="-100" width="7" height="42" fill="#d8cbb0"/>')+'<path fill="#8c5632" d="M-10 0L-5-58H5L10 0Z"/>'+rep(2,j=>'<g transform="translate('+(62+j*34)+' -58)"><rect x="-11" y="-62" width="22" height="62" rx="6" fill="#e0b27a"/><path fill="none" stroke="#7a3f2a" stroke-width="3" d="M-11-50L0-40L11-50M-11-34L0-24L11-34M-11-18L0-8L11-18"/></g>')
+};
 function art(i,name=""){
 const a=['#91be73','#cfab65','#d4ad74','#e4b679','#8cbc74','#a4c77a','#c7b473','#a8c97e'][i],b=['#598c69','#b28453','#ab8057','#bf845a','#79a462','#91b568','#ac995b','#85ac6b'][i];
 let building=[
@@ -251,7 +324,7 @@ rep(5,j=>'<rect x="'+(-113+20*j)+'" y="'+(-24*(j+1))+'" width="'+(226-40*j)+'" h
 '<path fill="#205e9c" d="M-110 0V-160H-55V-130H55V-160H110V0Z"/><path d="M-34 0V-64Q0-121 34-64V0" fill="#153e64" stroke="#f6c34f" stroke-width="9"/>'+rep(5,j=>'<path d="M-97 '+(-18-29*j)+'h30M67 '+(-18-29*j)+'h30" stroke="#f6c34f" stroke-width="10"/>'),
 '<path fill="#a94e35" d="M55 0V-159H85L92 0"/><path d="M-116 0V-100L-42-64V-100L32-64V-100L110-64V0Z" fill="#e68c55"/>'+rep(5,j=>'<rect x="'+(-98+j*42)+'" y="-48" width="25" height="32" fill="#275867"/>')+'<path stroke="#ffe7c3" stroke-width="11" d="M55-135H86"/>'
 ];let type=({"السليمانية":3,"نينوى":3,"كربلاء المقدسة":0,"الديوانية":4,"النجف الأشرف":0,"ذي قار":4,"المثنى":4})[name]??i;
-building=building[type]
+building=LAND[name]||building[type]
 if(name==='البصرة')building='<path d="M-137 -40H130L98 4H-105Z" fill="#193f56"/><path fill="#d86c39" d="M-103-75h57v32h-57zM-40-75h57v32h-57z"/><path fill="#fff" d="M29-110h59v68H29Z"/><path stroke="#23698f" stroke-width="15" d="M36-89H80"/><path stroke="#bb4833" stroke-width="12" d="M60-110v-35"/><ellipse cy="10" rx="148" ry="11" fill="#2d9dc5"/>'
 
 let hill=i===0?'M0 193L73 92L115 124L217 17L341 161L410 96L530 189V244H0Z':i===3?'M0 201L46 131H213L253 166H301L350 216V240H0Z':i>4?'M0 187Q240 172 530 194V236H0Z':'M0 176Q80 77 195 160Q300 59 470 201V250H0Z';if(['المثنى','النجف الأشرف','كربلاء المقدسة','البصرة'].includes(name))hill='M0 190L30 125L160 100L204 124L243 155L455 200V225H0Z';
@@ -333,7 +406,9 @@ function pick(pool,n,perProvince){const out=[],used=new Set();for(const x of [..
 function tab(n){
  tabId=n;document.querySelectorAll('.tabs button').forEach((b,j)=>b.className=j===n?'on':'')
  $('geo').hidden=!!n;$('task').hidden=!n
+ minHook=null
  if(!n){score();return}
+ if(n===3)return hub()
  begin(n===1?SITS:shuffle([...pick(GEO,7,true),...pick(SOC,3,false)]),false)
 }
 function begin(list,isReview){round=list;pos=0;errors=[];review=isReview;ask()}
@@ -386,9 +461,9 @@ const socBtn=()=>minCount(SOCT)?'<button class="min-btn" onclick="ministerial(SO
 // تطبيع للمقارنة: يتجاهل التشكيل وأشكال الألف والهمزات و«ال» التعريف والمسافات
 const plain=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').map(w=>w.replace(/^ال/,'')).join('');
 const minOptions=x=>{const g=x.text.match(/\(([^()]*،[^()]*)\)[^()]*$/);return g?g[1].split('،').map(o=>o.trim()):[]};
-let minTopic='',minType='',minBack=0,minList=[];
+let minTopic='',minType='',minBack=0,minList=[],minHook=null;
 function ministerial(topic,type,back){
- minTopic=topic;minType=type||'';if(back!=null)minBack=back
+ minHook=null;minTopic=topic;minType=type||'';if(back!=null)minBack=back
  const all=MIN.filter(x=>x.topic===topic),order=['تعريف','فراغ','صح/خطأ','اختيار','علل / اذكر السبب','انسب','مقالي (تكلم/اذكر/عدد)','رسم خريطة'],types=[...new Set(all.map(x=>x.type))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))
  minList=all.filter(x=>!minType||x.type===minType).sort((a,b)=>b.year-a.year)
  $('geo').hidden=true;$('task').hidden=false;$('score').textContent='📝 '+num(all.length)+' وزاري'
@@ -396,7 +471,7 @@ function ministerial(topic,type,back){
   +'<p class="small">من امتحانات السنوات السابقة، الأحدث أولاً. الأجوبة من حلول منشورة أو من نص الكتاب، وليست الأجوبة النموذجية الرسمية.</p>'
   +'<div class="filters"><button class="'+(minType?'':'on')+'" onclick="ministerial(minTopic)">الكل '+num(all.length)+'</button>'+types.map((t,j)=>'<button class="'+(t===minType?'on':'')+'" data-t="'+esc(t)+'" onclick="ministerial(minTopic,this.dataset.t)">'+esc(t.split(' ')[0])+' '+num(all.filter(x=>x.type===t).length)+'</button>').join('')+'</div>'
   +minList.map((x,j)=>'<div class="mq" data-j="'+j+'"><span class="chip y">'+num(x.year)+' · '+esc(x.round)+'</span><span class="chip t">'+esc(x.type)+'</span><p>'+esc(x.text)+'</p>'+minControls(x,j)+'<div class="ans" hidden></div></div>').join('')
-  +'<button class="on" onclick="tab(minBack)">'+(minBack===1?'ارجع إلى مجتمعنا':'ارجع إلى المحافظات')+'</button>'
+  +'<button class="on" onclick="tab(minBack)">'+(minBack===1?'ارجع إلى مجتمعنا':minBack===3?'ارجع إلى الأنشطة':'ارجع إلى المحافظات')+'</button>'
  const f=document.querySelector('.filters'),on=f.querySelector('.on');f.scrollLeft+=on.getBoundingClientRect().left+on.offsetWidth/2-(f.getBoundingClientRect().left+f.clientWidth/2)
 }
 function minControls(x,j){
@@ -414,7 +489,226 @@ function minCheck(j,given,b){
  if(ok!==null)b.className=ok?'good':'bad'
  box.className='ans'+(ok===false?' no':'');box.hidden=false
  box.innerHTML=(ok===null?'':'<b>'+(ok?'أحسنت! ':'الجواب الصحيح: ')+'</b>')+esc(x.answer)+'<br><small>كتاب الاجتماعيات · ص '+num(x.page)+'</small>'
+ if(minHook)minHook(j,ok,row)
  box.scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+// ---------- الأنشطة والرسوم التفاعلية ----------
+const A=/*__ACTIVITIES__*/{};
+const back='<button onclick="tab(3)">↩ كل الأنشطة</button>',src=p=>'<small>كتاب الاجتماعيات · ص '+num(p)+'</small>',rnd=n=>Math.floor(Math.random()*n);
+const seg=(labels,cur,fn)=>'<div class="seg">'+labels.map((l,j)=>'<button class="'+(j===cur?'on':'')+'" onclick="'+fn+'('+j+')">'+l+'</button>').join('')+'</div>';
+const key=fn=>' role="button" tabindex="0" onclick="'+fn+'" onkeydown="if(event.key===\'Enter\')'+fn+'"';
+// التعريفات الوزارية بلا تكرار، وأوراق الامتحانات مجمّعة حسب السنة والدور
+const DEFS=(()=>{const m=new Map();for(const x of MIN)if(x.type==='تعريف'){const k=plain(x.text);if(!m.has(k))m.set(k,{...x,seen:[]});m.get(k).seen.push(x.year+' '+x.round)}return [...m.values()]})();
+const EXAMS=(()=>{const m=new Map();for(const x of MIN){const k=x.year+' · '+x.round;if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return [...m].map(([k,items])=>({k,items})).sort((a,b)=>b.items[0].year-a.items[0].year)})();
+const ACTS=[
+ ['🗺️','خريطة المحافظات','ضع المحافظة في مكانها وارسم رحلة بين محافظتين',()=>mapAct(0)],
+ ['🃏','بطاقات التعريفات','مصطلحات وردت في الأسئلة الوزارية',()=>cards()],
+ ['📄','ورقة امتحان','حلّ ورقة وزارية كاملة واحسب درجتك',()=>exam()],
+ ['💧','الأنهار والسدود','كل سد ونهره ومحافظته',()=>rivers(0)],
+ ['⛰️','أقسام السطح','من الهضبة الغربية إلى الجبال',()=>terrain(0)],
+ ['⏳','الخط الزمني','رتّب الأحداث من الأقدم إلى الأحدث',()=>timeline()],
+ ['🔗','لعبة التوصيل','صِل المَعلم أو السد أو الحقل بمحافظته',()=>match(0)]
+];
+function hub(){
+ $('score').textContent='🎯 '+num(ACTS.length)+' أنشطة'
+ $('task').innerHTML='<b>أنشطة ورسوم تفاعلية</b><p class="small">الرسوم تخطيطية للتعلّم وليست خرائط دقيقة. كل معلومة معها رقم صفحتها في الكتاب.</p><div class="hub">'+ACTS.map((a,j)=>'<button onclick="ACTS['+j+'][3]()"><i>'+a[0]+'</i>'+a[1]+'<small>'+a[2]+'</small></button>').join('')+'</div>'
+}
+const done=(emoji,title,text,fn)=>'<div class="stamp">'+emoji+'</div><h2>'+title+'</h2><p>'+text+'</p><button class="on" onclick="'+fn+'">جولة جديدة</button>'+back;
+
+// ----- 1) خريطة المحافظات التخطيطية -----
+const TN=Object.keys(A.tiles||{}),nick=n=>(A.short||{})[n]||n,near=(a,b)=>A.neighbors[TN[a]].includes(TN[b])||A.neighbors[TN[b]].includes(TN[a]);
+function hops(a,b){const d={[a]:0},q=[a];while(q.length){const x=q.shift();if(x===b)return d[x];TN.forEach((_,y)=>{if(!(y in d)&&near(x,y)){d[y]=d[x]+1;q.push(y)}})}return 99}
+let mp={};
+function mapSvg(){
+ return '<div class="ltr"><svg viewBox="0 0 480 520" role="group" aria-label="خريطة تخطيطية لمحافظات العراق">'+A.countries.map(c=>'<text class="ctry" x="'+c[1]+'" y="'+c[2]+'">'+c[0]+'</text>').join('')
+ +TN.map((n,j)=>{const [c,r]=A.tiles[n],x=19+c*112,y=30+r*78,show=mp.show.has(j);return '<g class="tile '+(mp.cls[j]||'')+'"'+key('mapTap('+j+')')+' aria-label="'+(show?esc(n):'مربع بلا اسم')+'"><rect x="'+x+'" y="'+y+'" width="106" height="72" rx="12"/><text x="'+(x+53)+'" y="'+(y+42)+'">'+(show?esc(nick(n)):'؟')+'</text></g>'}).join('')+'</svg></div>'
+}
+function mapAct(mode){
+ mp={mode,show:new Set(),cls:{},q:0,pts:0,fail:0,sel:-1,over:false,msg:''}
+ if(mode===0)mp.deck=shuffle(TN.map((_,j)=>j)).slice(0,9)
+ if(mode===2){TN.forEach((_,j)=>mp.show.add(j));do{mp.a=rnd(TN.length);mp.b=rnd(TN.length)}while(hops(mp.a,mp.b)<3);mp.path=[mp.a];mp.best=hops(mp.a,mp.b)}
+ mapDraw()
+}
+function mapDraw(){
+ const m=mp.mode;let ask,extra=''
+ if(m===0){ask=mp.over?'انتهت الجولة':'المس مكان محافظة: '+TN[mp.deck[mp.q]];$('score').textContent='⭐ '+num(mp.pts)+' من '+num(mp.deck.length)}
+ if(m===1){ask=mp.over?'حدّدت خمس محافظات':mp.sel<0?'المس أي مربع ثم اختر اسم محافظته':'ما اسم المحافظة في المربع الأصفر؟';$('score').textContent='⭐ '+num(mp.show.size)+' من ٥'
+  if(mp.sel>=0)extra='<div class="opts">'+mp.opts.map(o=>'<button onclick="mapName('+o+',this)">'+esc(TN[o])+'</button>').join('')+'</div>'}
+ if(m===2){ask='سافر من '+TN[mp.a]+' إلى '+TN[mp.b];$('score').textContent='🚗 '+num(mp.path.length-1)+' انتقال'
+  mp.cls={};mp.path.forEach(j=>mp.cls[j]='ok');mp.cls[mp.a]='sel';if(!mp.over)mp.cls[mp.b]='end'}
+ if(m===0&&mp.over)extra=done('🗺️','عرفت مواقع '+num(mp.pts)+' من '+num(mp.deck.length)+' من المحاولة الأولى','تدرّب أيضاً على رسم خريطة العراق في دفترك؛ سؤال «ارسم خريطة العراق وحدّد عليها خمس محافظات» يتكرر في الأسئلة الوزارية.','mapAct(0)')
+ if(m===1&&mp.over)extra=done('✏️','حدّدت خمس محافظات','في الامتحان ترسم الخريطة بيدك. ارسمها الآن في دفترك وضع عليها المحافظات الخمس نفسها.','mapAct(1)')
+ if(m===2&&mp.over)extra=done('🏁','وصلت إلى '+esc(TN[mp.b]),'مررت بـ'+num(mp.path.length-1)+' انتقال، وأقصر طريق على خريطة الكتاب '+num(mp.best)+'. الطريق: '+mp.path.map(j=>esc(nick(TN[j]))).join(' ← '),'mapAct(2)')
+ $('task').innerHTML='<b>خريطة المحافظات التخطيطية</b>'+seg(['أين تقع؟','حدّد خمساً','رحلة'],m,'mapAct')+'<h2>'+esc(ask)+'</h2>'+mapSvg()+'<div class="box" id="mapmsg" aria-live="polite">'+(mp.msg||(m===2?'المس محافظة تجاور آخر محافظة وصلت إليها. المس محافظة سابقة في طريقك للتراجع.':'المربعات مرتّبة حسب مواقع المحافظات تقريباً، والشمال في الأعلى.'))+'</div>'+extra+(mp.over?'':back)
+ if(mp.over||mp.sel>=0)$('mapmsg').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function mapTap(j){
+ if(mp.over)return;const m=mp.mode
+ for(const x in mp.cls)if(mp.cls[x]==='no')delete mp.cls[x]
+ if(m===0){
+  const t=mp.deck[mp.q],pr=P.find(p=>p.name===TN[t])
+  if(j!==t){if(mp.show.has(j)){mp.msg='هذه '+esc(TN[j])+'. ابحث عن '+esc(TN[t])+'.';return mapDraw()}mp.fail++;mp.cls[j]='no';mp.msg='ليست هنا. تلميح: '+esc(pr.intro)+' '+src(pr.pages);return mapDraw()}
+  mp.show.add(j);mp.cls[j]='ok';if(!mp.fail)mp.pts++;mp.fail=0;mp.msg='<b>'+esc(TN[j])+'</b> — '+esc(pr.intro)+' '+src(pr.pages);if(++mp.q===mp.deck.length)mp.over=true
+ }
+ if(m===1){
+  if(mp.show.has(j)){mp.msg='هذه '+esc(TN[j])+'. اختر مربعاً آخر.';return mapDraw()}
+  mp.sel=j;mp.cls[j]='sel';for(const x in mp.cls)if(mp.cls[x]==='sel'&&+x!==j)delete mp.cls[x]
+  mp.opts=shuffle([j,...shuffle(TN.map((_,x)=>x).filter(x=>x!==j&&!mp.show.has(x))).slice(0,2)]);mp.msg='اختر الاسم من الأزرار تحت الخريطة.'
+ }
+ if(m===2){
+  const last=mp.path[mp.path.length-1],at=mp.path.indexOf(j)
+  if(j===last)return
+  if(at>=0){mp.path.length=at+1;mp.msg='تراجعت إلى '+esc(TN[j])+'.'}
+  else if(near(last,j)){mp.path.push(j);mp.msg='انتقلت من '+esc(TN[last])+' إلى '+esc(TN[j])+'.';if(j===mp.b)mp.over=true}
+  else mp.msg='<b>'+esc(TN[j])+'</b> لا تجاور '+esc(TN[last])+' على خريطة الكتاب (ص ٣٢). اختر محافظة مجاورة.'
+ }
+ mapDraw()
+}
+function mapName(o,b){
+ const j=mp.sel,pr=P.find(p=>p.name===TN[j])
+ if(o!==j){b.disabled=true;b.className='bad';$('mapmsg').innerHTML='ليست '+esc(TN[o])+'. تلميح: '+esc(pr.intro);return}
+ mp.show.add(j);mp.cls[j]='ok';mp.sel=-1;mp.msg='<b>'+esc(TN[j])+'</b> — '+esc(pr.intro)+' '+src(pr.pages);if(mp.show.size===5)mp.over=true;mapDraw()
+}
+
+// ----- 2) مخطط الأنهار والسدود -----
+let rv={};
+const RV=id=>A.rivers.find(r=>r.id===id);
+function riverSvg(){
+ return '<div class="ltr"><svg viewBox="0 0 420 520" role="group" aria-label="مخطط الأنهار والسدود">'
+ +A.rivers.map(r=>'<path class="rv'+(r.main?' main':'')+(rv.river===r.id?' hi':'')+'" d="'+r.d+'"/><text class="rl" x="'+r.label[0]+'" y="'+r.label[1]+'">'+r.name+'</text>'+(rv.mode?'':'<path class="hit" d="'+r.d+'"'+key('riverTap(\''+r.id+'\')')+' aria-label="'+r.name+'"/>')).join('')
+ +A.dams.map((d,j)=>'<g class="dam'+(rv.dam===j?' sel':'')+'"'+(rv.mode?'':key('damTap('+j+')'))+' aria-label="'+esc(d.name)+'"><circle class="hitc" cx="'+d.xy[0]+'" cy="'+d.xy[1]+'" r="21"/><circle cx="'+d.xy[0]+'" cy="'+d.xy[1]+'" r="14"/><text x="'+d.xy[0]+'" y="'+(d.xy[1]+5)+'">'+num(j+1)+'</text></g>').join('')+'</svg></div>'
+}
+function rivers(mode){
+ rv={mode,dam:-1,river:'',q:0,pts:0,locked:false,msg:''}
+ if(mode)rv.deck=shuffle(A.dams.flatMap((_,j)=>[[j,0],[j,1]])).slice(0,8)
+ riverDraw()
+}
+function riverDraw(){
+ const head='<b>الأنهار والسدود</b>'+seg(['استكشف','اختبر نفسك'],rv.mode,'rivers')
+ if(!rv.mode){$('score').textContent='💧 '+num(A.dams.length)+' سداً'
+  $('task').innerHTML=head+riverSvg()+'<div class="box" id="rvmsg" aria-live="polite">'+(rv.msg||'المس رقم السد أو مجرى النهر. الرسم تخطيطي والشمال في الأعلى.')+'</div><div class="opts">'+A.dams.map((d,j)=>'<button class="'+(rv.dam===j?'on':'')+'" onclick="damTap('+j+')">'+num(j+1)+' '+esc(d.name)+'</button>').join('')+'</div>'+back;return}
+ $('score').textContent='⭐ '+num(rv.pts)+' من '+num(rv.deck.length)
+ if(rv.q===rv.deck.length){$('task').innerHTML=head+done(rv.pts===rv.deck.length?'🏆':'💧','أجبت عن '+num(rv.pts)+' من '+num(rv.deck.length),'راجع خريطة السدود والمشاريع المائية في الكتاب (ص ٧).','rivers(1)');return}
+ const [j,kind]=rv.deck[rv.q],d=A.dams[j],ans=kind?d.province:RV(d.river).name
+ const pool=[...new Set(A.dams.map(x=>kind?x.province:RV(x.river).name))].filter(x=>x!==ans)
+ $('task').innerHTML=head+'<p class="small">السؤال '+num(rv.q+1)+' من '+num(rv.deck.length)+'</p><h2>'+esc(kind?'في أي محافظة يذكر الكتاب '+d.name+'؟':'على أي نهر يقع '+d.name+'؟')+'</h2><div class="opts">'+shuffle([ans,...shuffle(pool).slice(0,2)]).map(o=>'<button data-opt="'+(o===ans?1:0)+'" onclick="riverAns(this)">'+esc(o)+'</button>').join('')+'</div><div id="why"></div>'+back
+}
+function damTap(j){const d=A.dams[j];rv.dam=j;rv.river=d.river;rv.msg='<b>'+num(j+1)+' · '+esc(d.name)+'</b><br>النهر: '+esc(RV(d.river).name)+' · المحافظة: '+esc(d.province)+'<br>'+esc(d.text)+' '+src(d.page);riverDraw();$('rvmsg').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function riverTap(id){const f=A.riverFacts[id],on=A.dams.map((d,j)=>d.river===id?num(j+1)+' '+d.name:'').filter(Boolean);rv.river=id;rv.dam=-1;rv.msg='<b>'+esc(RV(id).name)+'</b><br>'+esc(f[0])+' '+src(f[1])+(on.length?'<br>السدود عليه في هذا المخطط: '+esc(on.join('، ')):'');riverDraw();$('rvmsg').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function riverAns(b){
+ if(rv.locked)return;rv.locked=true;const ok=b.dataset.opt==='1',d=A.dams[rv.deck[rv.q][0]]
+ if(ok)rv.pts++;else b.className='bad'
+ document.querySelectorAll('[data-opt]').forEach(e=>{e.disabled=true;if(e.dataset.opt==='1')e.className='good'})
+ $('why').innerHTML='<p><b>'+(ok?'أحسنت! ':'')+esc(d.name)+':</b> '+esc(RV(d.river).name)+' · '+esc(d.province)+'. '+esc(d.text)+'</p>'+src(d.page)+'<button class="on" onclick="rv.q++;rv.locked=false;riverDraw()">'+(rv.q===rv.deck.length-1?'شاهد النتيجة':'التالي ←')+'</button>'
+ $('why').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+
+// ----- 3) بطاقات التعريفات -----
+let fc={};
+function cards(){fc={q:shuffle(DEFS.map((_,j)=>j)),known:0,flip:false};cardDraw()}
+function cardDraw(){
+ $('score').textContent='🃏 '+num(fc.known)+' من '+num(DEFS.length)
+ if(!fc.q.length){$('task').innerHTML=done('🏅','عرفت التعريفات كلها','عددها '+num(DEFS.length)+' تعريفاً وردت في أسئلة ٢٠٢٥ و٢٠٢٦. اكتبها في دفترك لتثبيتها.','cards()');return}
+ const x=DEFS[fc.q[0]]
+ $('task').innerHTML='<b>بطاقات التعريفات · بقي '+num(fc.q.length)+'</b><p class="small">عرّف المصطلح بصوتك أو في دفترك، ثم اقلب البطاقة وقارن.</p>'
+  +'<button class="card'+(fc.flip?' flip':'')+'" onclick="fc.flip=!fc.flip;cardDraw()">'+(fc.flip?'<b>'+esc(x.text)+'</b><span>'+esc(x.answer)+'</span><small>'+esc(x.topic)+' · ص '+num(x.page)+'</small>':'<span class="term">'+esc(x.text)+'</span><small>المس البطاقة لترى التعريف</small>')+'</button>'
+  +(fc.flip?'<div class="pair"><button onclick="cardNext(0)">↺ أعدها لي</button><button class="on" onclick="cardNext(1)">✓ عرفتها</button></div>':'')
+  +'<p class="small">وردت في: '+x.seen.map(s=>esc(num(s))).join('، ')+'. الجواب من حل منشور أو من نص الكتاب.</p>'+back
+}
+function cardNext(ok){const j=fc.q.shift();if(ok)fc.known++;else fc.q.push(j);fc.flip=false;cardDraw()}
+
+// ----- 4) محاكاة الورقة الوزارية -----
+let ex=null;
+function exam(n){
+ if(n==null){ex=null;minHook=null;$('score').textContent='📄 '+num(EXAMS.length)+' أوراق'
+  $('task').innerHTML='<b>ورقة امتحان وزاري</b><p class="small">اختر ورقة. تعليمات الورقة الحقيقية: أجب عن خمسة أسئلة فقط، ولكل سؤال ٢٠ درجة.</p>'+EXAMS.map((e,j)=>'<button onclick="exam('+j+')">'+esc(num(e.k))+' · '+num(e.items.length)+' فقرة</button>').join('')+back;return}
+ const e=EXAMS[n];minList=e.items;minHook=exHook
+ ex={n,res:{},qs:[...new Set(e.items.map(x=>x.question))].sort()}
+ $('task').innerHTML='<b>ورقة '+esc(num(e.k))+'</b><p class="small">المس رقم السؤال لفتحه، وأجب عن خمسة أسئلة. الأسئلة التي تُكتب بخط اليد (تعريف، علّل، تكلّم، ارسم) اكتب جوابها في دفترك أولاً ثم أظهر الجواب وقيّم نفسك بأمانة.</p>'
+  +ex.qs.map((qn,qi)=>'<details'+(qi?'':' open')+'><summary>'+esc(num(qn))+' · ٢٠ درجة · '+num(e.items.filter(x=>x.question===qn).length)+' فروع<span id="exq'+qi+'"></span></summary>'+e.items.map((x,j)=>x.question!==qn?'':'<div class="mq" data-j="'+j+'"><span class="chip t">'+esc(x.type)+'</span><p>'+esc(x.text)+'</p>'+minControls(x,j)+'<div class="ans" hidden></div></div>').join('')+'</details>').join('')
+  +'<button class="on" onclick="exScore()">احسب درجتي</button><div class="box" id="exres" hidden></div><button onclick="exam()">ورقة أخرى</button>'+back
+ exLive();window.scrollTo(0,0)
+}
+function exHook(j,ok,row){
+ if(ok===null)row.querySelector('.ans').insertAdjacentHTML('beforeend','<div class="pair"><button onclick="exSelf('+j+',1,this)">✓ جوابي صحيح</button><button onclick="exSelf('+j+',0,this)">✗ لم أعرف</button></div>')
+ else{ex.res[j]=ok?1:0;exLive()}
+}
+function exSelf(j,v,b){ex.res[j]=v;b.parentNode.querySelectorAll('button').forEach(e=>e.disabled=true);b.className=v?'good':'bad';exLive()}
+function exMarks(){return ex.qs.map(qn=>{const idx=minList.map((x,j)=>x.question===qn?j:-1).filter(j=>j>=0),got=idx.filter(j=>ex.res[j]===1).length,tried=idx.filter(j=>j in ex.res).length;return {qn,n:idx.length,got,tried,mark:Math.round(20*got/idx.length)}})}
+function exLive(){const mk=exMarks(),total=mk.map(x=>x.mark).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0);mk.forEach((x,qi)=>{$('exq'+qi).textContent=x.tried?'✓ '+num(x.got)+' من '+num(x.n):''});$('score').textContent='📄 '+num(total)+' من ١٠٠';return [mk,total]}
+function exScore(){
+ const [mk,total]=exLive(),box=$('exres');box.hidden=false
+ box.innerHTML='<b>درجتك التقديرية '+num(total)+' من ١٠٠</b><br>'+mk.map(x=>esc(num(x.qn))+': '+num(x.mark)+' من ٢٠').join(' · ')+'<br><small>حُسبت أفضل خمسة أسئلة. درجة السؤال موزّعة بالتساوي على فروعه الموجودة هنا، وهذا تقريب: توزيع الدرجات الرسمي وخيارات «أجب عن فرعين» غير مطبّقة، وبعض الفقرات غير المقروءة في صورة الورقة محذوف.</small>'
+ box.scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+
+// ----- 5) الخط الزمني -----
+let tl={};
+function timeline(){const items=shuffle(A.timeline).slice(0,6);tl={pool:items,sorted:[...items].sort((a,b)=>a.order-b.order),n:0,pts:0,fail:false,msg:''};tlDraw()}
+function tlDraw(){
+ $('score').textContent='⭐ '+num(tl.pts)+' من '+num(tl.sorted.length)
+ const rail='<div class="rail">'+tl.sorted.slice(0,tl.n).map(e=>'<div><b>'+esc(num(e.year))+'</b> · '+esc(e.event)+' '+src(e.page)+'</div>').join('')+'</div>'
+ if(tl.n===tl.sorted.length){$('task').innerHTML='<b>الخط الزمني</b>'+rail+done(tl.pts===tl.n?'🏆':'⏳','رتّبت '+num(tl.pts)+' من '+num(tl.n)+' من المحاولة الأولى','السنوات الهجرية (هـ) أقدم من السنوات الميلادية الواردة هنا.','timeline()');return}
+ $('task').innerHTML='<b>الخط الزمني</b><h2>'+(tl.n?'ما الحدث التالي في الزمن؟':'أي هذه الأحداث هو الأقدم؟')+'</h2>'+(tl.n?rail:'')+'<div class="box" id="tlmsg" aria-live="polite">'+(tl.msg||'اختر الأحداث واحداً بعد الآخر من الأقدم إلى الأحدث. تظهر السنة بعد الاختيار الصحيح.')+'</div>'+tl.pool.filter(e=>!tl.sorted.slice(0,tl.n).includes(e)).map(e=>'<button onclick="tlPick('+e.order+',this)">'+esc(e.event)+'</button>').join('')+back
+}
+function tlPick(order,b){
+ const next=tl.sorted[tl.n]
+ if(order!==next.order){tl.fail=true;b.disabled=true;b.className='bad';$('tlmsg').textContent='هناك حدث أقدم من هذا. جرّب ثانية.';return}
+ if(!tl.fail)tl.pts++;tl.fail=false;tl.n++;tl.msg='صحيح: '+esc(next.event)+' عام '+esc(num(next.year))+'.';tlDraw()
+}
+
+// ----- 6) مقطع أقسام السطح -----
+let tr={};
+function terrainSvg(){
+ return '<div class="ltr"><svg viewBox="0 0 400 190" role="img" aria-label="مقطع تخطيطي لأقسام سطح العراق من الغرب إلى الشرق"><rect width="400" height="190" fill="#bfe6f3"/><circle cx="52" cy="34" r="17" fill="#ffda66"/>'
+ +'<path fill="#d9b678" d="M0 190V96L96 102L104 128V190Z"/><path fill="none" stroke="#b98f52" stroke-width="3" d="M14 118h28M52 140h30M20 160h24"/>'
+ +'<path fill="#8dc070" d="M100 190V128Q150 136 204 127V190Z"/><path fill="none" stroke="#299fc6" stroke-width="6" d="M140 132Q150 160 143 190M176 131Q170 160 180 190"/>'
+ +'<path fill="#b6ab62" d="M200 190V127Q214 100 230 119Q246 92 262 114Q278 96 300 106V190Z"/>'
+ +'<path fill="#7f9a86" d="M296 190V106L322 54L342 86L366 30L400 74V190Z"/><path fill="white" d="M322 54L311 76L322 70L332 76ZM366 30L352 55L366 48L379 52Z"/>'
+ +'<text class="ctry" x="20" y="16">غرب</text><text class="ctry" x="380" y="16">شرق</text>'
+ +[0,1,2,3].map(z=>'<rect class="zone '+(tr.cls[z]||'')+'" x="'+(z*100+2)+'" y="2" width="96" height="186" rx="8"'+key('zoneTap('+z+')')+' aria-label="'+A.zones[z].name+'"/>').join('')+'</svg>'
+ +'<div class="zrow">'+A.zones.map((z,j)=>'<button class="'+(tr.cls[j]==='sel'?'sel':tr.cls[j]==='ok'?'good':'')+'" onclick="zoneTap('+j+')">'+z.name+'</button>').join('')+'</div></div>'
+}
+function terrain(mode){tr={mode,cls:{},q:0,pts:0,locked:false,msg:''};if(mode)tr.deck=shuffle(Object.keys(A.terrain)).slice(0,6);terrainDraw()}
+function terrainDraw(){
+ const head='<b>أقسام سطح العراق</b>'+seg(['استكشف','اختبر نفسك'],tr.mode,'terrain')
+ if(!tr.mode){$('score').textContent='⛰️ ٤ أقسام';$('task').innerHTML=head+terrainSvg()+'<div class="box" id="trmsg" aria-live="polite">'+(tr.msg||'المس أحد الأقسام الأربعة لترى وصفه والمحافظات التي يذكرها الكتاب فيه. الرسم مقطع تخطيطي من الغرب إلى الشرق.')+'</div>'+back;return}
+ $('score').textContent='⭐ '+num(tr.pts)+' من '+num(tr.deck.length)
+ if(tr.q===tr.deck.length){$('task').innerHTML=head+done(tr.pts===tr.q?'🏆':'⛰️','أصبت في '+num(tr.pts)+' من '+num(tr.q),'راجع خريطة أقسام سطح العراق في الكتاب (ص ٥).','terrain(1)');return}
+ const name=tr.deck[tr.q]
+ $('task').innerHTML=head+'<p class="small">السؤال '+num(tr.q+1)+' من '+num(tr.deck.length)+'</p><h2>في أي أقسام السطح تقع أراضي '+esc(name)+'؟</h2><p class="small">قد يكون الجواب قسماً واحداً أو أكثر. اختر ثم اضغط «تحقّق».</p>'+terrainSvg()+'<div id="why">'+(tr.locked?tr.msg:'<button class="on" onclick="zoneCheck()">تحقّق</button>')+'</div>'+back
+}
+function zoneTap(z){
+ if(!tr.mode){tr.cls={[z]:'sel'};const names=Object.keys(A.terrain).filter(n=>A.terrain[n].zones.includes(z));tr.msg='<b>'+A.zones[z].name+'</b><br>'+esc(A.zones[z].text)+' '+src(A.zonesPage)+'<br>يذكر الكتاب هذا القسم في: '+esc(names.map(nick).join('، '))+'.';terrainDraw();return $('trmsg').scrollIntoView({block:'nearest',behavior:'smooth'})}
+ if(tr.locked)return;if(tr.cls[z])delete tr.cls[z];else tr.cls[z]='sel';terrainDraw()
+}
+function zoneCheck(){
+ const t=A.terrain[tr.deck[tr.q]],pick=Object.keys(tr.cls).map(Number);if(!pick.length)return
+ const ok=t.zones.every(z=>pick.includes(z))&&pick.every(z=>t.zones.includes(z)||t.opt.includes(z))
+ if(ok)tr.pts++;tr.locked=true;tr.cls={};t.zones.forEach(z=>tr.cls[z]='ok')
+ tr.msg='<p><b>'+(ok?'أحسنت! ':'الجواب: ')+esc(t.zones.map(z=>A.zones[z].name).join(' و'))+'.</b> '+esc(t.text)+'</p>'+src(t.page)+'<button class="on" onclick="tr.q++;tr.locked=false;tr.cls={};terrainDraw()">'+(tr.q===tr.deck.length-1?'شاهد النتيجة':'التالي ←')+'</button>'
+ terrainDraw();$('why').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+
+// ----- 7) لعبة التوصيل -----
+const MSETS=[['المعالم',()=>P.map(p=>[p.points[2].title,p.name,p.pages])],['السدود',()=>A.dams.map(d=>[d.name,d.province,d.page])],['حقول النفط',()=>A.oilfields],['وزاري',()=>DEFS.filter(x=>A.tiles[x.topic]).map(x=>[x.text,x.topic,x.page])]];
+let mt={};
+function match(s){
+ const pairs=[],used=new Set(),seen=new Set()
+ for(const p of shuffle(MSETS[s][1]())){if(pairs.length===5)break;if(used.has(p[1])||seen.has(p[0]))continue;used.add(p[1]);seen.add(p[0]);pairs.push(p)}
+ mt={s,pairs,left:shuffle(pairs.map((_,j)=>j)),right:shuffle(pairs.map((_,j)=>j)),sel:-1,ok:new Set(),miss:0,bad:-1,msg:''};matchDraw()
+}
+function matchDraw(){
+ $('score').textContent='🔗 '+num(mt.ok.size)+' من '+num(mt.pairs.length)
+ const head='<b>لعبة التوصيل</b>'+seg(MSETS.map(x=>x[0]),mt.s,'match')
+ if(mt.ok.size===mt.pairs.length){$('task').innerHTML=head+'<div class="rail">'+mt.pairs.map(p=>'<div><b>'+esc(p[0])+'</b> ← '+esc(p[1])+' '+src(p[2])+'</div>').join('')+'</div>'+done(mt.miss?'🔗':'🏆',mt.miss?'أكملت التوصيل بعد '+num(mt.miss)+' محاولة خاطئة':'وصّلت الكل من أول محاولة','','match('+mt.s+')');return}
+ $('task').innerHTML=head+'<p class="small">المس العنصر في العمود الأيمن ثم محافظته في العمود الأيسر.</p><div class="cols"><div>'+mt.left.map(j=>'<button '+(mt.ok.has(j)?'disabled class="good"':'class="'+(mt.sel===j?'sel':'')+'"')+' onclick="matchPick('+j+')">'+esc(mt.pairs[j][0])+'</button>').join('')+'</div><div>'+mt.right.map(j=>'<button '+(mt.ok.has(j)?'disabled class="good"':'class="'+(mt.bad===j?'bad':'')+'"')+' onclick="matchTo('+j+')">'+esc(mt.pairs[j][1])+'</button>').join('')+'</div></div><div class="box" id="mtmsg" aria-live="polite">'+(mt.msg||'اختر عنصراً لتبدأ.')+'</div>'+back
+}
+function matchPick(j){mt.sel=j;mt.bad=-1;mt.msg='أين '+esc(mt.pairs[j][0])+'؟';matchDraw()}
+function matchTo(j){
+ if(mt.sel<0){mt.msg='اختر عنصراً من العمود الأيمن أولاً.';return matchDraw()}
+ if(j!==mt.sel){mt.miss++;mt.bad=j;mt.msg='ليست '+esc(mt.pairs[j][1])+'. جرّب محافظة أخرى.';return matchDraw()}
+ const p=mt.pairs[j];mt.ok.add(j);mt.sel=mt.bad=-1;mt.msg='<b>صحيح:</b> '+esc(p[0])+' في '+esc(p[1])+'. '+src(p[2]);matchDraw()
 }
 $('allmin').textContent='📝 كل الأسئلة الوزارية · '+num(MIN.length);$('allmin').hidden=!MIN.length
 // ---------- العدّاد (كما في الإصدار الأول) ----------

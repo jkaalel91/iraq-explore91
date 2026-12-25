@@ -16,7 +16,7 @@ async def main():
       flow=lambda: pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
       # المحور
       await pg.click('.tabs button:nth-child(4)')
-      ok(f'{w}: hub lists 7 activities',await pg.evaluate("document.querySelectorAll('.hub button').length")==7)
+      ok(f'{w}: hub lists 8 activities',await pg.evaluate("document.querySelectorAll('.hub button').length")==8)
       ok(f'{w}: hub no overflow',await flow())
       ok(f'{w}: tabs fit one row',await pg.evaluate("new Set([...document.querySelectorAll('.tabs button')].map(b=>b.offsetTop)).size")==1)
       ok(f'{w}: tab labels not clipped',await pg.evaluate("[...document.querySelectorAll('.tabs button')].every(b=>b.scrollWidth<=b.clientWidth+1)"))

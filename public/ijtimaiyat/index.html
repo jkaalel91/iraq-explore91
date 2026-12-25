@@ -119,6 +119,11 @@ progress { width: 100%; height: 10px; accent-color: var(--brand); }
 .stamp .ic { width: 52px; height: 52px; margin: 0; }
 .row { border-top: 1px solid var(--line); padding: 9px 0; text-align: right; }
 .pair { display: flex; gap: 7px; }
+.provsel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0 4px; }
+#task .provsel button { margin: 0; padding: 4px 2px; font-size: 15px; line-height: 1.3; }
+#task .provsel button[aria-pressed="true"] { background: var(--sel); color: #35342a; border-color: #f0a733; box-shadow: 0 3px 0 #d98f1d; }
+#task .sizes button { flex: 1; margin: 4px 0; }
+#task button.on:disabled { opacity: .5; }
 #task .pair button { margin: 5px 0; }
 
 /* الأسئلة الوزارية */
@@ -364,13 +369,13 @@ function again(){
 }
 // ---------- الاختبارات ----------
 const GEO=BANK.filter(b=>b.unit==='provinces').map(b=>({...b,icon:'🧭'})),SOC=[...SITS,...BANK.filter(b=>b.unit==='society').map(b=>({...b,icon:'💬'}))];
-let tabId=0,round,pos,errors,locked,review;
+let tabId=0,round,pos,errors,locked,review,quizTitle='',quizAgain='';
 // يسحب الأسئلة غير المُشاهَدة أولاً، وسؤالاً واحداً لكل محافظة عند الطلب
 function pick(pool,n,perProvince){const out=[],used=new Set();for(const x of [...shuffle(pool.filter(x=>!user.asked.has(x.id))),...shuffle(pool.filter(x=>user.asked.has(x.id)))]){if(out.length===n)break;if(perProvince){if(used.has(x.province))continue;used.add(x.province)}out.push(x)}return out}
 function tab(n){
  tabId=n;document.querySelectorAll('.tabs button').forEach((b,j)=>b.className=j===n?'on':'')
  $('geo').hidden=!!n;$('task').hidden=!n
- minHook=null
+ minHook=null;quizTitle=quizAgain=''
  if(!n){score();return}
  if(n===3)return hub()
  begin(n===1?SITS:shuffle([...pick(GEO,7,true),...pick(SOC,3,false)]),false)
@@ -383,9 +388,9 @@ function ask(){
   const pct=Math.round(100*(pos-errors.length)/pos)
   if(tabId===2&&!review&&(user.best==null||pct>user.best)){user.best=pct;who()}
   save()
-  area.innerHTML='<div class="stamp">'+big(errors.length?'📚':'🏆')+'</div><h2>'+(review?'نتيجة المراجعة ':'نتيجتك ')+num(pct)+' من ١٠٠</h2><p>'+(errors.length?'راجع الصفحات '+[...new Set(errors.map(x=>num(x.page)))].join('، '):'أحسنت! أجبت عن جميع الأسئلة بشكل صحيح.')+'</p>'+(errors.length?'<button onclick="begin(errors,true)">راجع الأسئلة التي أخطأت فيها</button>':'')+'<button class="on" onclick="tab(tabId)">جولة جديدة</button>'+(tabId===1?socBtn():'')
+  area.innerHTML='<div class="stamp">'+big(errors.length?'📚':'🏆')+'</div><h2>'+(review?'نتيجة المراجعة ':'نتيجتك ')+num(pct)+' من ١٠٠</h2><p>'+(errors.length?'راجع الصفحات '+[...new Set(errors.map(x=>num(x.page)))].join('، '):'أحسنت! أجبت عن جميع الأسئلة بشكل صحيح.')+'</p>'+(errors.length?'<button onclick="begin(errors,true)">راجع الأسئلة التي أخطأت فيها</button>':'')+'<button class="on" onclick="'+(quizAgain||'tab(tabId)')+'">جولة جديدة</button>'+(quizAgain?'<button onclick="provExam()">غيّر المحافظات</button>':'')+(tabId===1?socBtn():'')
   return}
- area.innerHTML=(tabId===1&&!pos&&!review?socBtn():'')+'<b>'+(tabId===1?'مجتمعنا العراقي':'اختبار الوحدتين')+' · '+num(pos+1)+' من '+num(round.length)+'</b><progress value="'+pos+'" max="'+round.length+'"></progress><div class="stamp">'+big(item.icon)+'</div><h2>'+esc(item.stem)+'</h2>'+shuffle([item.answer,...item.distractors]).map(t=>'<button data-opt="'+(t===item.answer?1:0)+'" onclick="checkOpt(this)">'+esc(t)+'</button>').join('')+'<div id="why"></div>'
+ area.innerHTML=(tabId===1&&!pos&&!review?socBtn():'')+(tabId===2&&!pos&&!review?'<button class="min-btn" onclick="tab(3);provExam()">'+ic('target')+'امتحان محافظات أختارها</button>':'')+'<b>'+(quizTitle||(tabId===1?'مجتمعنا العراقي':'اختبار الوحدتين'))+' · '+num(pos+1)+' من '+num(round.length)+'</b><progress value="'+pos+'" max="'+round.length+'"></progress><div class="stamp">'+big(item.icon)+'</div><h2>'+esc(item.stem)+'</h2>'+shuffle([item.answer,...item.distractors]).map(t=>'<button data-opt="'+(t===item.answer?1:0)+'" onclick="checkOpt(this)">'+esc(t)+'</button>').join('')+'<div id="why"></div>'
 }
 function checkOpt(b){
  if(locked)return;locked=true;const a=round[pos],ok=b.dataset.opt==='1'
@@ -430,14 +435,14 @@ const MINU=(()=>{const m=new Map();for(const x of MIN){const k=x.topic+'|'+x.typ
 let minTopic='',minType='',minBack=0,minList=[],minHook=null;
 function ministerial(topic,type,back){
  minHook=null;minTopic=topic;minType=type||'';if(back!=null)minBack=back
- const all=MINU.filter(x=>x.topic===topic),order=['تعريف','فراغ','صح/خطأ','اختيار','علل / اذكر السبب','انسب','مقالي (تكلم/اذكر/عدد)','رسم خريطة'],types=[...new Set(all.map(x=>x.type))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))
+ const multi=Array.isArray(topic),all=MINU.filter(x=>multi?topic.includes(x.topic):x.topic===topic),order=['تعريف','فراغ','صح/خطأ','اختيار','علل / اذكر السبب','انسب','مقالي (تكلم/اذكر/عدد)','رسم خريطة'],types=[...new Set(all.map(x=>x.type))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))
  minList=all.filter(x=>!minType||x.type===minType).sort((a,b)=>b.seen.length-a.seen.length||b.year-a.year)
  $('geo').hidden=true;$('task').hidden=false;SCORE.textContent='📝 '+num(all.length)+' وزاري'
- $('task').innerHTML='<b>أسئلة وزارية</b><select id="mintopic" aria-label="الموضوع" onchange="ministerial(this.value)">'+MTOPICS.map(t=>'<option'+(t===topic?' selected':'')+' value="'+esc(t)+'">'+esc(t)+' · '+num(minCount(t))+'</option>').join('')+'</select>'
+ $('task').innerHTML='<b>أسئلة وزارية</b><select id="mintopic" aria-label="الموضوع" onchange="ministerial(this.value)">'+(multi?'<option selected value="">المحافظات المختارة ('+num(topic.length)+') · '+num(all.length)+'</option>':'')+MTOPICS.map(t=>'<option'+(t===topic?' selected':'')+' value="'+esc(t)+'">'+esc(t)+' · '+num(minCount(t))+'</option>').join('')+'</select>'
   +'<p class="small">من امتحانات ٢٠١٧–٢٠٢٦، والأكثر تكراراً أولاً. أُبقي فقط ما يطابق نص الكتاب الحالي. الأجوبة من حلول منشورة أو من نص الكتاب، وليست الأجوبة النموذجية الرسمية.</p>'
   +'<div class="filters"><button class="'+(minType?'':'on')+'" onclick="ministerial(minTopic)">الكل '+num(all.length)+'</button>'+types.map((t,j)=>'<button class="'+(t===minType?'on':'')+'" data-t="'+esc(t)+'" onclick="ministerial(minTopic,this.dataset.t)">'+esc(t.split(' ')[0])+' '+num(all.filter(x=>x.type===t).length)+'</button>').join('')+'</div>'
   +minList.map((x,j)=>'<div class="mq" data-j="'+j+'"><span class="chip y">'+(x.seen.length>1?'تكرر '+num(x.seen.length)+' مرات: '+[...new Set(x.seen)].map(num).join('، '):num(x.year)+' · '+esc(x.round))+'</span><span class="chip t">'+esc(x.type)+'</span><p>'+esc(x.text)+'</p>'+minControls(x,j)+'<div class="ans" hidden></div></div>').join('')
-  +'<button class="on" onclick="tab(minBack)">'+(minBack===1?'ارجع إلى مجتمعنا':minBack===3?'ارجع إلى الأنشطة':'ارجع إلى المحافظات')+'</button>'
+  +(multi?'<button onclick="provExam()">'+ic('target')+'ارجع إلى اختيار المحافظات</button>':'')+'<button class="on" onclick="tab(minBack)">'+(minBack===1?'ارجع إلى مجتمعنا':minBack===3?'ارجع إلى الأنشطة':'ارجع إلى المحافظات')+'</button>'
  const f=document.querySelector('.filters'),on=f.querySelector('.on');f.scrollLeft+=on.getBoundingClientRect().left+on.offsetWidth/2-(f.getBoundingClientRect().left+f.clientWidth/2)
 }
 function minControls(x,j){
@@ -473,11 +478,37 @@ const ACTS=[
  ['drop','الأنهار والسدود','كل سد ونهره ومحافظته',()=>rivers(0)],
  ['mountain','أقسام السطح','من الهضبة الغربية إلى الجبال',()=>terrain(0)],
  ['hourglass','الخط الزمني','رتّب الأحداث من الأقدم إلى الأحدث',()=>timeline()],
- ['link','لعبة التوصيل','صِل المَعلم أو السد أو الحقل بمحافظته',()=>match(0)]
+ ['link','لعبة التوصيل','صِل المَعلم أو السد أو الحقل بمحافظته',()=>match(0)],
+ ['target','امتحان محافظات أختارها','حدّد المحافظات التي درستها وامتحن نفسك فيها فقط',()=>provExam()]
 ];
 function hub(){
  SCORE.textContent='🎯 '+num(ACTS.length)+' أنشطة'
  $('task').innerHTML='<b>أنشطة ورسوم تفاعلية</b><p class="small">الرسوم تخطيطية للتعلّم وليست خرائط دقيقة. كل معلومة معها رقم صفحتها في الكتاب.</p><div class="hub">'+ACTS.map((a,j)=>'<button onclick="ACTS['+j+'][3]()"><i>'+ic(a[0])+'</i>'+a[1]+'<small>'+a[2]+'</small></button>').join('')+'</div>'
+}
+// ----- امتحان محافظات يختارها الطالب: الأسئلة من بنك الموقع ومن الوزارية، للمحافظات المحددة فقط -----
+let pv={sel:new Set(),size:10};
+const pvPool=()=>GEO.filter(x=>pv.sel.has(x.province)),pvNames=()=>P.map(p=>p.name).filter(n=>pv.sel.has(n)),pvMin=()=>MINU.filter(x=>pv.sel.has(x.topic)).length;
+function provExam(){
+ quizTitle=quizAgain='';minHook=null;$('geo').hidden=true;$('task').hidden=false
+ const n=pv.sel.size,max=pvPool().length,take=pv.size?Math.min(pv.size,max):max,mn=pvMin()
+ SCORE.textContent='🎯 '+num(n)+' من '+num(P.length)
+ $('task').innerHTML='<b>امتحان محافظات أختارها</b><p class="small">المس المحافظات التي درستها ثم ابدأ. تأتيك أسئلة من هذه المحافظات فقط، موزّعة عليها بالتساوي قدر الإمكان.</p>'
+  +'<div class="provsel">'+P.map((p,j)=>'<button aria-pressed="'+pv.sel.has(p.name)+'" onclick="provToggle('+j+')">'+esc(p.name)+'</button>').join('')+'</div>'
+  +'<div class="pair"><button onclick="provAll(1)">اختر الكل</button><button onclick="provAll(0)">امسح الاختيار</button></div>'
+  +'<b>عدد الأسئلة</b><div class="pair sizes">'+[10,20,0].map(s=>'<button class="'+(pv.size===s?'on':'')+'" onclick="pv.size='+s+';provExam()">'+(s?num(s):'الكل'+(max?' ('+num(max)+')':''))+'</button>').join('')+'</div>'
+  +'<button class="on" id="pvgo" onclick="provStart()"'+(n?'':' disabled')+'>'+(n?'ابدأ الامتحان · '+num(take)+' '+(take>10?'سؤالاً':take>2?'أسئلة':'سؤال')+' ←':'اختر محافظة واحدة على الأقل')+'</button>'
+  +(n&&mn?'<button class="min-btn" id="pvmin" onclick="ministerial(pvNames(),\'\',3)">'+ic('pencil')+'الأسئلة الوزارية لهذه المحافظات · '+num(mn)+'</button>':'')+back
+}
+function provToggle(j){const n=P[j].name,y=scrollY;pv.sel.has(n)?pv.sel.delete(n):pv.sel.add(n);provExam();scrollTo(0,y)}
+function provAll(on){pv.sel=new Set(on?P.map(p=>p.name):[]);provExam()}
+// يوزّع الأسئلة على المحافظات المختارة بالدور، ويبدأ بما لم يره الطالب
+function provStart(){
+ const names=shuffle(pvNames());if(!names.length)return
+ const by=names.map(n=>{const q=GEO.filter(x=>x.province===n);return [...shuffle(q.filter(x=>!user.asked.has(x.id))),...shuffle(q.filter(x=>user.asked.has(x.id)))]})
+ const total=by.reduce((s,a)=>s+a.length,0),want=pv.size?Math.min(pv.size,total):total,list=[]
+ for(let r=0;list.length<want;r++)for(const a of by){if(list.length===want)break;if(a[r])list.push(a[r])}
+ quizTitle='امتحان '+(names.length===1?names[0]:names.length===P.length?'كل المحافظات':num(names.length)+' محافظات');quizAgain='provStart()'
+ begin(shuffle(list),false);scrollTo(0,0)
 }
 const done=(emoji,title,text,fn)=>'<div class="stamp">'+big(emoji)+'</div><h2>'+title+'</h2><p>'+text+'</p><button class="on" onclick="'+fn+'">جولة جديدة</button>'+back;
 

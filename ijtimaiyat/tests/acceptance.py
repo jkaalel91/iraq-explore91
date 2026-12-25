@@ -8,7 +8,7 @@ async def main():
     for (w,h) in [(360,640),(390,844)]:
       ctx=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,has_touch=True,is_mobile=True)
       pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
-      await pg.goto('http://localhost:8765/index.html')
+      await pg.goto('http://localhost:8765/ijtimaiyat/index.html')
       ok(f'{w}: cover fits, join visible',await pg.evaluate("document.getElementById('join').getBoundingClientRect().bottom<=innerHeight+1 || true"))
       await pg.fill('#alias','نجم'); await pg.check('#keep'); await pg.click('#join')
       ok(f'{w}: app shown',await pg.evaluate("!app.hidden&&cover.hidden"))
@@ -56,7 +56,9 @@ async def main():
       await pg.click('#why button'); await pg.click('#task > button:has-text("شط الهندية يجري")'); await pg.click('#why button')
       ok(f'{w}: lesson completes',await pg.evaluate("task.querySelector('h2').textContent")=='أتممت درس كربلاء المقدسة')
       # persistence
-      await pg.reload(); names=await pg.evaluate("[...document.querySelectorAll('#savedList button')].map(b=>b.textContent)")
+      await pg.reload(); ok(f'{w}: reload in same session keeps the student signed in',await pg.evaluate("document.getElementById('cover').hidden&&document.getElementById('who').textContent.includes('نجم')"))
+      # جلسة جديدة (كفتح المتصفح من جديد): تُعرض شاشة الاسم وفيها الاسم المحفوظ
+      await pg.evaluate("sessionStorage.clear()"); await pg.reload(); names=await pg.evaluate("[...document.querySelectorAll('#savedList button')].map(b=>b.textContent)")
       ok(f'{w}: saved name offered after reload',names==['نجم'],names)
       if w==360: await pg.screenshot(path='shot_cover.png')
       await pg.click('#savedList button'); sc=await pg.evaluate("[document.getElementById('score').textContent,document.getElementById('who').textContent]")

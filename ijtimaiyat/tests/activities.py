@@ -12,7 +12,7 @@ async def main():
     for (w,h) in [(360,640),(390,844)]:
       ctx=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,has_touch=True,is_mobile=True)
       pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
-      await pg.goto('http://localhost:8765/index.html'); await pg.fill('#alias','نجم'); await pg.click('#join')
+      await pg.goto('http://localhost:8765/ijtimaiyat/index.html'); await pg.fill('#alias','نجم'); await pg.click('#join')
       flow=lambda: pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
       # المحور
       await pg.click('.tabs button:nth-child(4)')

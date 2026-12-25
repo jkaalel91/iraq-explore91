@@ -1,0 +1,14 @@
+{
+ "name": "وحدة السادس",
+ "tagline": "كل مواد الصف السادس الابتدائي في مكان واحد.",
+ "host": "iraq-explore.netlify.app",
+ "signature": "إعداد الطالب أحمد جعفر خليل - مدرسة نور الرحمة - كربلاء المقدسة",
+ "subjects": [
+  {"id": "ijtimaiyat", "title": "الاجتماعيات", "desc": "١٨ محافظة · أنشطة · أسئلة وزارية", "icon": "map", "ready": true, "status": "جاهزة"},
+  {"id": "riyadiyat", "title": "الرياضيات", "desc": "الفصل الأول جاهز · ٧ دروس من ٥٢", "icon": "plus", "ready": true, "status": "الفصل ١ من ٩"},
+  {"id": "ulum", "title": "العلوم", "desc": "بانتظار الكتاب", "icon": "flask", "ready": false, "status": "قريباً"},
+  {"id": "arabi", "title": "اللغة العربية", "desc": "بانتظار الكتاب", "icon": "book", "ready": false, "status": "قريباً"},
+  {"id": "english", "title": "اللغة الإنكليزية", "desc": "بانتظار الكتاب", "icon": "ab", "ready": false, "status": "قريباً"},
+  {"id": "islamiya", "title": "التربية الإسلامية", "desc": "بانتظار الكتاب", "icon": "moon", "ready": false, "status": "قريباً"}
+ ]
+}

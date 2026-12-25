@@ -1,6 +1,6 @@
 // يبني index.html من template.html وملفات البيانات، ويوقف البناء عند أي خلل في المحتوى.
 // الاستعمال: node build.mjs [مسار الإخراج] [--reviewed-only]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -126,11 +126,12 @@ for (const [mark, value] of [['/*__PROVINCES__*/[]', provinces], ['/*__QUESTIONS
   html = html.replace(mark, () => js(value));
 }
 // الخط العربي مضمَّن داخل الصفحة حتى لا تطلب الصفحة شيئاً من خادم آخر
-const font = readFileSync(join(here, 'fonts', 'baloo-bhaijaan-2-arabic-wght-normal.woff2')).toString('base64');
+const font = readFileSync(join(here, '..', 'fonts', 'baloo-bhaijaan-2-arabic-wght-normal.woff2')).toString('base64');
 if (!html.includes('/*__FONT__*/')) fail(['علامة الخط غير موجودة في template.html']);
 html = html.replace('/*__FONT__*/', font);
 for (const must of ['/api/visits', 'name="students"', 'إعداد الطالب أحمد جعفر خليل - مدرسة نور الرحمة - كربلاء المقدسة']) {
   if (!html.includes(must)) fail([`عنصر ثابت مفقود من القالب: ${must}`]);
 }
+mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html);
 console.log(`تم البناء: ${out}\nالمحافظات ${provinces.length} | أسئلة البنك ${bank.length} (مسودة: ${drafts}) | المواقف ${situations.length} | الوزارية ${ministerial.length} | السدود ${activities.dams.length} | الحجم ${(Buffer.byteLength(html) / 1024).toFixed(1)}KB`);

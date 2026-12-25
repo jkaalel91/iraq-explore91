@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="__NAME__: __TAGLINE__">
+<title>__NAME__ | مواد السادس الابتدائي التفاعلية</title>
+<style>
+@font-face { font-family: "Baloo Bhaijaan 2"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(data:font/woff2;base64,/*__FONT__*/) format("woff2"); }
+:root { --bg: #fbf6ea; --surface: #fff; --ink: #12343b; --muted: #4b6165; --line: #d9d2bd; --brand: #0b6e69; --brand-soft: #dff1ec; --accent: #e9a23b; --good: #1b7449; --bad: #a8391b; --fast: 140ms; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Baloo Bhaijaan 2", "Noto Naskh Arabic", Tahoma, sans-serif; font-size: 17px; line-height: 1.6; color: var(--ink); background: linear-gradient(#e3f1ea, var(--bg) 220px) var(--bg); min-height: 100vh; }
+main { max-width: 760px; margin: 0 auto; padding: 14px 14px 28px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+button, input { font: inherit; }
+button { font-weight: 700; color: inherit; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 6px 14px; min-height: 44px; cursor: pointer; touch-action: manipulation; transition: transform var(--fast); }
+button:active { transform: scale(.97); }
+button.on { background: var(--brand); color: #fff; border-color: var(--brand); width: 100%; font-size: 18px; min-height: 52px; box-shadow: 0 3px 0 #084f4c; }
+:focus-visible { outline: 3px solid #d25516; outline-offset: 2px; }
+.small { font-size: 13.5px; color: var(--muted); }
+.sheet { background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 18px; }
+#cover { max-width: 460px; margin: 6px auto 0; }
+#cover h1 { font-size: 30px; font-weight: 800; text-align: center; }
+#cover > form > p { text-align: center; }
+#badge { display: table; margin: 0 auto 6px; background: #fdebc8; color: #6b4a10; border-radius: 999px; padding: 1px 14px; font-size: 14px; font-weight: 700; }
+label { display: block; font-weight: 700; margin-top: 14px; }
+#alias { width: 100%; min-height: 52px; border: 2px solid #9cc5b9; border-radius: 14px; padding: 8px 14px; background: #f2f8f5; margin-top: 6px; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+.check input { width: 24px; height: 24px; accent-color: var(--brand); }
+#notice { color: var(--bad); font-weight: 700; min-height: 1.6em; }
+#saved { margin-top: 12px; } #savedList { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+header { display: flex; align-items: center; gap: 10px; }
+header h1 { flex: 1; font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.logo { width: 42px; height: 42px; border-radius: 13px; background: var(--brand); display: grid; place-items: center; flex: none; }
+#switch { font-size: 14px; }
+#who { color: var(--brand); font-weight: 700; font-size: 19px; margin-top: 10px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; list-style: none; padding: 0; }
+@media (min-width: 651px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.c { background: var(--surface); border: 1.5px solid #e4dcc6; border-radius: 20px; padding: 14px 12px 12px; min-height: 164px; display: flex; flex-direction: column; gap: 5px; color: inherit; text-decoration: none; height: 100%; }
+a.c { border-color: var(--brand); box-shadow: 0 3px 0 var(--brand); transition: transform var(--fast), box-shadow var(--fast); }
+a.c:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--brand); }
+div.c { background: #fbf8ef; border-style: dashed; }
+.ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; }
+.ico svg, .logo svg { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
+.c h2 { font-size: 18px; font-weight: 800; line-height: 1.3; }
+.c p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.tag { align-self: flex-start; margin-top: auto; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 1px 11px; }
+.tag.g { background: #dff1e6; color: var(--good); } .tag.s { background: #f4ecd6; color: #6b5a2a; }
+footer { text-align: center; margin-top: 22px; }
+#tot { color: #096b67; font-weight: 700; font-size: 15px; min-height: 1.6em; }
+#sig { display: block; border-top: 1px solid #ced9cd; margin-top: 10px; padding-top: 12px; font-size: 16px; color: #153f46; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body><main>
+<section class="sheet" id="cover">
+<form name="students" method="POST" data-netlify="true" netlify-honeypot="bot-field" autocomplete="off">
+<input type="hidden" name="form-name" value="students">
+<input hidden name="bot-field" tabindex="-1">
+<div id="badge">السادس الابتدائي • مواد تفاعلية</div>
+<h1>__NAME__</h1>
+<p>__TAGLINE__</p>
+<div id="saved" hidden><b>أكمل باسم محفوظ على هذا الجهاز:</b><div id="savedList"></div></div>
+<label for="alias">بأي اسم تحب أن نناديك؟</label>
+<input id="alias" name="student" maxlength="24" required placeholder="اسمك الأول أو لقب تختاره" dir="auto" aria-describedby="privacy">
+<label class="check"><input type="checkbox" id="keep"> احفظ تقدّمي على هذا الجهاز</label>
+<p class="small" id="privacy" style="text-align:right">بموافقة وليّ أمرك، اختر اسماً قصيراً. يُحفظ الاسم ووقت الدخول في حساب إدارة الموقع على Netlify ولا يظهران للزوار الآخرين. لا تكتب اسمك الكامل أو رقم هاتفك. إذا اخترت حفظ التقدّم فسيبقى اسمك وتقدّمك في كل مادة على هذا الجهاز فقط ويراهما من يستعمله، ويُمسحان بعد ٩٠ يوماً بلا استعمال أو عند الضغط على «امسح تقدّمي» داخل المادة. ويحفظ المتصفح رمزاً عشوائياً لعدّ الزوّار.</p>
+<p role="alert" id="notice"></p>
+<button class="on" id="join">ادخل ←</button></form></section>
+<div id="app" hidden>
+<header><h1><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#ffdc80" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.500 6.700 19.400l1.200-6L3.400 9.300l6-.7z"/></svg></span>__NAME__</h1><button id="switch" type="button">تبديل الطالب</button></header>
+<p id="who"></p><p class="small">اختر المادة التي تريد أن تدرسها اليوم.</p>
+<ul class="grid" id="grid"></ul>
+</div>
+<footer><div id="tot"></div><b id="sig"></b></footer>
+</main>
+<script>
+const SITE=/*__SITE__*/{},DAY=864e5;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+// التخزين داخل try: قد يمنعه المتصفح
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
+const LIVE=location.hostname===SITE.host;
+// الاسم يجب أن تقبله كل المواد: حروف عربية أو لاتينية فقط، كلمة أو كلمتان
+const VALID=n=>/^\p{L}[\p{L}\p{M}]{1,16}(?: [\p{L}\p{M}]{1,10})?$/u.test(n)&&/^[\u0600-\u06FFa-zA-Z ]{2,24}$/.test(n);
+const ICON={
+ map:['#d6ece6','#0b6e69','M4 7l6-3 8 3 6-3v17l-6 3-8-3-6 3zM10 4v17M18 7v17'],
+ plus:['#fdebc8','#a8651b','M14 6v16M6 14h16'],
+ flask:['#e3ecf7','#33608f','M11 4h6M12 4v7l-6 11a2 2 0 002 3h12a2 2 0 002-3l-6-11V4M9 18h10'],
+ book:['#f3e3ee','#8a3f72','M5 6h8a4 4 0 014 4v13a3 3 0 00-3-3H5zM23 6h-2a4 4 0 00-4 4M23 6v14h-3'],
+ ab:['#e6f0dc','#4d7a2a','M5 22l5-15 5 15M7 17h6M18 12h4a2 2 0 010 5h-4zm0 5h5a2.500 2.500 0 010 5h-5z'],
+ moon:['#f7ead2','#8a6a1b','M19 5a10 10 0 104 14A8 8 0 0119 5z']};
+// الأسماء المحفوظة في أي مادة خلال آخر ٩٠ يوماً
+function savedNames(){const out=new Set();for(const k of ['iraqProfiles','mathProfiles']){const p=LS.get(k)||{};for(const n in p)if(p[n]&&Date.now()-(p[n].t||0)<=90*DAY&&VALID(n))out.add(n)}return [...out]}
+function listSaved(){const names=savedNames();$('saved').hidden=!names.length;$('savedList').innerHTML=names.map(n=>'<button type="button" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}
+function grid(){
+ $('grid').innerHTML=SITE.subjects.map(s=>{const [bg,fg,d]=ICON[s.icon];
+  const body='<span class="ico" style="background:'+bg+'"><svg width="28" height="28" viewBox="0 0 28 28" stroke="'+fg+'" aria-hidden="true"><path d="'+d+'"/></svg></span><h2>'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p><span class="tag '+(s.ready?'g':'s')+'">'+esc(s.status)+'</span>';
+  return '<li>'+(s.ready?'<a class="c" href="'+s.id+'/">'+body+'</a>':'<div class="c" aria-disabled="true">'+body+'</div>')+'</li>'}).join('')
+}
+function enter(name,keep){
+ SS.set('g6User',{name,keep:!!keep});$('who').textContent='أهلاً، '+name+'!'
+ $('cover').hidden=true;$('app').hidden=false;scrollTo(0,0);register(name,!!keep)
+}
+function switchUser(){SS.del('g6User');$('app').hidden=true;$('cover').hidden=false;document.forms.students.reset();$('notice').textContent='';listSaved();scrollTo(0,0)}
+// التسجيل في نموذج students: مرة واحدة لكل اسم، وعلى الموقع المنشور فقط
+function register(name,keep){
+ if(!LIVE||document.forms.students['bot-field'].value)return
+ const done=SS.get('iraqReg')||[],kept=LS.get('iraqRegistered')||[]
+ if(done.includes(name)||kept.includes(name))return
+ const send=()=>fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'students','bot-field':'',student:name}),signal:AbortSignal.timeout(15000)})
+  .then(r=>{if(!r.ok)throw Error();SS.set('iraqReg',[...done,name]);if(keep)LS.set('iraqRegistered',[...kept,name])})
+  .catch(()=>addEventListener('online',send,{once:true}))
+ send()
+}
+// العدّاد نفسه المستعمل منذ الإصدار الأول: /api/visits، وتُحسب الزيارة مرة واحدة في الجلسة
+async function visits(){
+ if(!LIVE)return
+ let id;try{id=localStorage.getItem('iraqVisitor');if(!/^[a-f0-9]{32}$/.test(id)){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('iraqVisitor',id)}}catch{id=null}
+ const first=!SS.get('g6Counted');SS.set('g6Counted',1)
+ try{const r=await fetch('/api/visits',id&&first?{method:'POST',headers:{'Content-Type':'application/json'},body:id}:{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();$('tot').textContent='الزوّار حسب المتصفح '+num(d.visitors)+'   |   مرات فتح الموقع '+num(d.views)}catch{$('tot').textContent='العدّاد غير متاح مؤقتاً'}
+}
+$('sig').textContent=SITE.signature;grid();listSaved()
+$('switch').onclick=switchUser
+$('savedList').onclick=e=>{const n=e.target.dataset&&e.target.dataset.n;if(n)enter(n,true)}
+document.forms.students.onsubmit=e=>{
+ e.preventDefault()
+ const name=$('alias').value.trim().replace(/\s+/g,' ').normalize('NFC')
+ if(!VALID(name))return $('notice').textContent='اكتب اسماً أو لقباً قصيراً بالحروف فقط، مثل أحمد أو نجم.'
+ enter(name,$('keep').checked)
+}
+{const s=SS.get('g6User');if(s&&typeof s.name==='string'&&VALID(s.name))enter(s.name,!!s.keep)}
+if(document.visibilityState==='visible')visits();else document.addEventListener('visibilitychange',visits,{once:true})
+</script></body></html>

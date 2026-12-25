@@ -53,6 +53,13 @@ header h1 svg { width: 38px; height: 38px; flex: none; }
 #who { overflow-wrap: anywhere; color: var(--brand); font-weight: 700; }
 #best { font-size: 14px; color: var(--muted); font-weight: 400; }
 #switch { font-size: 14px; }
+#subjects { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 6px 12px; min-height: 44px; text-decoration: none; box-shadow: var(--sh-1); }
+#subjects:focus-visible { outline: 3px solid #d25516; outline-offset: 2px; }
+#subjects svg { width: 18px; height: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.hbtn { display: flex; gap: 6px; align-items: center; }
+.viaportal #switch { display: none; }
+@media (max-width: 650px) { body:not(.viaportal) #subjects span { display: none; } }
+
 #score { display: inline-flex; align-items: center; color: var(--accent-ink); background: var(--accent-soft); border: 1.5px solid #f3d089; border-radius: 999px; padding: 3px 14px; font-weight: 700; font-size: 16px; }
 footer { padding: 14px 2px; text-align: center; }
 
@@ -224,7 +231,7 @@ progress { width: 100%; height: 10px; accent-color: var(--brand); }
 <label class="check"><input type="checkbox" id="keep"> احفظ تقدّمي على هذا الجهاز</label>
 <p class="small" id="privacy">بموافقة وليّ أمرك، اختر اسماً قصيراً. يُحفظ الاسم ووقت الدخول في حساب إدارة الموقع على Netlify ولا يظهران للزوار الآخرين. لا تكتب اسمك الكامل أو رقم هاتفك. إذا اخترت حفظ التقدّم فسيبقى اسمك وتقدّمك على هذا الجهاز فقط ويراهما من يستعمله، ويُمسحان بعد ٩٠ يوماً بلا استعمال أو عند الضغط على «امسح تقدّمي». ويحفظ المتصفح رمزاً عشوائياً لعدّ الزوّار.</p>
 <button class="on" id="join">ابدأ الرحلة ←</button><p role="alert" id="notice"></p></form></section>
-<div id="app" hidden><header><h1><svg viewBox="0 0 40 40" aria-hidden="true" style="border-radius:50%"><rect width="40" height="40" fill="#0b6e69"/><circle cx="28" cy="12" r="5" fill="#ffd95a"/><path d="M0 27q10-7 20 0t20 0v13H0z" fill="#e9a23b"/><path d="M0 32q10-6 20 0t20 0v8H0z" fill="#2a9fc6"/><path d="M14 28V15m0 0q-6-2-8 3m8-3q-4-6-9-3m9 3q6-2 8 3m-8-3q4-6 9-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>رحلة العراق</h1><button id="switch" type="button" onclick="switchUser()">تبديل الطالب</button></header>
+<div id="app" hidden><header><h1><svg viewBox="0 0 40 40" aria-hidden="true" style="border-radius:50%"><rect width="40" height="40" fill="#0b6e69"/><circle cx="28" cy="12" r="5" fill="#ffd95a"/><path d="M0 27q10-7 20 0t20 0v13H0z" fill="#e9a23b"/><path d="M0 32q10-6 20 0t20 0v8H0z" fill="#2a9fc6"/><path d="M14 28V15m0 0q-6-2-8 3m8-3q-4-6-9-3m9 3q6-2 8 3m-8-3q4-6 9-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>رحلة العراق</h1><span class="hbtn"><a id="subjects" href="../" aria-label="كل المواد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>المواد</span></a><button id="switch" type="button" onclick="switchUser()">تبديل الطالب</button></span></header>
 <div class="bar"><b id="who"></b><span id="score"></span></div>
 <div class="tabs" role="navigation" aria-label="الأقسام"><button onclick="tab(0)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11zM12 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>المحافظات</button><button onclick="tab(1)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0-1-5.8M17 14a6 6 0 0 1 4 6"/></svg>مجتمعنا</button><button onclick="tab(2)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>اختبار شامل</button><button onclick="tab(3)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5a2 2 0 1 1 4 0h5v5a2 2 0 1 0 0 4v5h-5a2 2 0 1 0-4 0H5v-5a2 2 0 1 1 0-4z"/></svg>أنشطة</button></div>
 <section class="sheet" id="task" aria-live="polite" hidden></section>
@@ -252,6 +259,7 @@ const big=e=>{const k=EM[String(e).replace(/\uFE0F/g,'')];return k?ic(k):e};
 // شريط النتيجة: أول مقطع رمز يُحوَّل إلى أيقونة
 const SCORE={set textContent(v){const s=String(v),i=s.indexOf(' '),k=EM[s.slice(0,i).replace(/\uFE0F/g,'')];if(k)$('score').innerHTML=ic(k)+esc(s.slice(i+1));else $('score').textContent=s}};
 // التخزين المحلي: كل الوصول داخل try لأن المتصفح قد يمنعه
+const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // معلم خاص بكل محافظة يطابق النقطة الثالثة في بياناتها. المحافظات غير المذكورة هنا تستعمل الرسم العام.
 const LAND={
@@ -296,9 +304,9 @@ function who(){$('who').innerHTML='أهلاً، '+esc(user.name)+'!'+(user.best!
 function enter(name,keep){
  const old=keep?profiles()[name]:null
  user={name,keep,seen:new Set(old?old.seen:[]),asked:new Set(old?old.asked:[]),best:old&&old.best!=null?old.best:null}
- save();who();$('cover').hidden=true;$('app').hidden=false;i=0;tab(0);mode(0);window.scrollTo(0,0);register(name)
+ save();SS.set('g6User',{name,keep:!!keep});who();$('cover').hidden=true;$('app').hidden=false;i=0;tab(0);mode(0);window.scrollTo(0,0);register(name)
 }
-function switchUser(){save();$('app').hidden=true;$('cover').hidden=false;document.forms.students.reset();$('notice').textContent='';listSaved();window.scrollTo(0,0)}
+function switchUser(){save();SS.del('g6User');document.body.classList.remove('viaportal');$('app').hidden=true;$('cover').hidden=false;document.forms.students.reset();$('notice').textContent='';listSaved();window.scrollTo(0,0)}
 let wipe=0
 function forget(){
  if(Date.now()-wipe>4000){wipe=Date.now();$('forget').textContent='اضغط ثانية لتأكيد المسح';setTimeout(()=>{if(wipe){wipe=0;$('forget').textContent='امسح تقدّمي من هذا الجهاز'}},4000);return}
@@ -674,7 +682,8 @@ async function visits(){
 if(location.hostname!==HOST)return;
 let id;
 try{id=localStorage.getItem('iraqVisitor');if(!/^[a-f0-9]{32}$/.test(id)){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('iraqVisitor',id)}}catch{id=null}
-try{const res=await fetch('/api/visits',id?{method:'POST',headers:{'Content-Type':'application/json'},body:id}:{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();$('tot').textContent='الزوّار حسب المتصفح '+num(data.visitors)+'   |   مرات فتح الصفحة '+num(data.views)}catch{$('tot').textContent='العدّاد غير متاح مؤقتاً'}
+const first=!SS.get('g6Counted');SS.set('g6Counted',1)
+try{const res=await fetch('/api/visits',id&&first?{method:'POST',headers:{'Content-Type':'application/json'},body:id}:{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();$('tot').textContent='الزوّار حسب المتصفح '+num(data.visitors)+'   |   مرات فتح الصفحة '+num(data.views)}catch{$('tot').textContent='العدّاد غير متاح مؤقتاً'}
 }
 if(document.visibilityState==='visible')visits();else document.addEventListener('visibilitychange',visits,{once:true})
 // ---------- شاشة الدخول ----------
@@ -687,4 +696,6 @@ document.forms.students.onsubmit=e=>{
  if(!/^\p{L}[\p{L}\p{M}]{1,16}(?: [\p{L}\p{M}]{1,10})?$/u.test(name))return $('notice').textContent='اكتب اسماً أو لقباً قصيراً بالحروف فقط، مثل أحمد أو نجم.'
  enter(name,$('keep').checked)
 }
+// الدخول من بوابة المواد: الاسم مكتوب هناك فلا نسأل عنه ثانية
+{const s=SS.get('g6User');if(s&&typeof s.name==='string'&&/^\p{L}[\p{L}\p{M}]{1,16}(?: [\p{L}\p{M}]{1,10})?$/u.test(s.name)){document.body.classList.add('viaportal');enter(s.name,!!s.keep)}}
 </script></body></html>

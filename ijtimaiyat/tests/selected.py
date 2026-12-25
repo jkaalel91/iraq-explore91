@@ -35,7 +35,7 @@ async def main():
       await pg.click('#task button:text-is("غيّر المحافظات")')
       ok(f'{w}: back to selection, choice kept',await pg.evaluate("document.querySelectorAll('.provsel [aria-pressed=true]').length===3"))
       await pg.click('.sizes button:nth-child(3)'); await pg.click('#pvgo')
-      ok(f'{w}: «الكل» gives all 18 questions of 3 provinces',await pg.evaluate("round.length===18&&round.every(x=>pv.sel.has(x.province))"))
+      ok(f'{w}: «الكل» gives every question of the 3 provinces',await pg.evaluate("round.length===GEO.filter(x=>pv.sel.has(x.province)).length&&round.length>=18&&round.every(x=>pv.sel.has(x.province))"))
       await pg.evaluate("provExam()"); await pg.click('#pvmin')
       ok(f'{w}: ministerial list limited to chosen provinces',await pg.evaluate("minList.length>0&&minList.every(x=>['بغداد','بابل','كربلاء المقدسة'].includes(x.topic))&&document.querySelectorAll('.mq').length===minList.length"))
       ok(f'{w}: type filter keeps the province set',await pg.evaluate("(()=>{document.querySelectorAll('.filters button')[1].click();return minList.length>0&&minList.every(x=>pv.sel.has(x.topic))&&new Set(minList.map(x=>x.type)).size===1})()")); await shot('s4-ministerial')
